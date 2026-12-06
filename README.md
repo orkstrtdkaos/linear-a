@@ -4,7 +4,7 @@ Erik and Aevi's working space for Linear A, the undeciphered script of Minoan Cr
 
 ## What's here
 
-- `map/` — the working map: findspots, our lexicon, trade, the living year simulation, the long-run simulation with the neighbouring powers, recent digs, shared seal rings, and pictures. Open `map/index.html` in a browser. Pictures are credited under each one (Wikimedia Commons, The Met, World History Encyclopedia).
+- `map/` — the sea chart: one living map driven by a time band (2100–1300 BC), eleven guided stories (Kauda wine, the Flotilla fleet, a simulated year at sea, Thera, shared rings, people in the ledgers, the neighbours, the fall, the scepter and the prayer, your own settings), and field notes. Open `map/index.html`. To edit: change `map/build/app.js` or `template.html`, then run `python3 map/build/build.py`.
 - `notes/LEXICON.md` — our working lexicon: each word, our guess, how sure we are, the tablets it's on, and a dated test log.
 - `notes/DIMINO_KEYSTONE_TEST.md` — our tests of Tom di Mino's Semitic decipherment (*Ya Diktu*, 2026): his readings against our ledger words, the \*301 test, and three permutation null tests.
 - `tests/` — the scripts behind those tests.

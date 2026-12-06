@@ -1,264 +1,119 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Linear A working map</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<title>Linear A sea chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a scholar's working plate, careful and honest about what is guessed
-   IDEA: an excavation site plan pinned beside a clay ledger
-   PICTURE: the Aegean with every Linear A findspot, layers you can switch
-   COLOUR and TYPE: white ground, ink, Aegean sea teal, baked-clay red, one ochre for our own readings; Literata + Inter
-   LAYOUT: title, then the map large; ledger, patterns, people, conflicts below */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1416);--ink:light-dark(#141719,#e8ecec);--mut:light-dark(#5b6366,#9aa5a8);--sea:light-dark(#e8f1f2,#16232a);--land:light-dark(#d9d4cc,#2c3236);--rule:light-dark(#dfe3e4,#263036);--clay:#b5482a;--teal:#1d7f86;--ochre:#b8860b;--vio:#6a5acd;--blue:#2f6fb5;--grn:#4f7d2a;--mag:#b03a73;--route:light-dark(#1f4e79,#7fb2e5)}
+/* VOICE everyday exploration: a guided voyage through what Linear A's Crete left behind, honest about guesses
+   IDEA a Minoan sea chart: the Aegean drawn deep blue like the Flotilla Fresco's sea, with a captain's log of stories beside it
+   PICTURE one large living map driven by a time band (2100–1300 BC) that is itself the history chart: Crete's strength against the mainland's
+   COLOUR deep Aegean blue sea, plaster land, Minoan clay red leading, saffron accent, white page
+   TYPE Literata display + Inter text
+   LAYOUT laptop: title band, then map left with the story log right, time band under both; phone: title, map, time band, story */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1216);--ink:light-dark(#14181b,#e9edee);--mut:light-dark(#5a6367,#9ba6aa);--rule:light-dark(#e1e5e7,#22303a);--panel:light-dark(#f4f7f8,#121b21);--deep:#0e3a52;--sea1:#14506e;--sea2:#0c3247;--land:#e8dbbd;--landedge:#b9a57c;--clay:#c4472b;--saff:#e8a62c;--teal:#2a9d8f;--vio:#8a7cf0;--blue:#5aa9e6;--grn:#6aa84f;--mag:#d9558f;--ochre:#d4a017;--route:#9fd8ea}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(22px,3vw,30px)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
-.mut{color:var(--mut)}.rule{border-top:1px solid var(--rule)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-
-<style>
-.top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.ctl{display:flex;flex-wrap:wrap;gap:8px}
-.ctl button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--rule);background:transparent;color:var(--mut);cursor:pointer}
-.ctl button.on{background:var(--sea);color:var(--ink);border-color:var(--teal)}
-.ctl button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
-.fig{position:relative;height:clamp(360px,58vw,620px);background:var(--sea);border-radius:12px;overflow:hidden}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-#note{padding:14px 18px;border-left:3px solid var(--teal);background:var(--sea);border-radius:0;min-height:56px}
-</style>
-<header class="band top">
-<div><h1>Where Linear A was written, how its people lived, and how their world ended</h1>
-<p class="mut" style="margin:0">Erik and Aevi's working map of the Minoan script. Real findspots, real counts; the amber rings are our own readings, tested against the tablets. Updated 6 December 2026, now with food, trade, sea routes and culture.</p></div>
-<div class="ctl" role="group" aria-label="View"><button id="v-world" class="on">Trade world</button><button id="v-aegean">Aegean</button><button id="v-crete">Crete</button></div>
-<div class="ctl" role="group" aria-label="Layers">
-<button data-l="tab" class="on"><span class="dot" style="background:var(--clay)"></span>Tablets</button>
-<button data-l="off" class="on"><span class="dot" style="background:var(--vio)"></span>Found off Crete</button>
-<button data-l="cult" class="on"><span class="dot" style="background:var(--teal)"></span>Cult objects</button>
-<button data-l="ship" class="on"><span class="dot" style="border:2px solid var(--blue)"></span>Ships, crews</button>
-<button data-l="lex" class="on"><span class="dot" style="border:2px dashed var(--ochre)"></span>Our lexicon</button>
-<button data-l="food" class="on"><span class="dot" style="background:var(--grn)"></span>Food</button>
-<button data-l="part" class="on"><span class="dot" style="background:var(--ink);border-radius:2px"></span>Trade partners</button>
-<button data-l="route" class="on"><span class="dot" style="height:2px;width:14px;border-radius:0;background:var(--route);vertical-align:3px"></span>Sea routes</button>
-<button data-l="cul" class="on"><span class="dot" style="background:var(--mag);transform:rotate(45deg);border-radius:1px"></span>Culture</button>
-<button data-l="dig" class="on"><span class="dot" style="background:none;border:2px solid var(--ink);border-radius:2px;transform:rotate(45deg)"></span>Recent digs</button>
-<button data-l="ring"><span class="dot" style="height:2px;width:14px;border-radius:0;background:var(--ochre);vertical-align:3px"></span>Shared rings</button>
-</div>
-<div class="fig"><svg id="map" role="img" aria-label="Map of Linear A findspots"></svg></div>
-<div id="note" aria-live="polite">Tap a site. On the Crete view, dot size follows the number of tablets found there.</div>
-</header>
-
-<section class="band rule" id="recent">
-<h2>Active archaeology: the newest Linear A</h2>
-<p class="mut" style="margin:0 0 12px">The hollow diamonds on the map. Tap one for the details.</p>
-<div class="recwrap">
-<div><h3>The Knossos scepter: what it says</h3>
-<p>Nobody can read it, and the full text isn't published yet (it's promised for <i>Anetaki II</i>). What the excavators have published is its <b>shape</b>:</p>
-<ul>
-<li><b>The ring</b> carries one record around all four faces. Twelve four-legged animals, each in its own panel. A rhyton and at least ten vases, six of them amphorae. Logograms for grain and olives. Five cloth signs told apart by their fringes. Hides. There are no numbers. The excavators read it as a ritual record, perhaps the ingredients of a communal feast.</li>
-<li><b>The handle</b> is a separate account: vases with numbers, then six different fraction signs in a row, a boar and a pig. Two signs are joined in the opposite order from the ring, so it's probably a second scribe.</li>
-<li><b>Its style</b> is more carefully cut than ordinary Linear A and leans toward the older Cretan Hieroglyphic.</li>
-</ul>
-<p><b>[A]</b> What strikes me: the shrine's record is written in the ledger's vocabulary. Grain, olives, cloth, hides, jars, animals: the same commodities as the Hagia Triada tablets, laid out as a feast instead of a stock count. For the Minoans the sacred and the administrative used one set of words.</p></div>
-<div id="recfig"></div>
-</div>
-<div class="ev" id="reclist" style="margin-top:18px"></div>
-</section>
-<style>.recwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}@media (max-width:760px){.recwrap{grid-template-columns:1fr}}#recfig img{max-width:100%;max-height:420px;display:block;margin:auto}#recfig figure{margin:0}#recfig figcaption{font-size:12px;color:var(--mut);margin-top:6px}.recwrap ul{padding-left:18px}.recwrap li{margin:0 0 8px}</style>
-
-<style>
-.simgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.simctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px;font-size:14px}
-.simctl label{display:grid;gap:2px;color:var(--mut)}
-.simctl input[type=range]{width:100%;min-height:32px;accent-color:var(--teal)}
-.simctl output{color:var(--ink);font-variant-numeric:tabular-nums}
-.btn{font:inherit;font-size:14px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--teal);background:var(--sea);color:var(--ink);cursor:pointer}
-.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-#clock{font-family:Literata,Georgia,serif;font-size:20px;font-variant-numeric:tabular-nums}
-.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.ev>div{border-top:2px solid var(--teal);padding-top:10px}
-.ev h3{font-family:Literata,Georgia,serif;font-weight:600;font-size:18px;margin:0 0 4px}
-.ev p{margin:4px 0 0;font-size:15px}
-.big{font-family:Literata,Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
-.bars{display:grid;gap:6px;margin-top:8px;font-size:13px}
-.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center}
-.track{display:grid;gap:2px}.track i{display:block;height:7px;border-radius:0 4px 4px 0}
-.simtab{font-size:13px}.simtab td,.simtab th{padding:5px 8px 5px 0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.simtab td:first-child,.simtab th:first-child{text-align:left;font-style:normal;font-family:inherit}
-</style>
-<section class="band rule" id="living">
-<h2>The living map: one Minoan year, simulated</h2>
-<p class="mut" style="margin:0 0 12px">Five palace towns and Kauda grow food, wear out their bronze, and send ships for copper, tin and silver, paying in cloth, oil and wine. Every jar that moves gets sealed. Ships carry 20 crew, the number HT 94 lists beside its ship sign. The parameters are guesses: the model tests shapes, not exact numbers, and everything in this section is simulated.</p>
-<div class="simgrid">
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" id="sim-play">Pause</button><button class="btn" id="sim-reset">Start over</button><span id="clock" aria-live="off"></span></div>
-<div class="fig" style="height:clamp(340px,52vw,560px)"><svg id="sim" role="img" aria-label="Simulated ships moving between Minoan Crete and its trade partners"></svg></div>
-<div class="simctl">
-<label>Speed <output id="o-spd"></output><input type="range" id="spd" min="1" max="12" step="1" value="4"></label>
-<label>Harvest <output id="o-hv"></output><input type="range" id="hv" min="0.6" max="1.3" step="0.05" value="1"></label>
-<label>Population <output id="o-pop"></output><input type="range" id="pop" min="0.5" max="1.6" step="0.1" value="1"></label>
-<label>Paperwork from farms vs ships <output id="o-pw"></output><input type="range" id="pw" min="0" max="1" step="0.05" value="0.15"></label>
-<label>Zakros as the island's gateway east <output id="o-gw"></output><input type="range" id="gw" min="0" max="1" step="0.1" value="1"></label>
-<label>People on Kauda <output id="o-kp"></output><input type="range" id="kp" min="50" max="800" step="10" value="300"></label>
-<label>Vines per Kauda household (ha) <output id="o-kv"></output><input type="range" id="kv" min="0" max="0.3" step="0.01" value="0.1"></label>
-</div>
-<div class="scroll"><table class="simtab"><thead><tr><th>Town</th><th>People</th><th>Grain store</th><th>Bronze</th><th>Ships out</th><th>Voyages</th><th>Sealings this year</th></tr></thead><tbody id="sim-tab"></tbody></table></div>
-</div>
-</section>
-
-<section class="band rule">
-<h2>What the simulation says about the evidence</h2>
-<p class="mut" style="margin:0 0 12px">Updated live from the current simulated year. Volumes use Linear B's units (about 96 litres dry, 29 litres liquid); Linear A's may have differed.</p>
-<div class="ev">
-<div><h3>Who did the paperwork</h3><p>Share of sealed documents by town: simulated (teal) against what was actually found (clay).</p><div class="bars" id="ev-seal"></div><p id="ev-seal-t"></p></div>
-<div><h3>Kauda's wine</h3><div class="big" id="ev-kw"></div><p id="ev-kw-t"></p></div>
-<div><h3>HT 102's 976 units of grain</h3><div class="big" id="ev-gr"></div><p id="ev-gr-t"></p></div>
-<div><h3>Why both archives run ships</h3><div class="big" id="ev-br"></div><p id="ev-br-t"></p></div>
-</div>
-</section>
-
-<style>
-.lrctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 18px;font-size:14px}
-.lrctl label{display:grid;gap:2px;color:var(--mut)}
-.lrctl input[type=range]{width:100%;min-height:32px;accent-color:var(--teal)}
-.lrctl output{color:var(--ink);font-variant-numeric:tabular-nums}
-.chk{display:flex!important;align-items:center;gap:8px;min-height:44px;color:var(--ink)!important}
-.chk input{width:20px;height:20px;accent-color:var(--teal)}
-.lrwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
-@media(max-width:820px){.lrwrap{grid-template-columns:minmax(0,1fr)}}
-.anch{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.anch li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);cursor:pointer}
-.anch li:hover,.anch li:focus-visible{background:var(--sea);outline:none}
-.anch li.now{background:var(--sea);border-left:3px solid var(--teal);padding-left:8px}
-.figs{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;align-items:flex-start}#note figure{margin:0;max-width:100%}.anch figure{margin:8px 0 0;max-width:100%}
-#note img{max-width:min(100%,460px);max-height:300px;display:block;border-radius:2px}
-.anch figure{margin:6px 0 0}.anch img{max-width:220px;max-height:150px;display:block;border-radius:2px}
-#note figcaption,.anch figcaption{font-size:12px;color:var(--mut);max-width:460px;line-height:1.4;margin-top:4px}
-#note figcaption a,.anch figcaption a{color:var(--mut)}
-.nbwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
-@media (max-width:760px){.nbwrap{grid-template-columns:1fr}}
-#nb-now{font-size:14px;line-height:1.5}#nb-now li{margin:0 0 6px}#nb-now ul{padding-left:18px;margin:6px 0}
-#nb-now .ev{display:block;border-left:3px solid var(--ochre);padding-left:8px;margin:6px 0;grid-template-columns:none}
-.stab{display:inline-block;height:8px;background:var(--ochre);border-radius:4px;vertical-align:middle;margin-right:6px}
-.anch b{font-weight:500;font-variant-numeric:tabular-nums}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
-.legend span{display:flex;align-items:center;gap:6px}.legend i{width:16px;height:3px;display:inline-block}
-</style>
-<section class="band rule" id="longrun">
-<h2>The long run: from the first palaces to the takeover, simulated</h2>
-<p class="mut" style="margin:0 0 12px">Year by year from 2100 to 1300 BC. Crete's people, palaces, fleet and sea lanes grow and get struck by the dated events below, while the Mycenaean mainland rises. When the mainland's power passes Crete's, the palaces fall. The events are history; how they push the numbers is my guess, tuned so the default run lands near the dated destructions. Everything in this section is simulated.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px"><button class="btn" id="lr-play">Play the centuries</button><span id="lr-year" style="font-family:Literata,Georgia,serif;font-size:24px;font-variant-numeric:tabular-nums"></span></div>
-<div class="lrctl" style="margin-bottom:12px">
-<label>Year <output id="o-lry"></output><input type="range" id="lry" min="-2100" max="-1300" step="5" value="-1620"></label>
-<label class="chk"><input type="checkbox" id="lr-thera" checked> Thera erupts</label>
-<label>Eruption date <output id="o-lre"></output><input type="range" id="lre" min="-1630" max="-1525" step="5" value="-1610"></label>
-<label class="chk"><input type="checkbox" id="lr-quake" checked> Earthquakes of about 1700 BC</label>
-<label>Mainland growth <output id="o-lrg"></output><input type="range" id="lrg" min="0.010" max="0.020" step="0.0005" value="0.015"></label>
-</div>
-<div class="lrwrap">
-<div class="fig" style="height:clamp(300px,40vw,430px)"><svg id="lrmap" role="img" aria-label="The Minoan world at the chosen year"></svg></div>
-<div><div class="fig" style="height:clamp(260px,34vw,360px);background:transparent;border:1px solid var(--rule)"><svg id="lrchart" role="img" aria-label="Simulated population, fleet and power over time"></svg></div>
-<div class="legend" style="margin-top:8px"><span><i style="background:var(--clay)"></i>Crete's people (thousands)</span><span><i style="background:var(--blue)"></i>Large ships</span><span><i style="background:var(--teal)"></i>Crete's strength</span><span><i style="background:var(--vio)"></i>Mainland power</span></div></div>
-</div>
-<div class="ev" style="margin-top:20px">
-<div><h3>When the palaces fall</h3><div class="big" id="lr-take"></div><p id="lr-take-t"></p></div>
-<div><h3>The fleet in the fresco</h3><div class="big" id="lr-fleet"></div><p id="lr-fleet-t"></p></div>
-<div><h3>What the volcano did</h3><div class="big" id="lr-thera-o"></div><p id="lr-thera-t"></p></div>
-</div>
-<h3 style="font-family:Literata,Georgia,serif;font-size:20px;margin:28px 0 6px">The anchors (tap one to jump there)</h3>
-<ul class="anch" id="anch"></ul>
-
-<h3 style="font-family:Literata,Georgia,serif;font-size:20px;margin:32px 0 6px">The neighbours, in the same year</h3>
-<p class="mut" style="margin:0 0 10px">The same year slider drives this map. Circles are rough spheres of control, not borders, and dates follow the middle chronology, which is itself argued over. Tick the box to let the neighbours' wars and collapses reach Crete's sea lanes in the simulation above.</p>
-<div class="lrctl" style="margin-bottom:10px"><label class="chk"><input type="checkbox" id="lr-nb" checked> Neighbours' upheavals disturb Crete's trade</label></div>
-<div class="nbwrap">
-<div class="fig" style="height:clamp(300px,42vw,460px)"><svg id="nbmap" role="img" aria-label="Powers around the eastern Mediterranean at the chosen year"></svg></div>
-<div id="nb-now" aria-live="polite"></div>
-</div>
-<div class="ev" style="margin-top:20px">
-<div><h3>Who was steadiest</h3><div class="big" id="nb-stab"></div><p id="nb-stab-t"></p></div>
-<div><h3>What the upheavals did to Crete</h3><div class="big" id="nb-eff"></div><p id="nb-eff-t"></p></div>
-<div><h3>Who Crete was dealing with</h3><div class="big" id="nb-deal"></div><p id="nb-deal-t"></p></div>
-</div>
-<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Neighbour</th><th>What it was</th><th>Changes of rule, 2100–1300 BC</th><th>What it meant for Crete</th></tr></thead><tbody id="nbtab"></tbody></table></div>
-</section>
-
-
-<style>
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(18px,2.4vw,34px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.top{background:var(--deep);color:#f4efe2;padding-bottom:14px}
+.top h1{font-size:clamp(28px,3.2vw,42px);font-weight:700}
+.top p{max-width:80ch;margin:8px 0 14px;color:#cfdde4}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chip{flex:none;font:500 14px Inter,sans-serif;border:1px solid #3d6b83;background:transparent;color:#e6eef2;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+.chip:hover{border-color:#9fd8ea}.chip.on{background:var(--saff);border-color:var(--saff);color:#1b1407}
+.chip:focus-visible,.lay:focus-visible,.btn:focus-visible{outline:2px solid var(--saff);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);background:var(--deep)}
+.mapwrap{position:relative;min-height:min(64vh,640px)}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg text{paint-order:stroke;stroke:#0c3247;stroke-width:3.5px;fill:#fff;font:500 12px Inter,sans-serif}
+svg text.on-land{fill:#2a2216;stroke:#e8dbbd}
+.mapcol{display:flex;flex-direction:column;min-width:0}.layers{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--deep);border-top:1px solid #0a2b3c}
+.lay{font:500 13px Inter,sans-serif;background:rgba(9,36,51,.82);color:#dfe9ee;border:1px solid #2f5d74;border-radius:6px;padding:6px 10px;cursor:pointer;min-height:34px}
+.lay.on{background:#f4efe2;color:#14181b;border-color:#f4efe2}
+.lay i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.log{background:var(--bg);display:flex;flex-direction:column;max-height:calc(min(64vh,640px) + 52px);border-left:1px solid #0a2b3c}
+.logscroll{overflow-y:auto;padding:20px 22px 8px;flex:1}
+.era{font:600 13px Inter,sans-serif;color:var(--clay);margin-bottom:6px}
+.log h2{font-size:28px;font-weight:700;margin-bottom:12px}
+.log p{margin:0 0 12px}
+.log .fig2 img{width:100%;max-height:260px;object-fit:cover;border-radius:3px;display:block}
+.log figure{margin:6px 0 14px}.log figcaption{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.4}
+.log figcaption a{color:var(--mut)}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:12px 22px 16px;border-top:1px solid var(--rule)}
+.btn{font:600 14px Inter,sans-serif;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:6px;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn.go{background:var(--clay);border-color:var(--clay);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.widget{background:var(--panel);border-radius:6px;padding:14px;margin:4px 0 14px}
+.widget .big{font:700 30px Literata,Georgia,serif;line-height:1.1;font-variant-numeric:tabular-nums}
+.widget .lbl{font-size:13px;color:var(--mut)}
+.sumrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;font-variant-numeric:tabular-nums}
+.sumrow .tot{border-top:1px solid var(--rule);padding-top:4px;font-weight:600}
+.ctl{display:grid;gap:10px}.ctl label{display:grid;gap:2px;font-size:14px;color:var(--mut)}.ctl output{color:var(--ink);font-weight:600}
+.ctl .chk{display:flex;gap:8px;align-items:center;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--clay);height:28px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--clay)}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.bars .tr{position:relative;height:16px}.bars .tr i{position:absolute;left:0;height:7px;border-radius:2px}.bars .tr i+i{top:9px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.back{font:600 13px Inter,sans-serif;background:none;border:0;color:var(--clay);cursor:pointer;padding:0 0 10px}
+.timeband{background:var(--sea2);color:#dfe9ee;padding:10px max(4vw,16px) 14px}
+.tbhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.yr{font:700 clamp(24px,3vw,34px) Literata,Georgia,serif;font-variant-numeric:tabular-nums;color:#fff;min-width:5.2em}
+.tbhead .btn{background:transparent;color:#e6eef2;border-color:#3d6b83;min-height:36px;padding:6px 12px}
+.tbnote{font-size:14px;color:#b9cdd6;flex:1 1 260px}
+.tbfig{position:relative;height:150px;cursor:pointer;touch-action:none}
+.tbfig svg{position:absolute;inset:0;width:100%;height:100%}
+.tbfig svg text{stroke:#0c3247;fill:#cfdde4;font-size:12px}
+.tkey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#b9cdd6}.tkey span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:4px;background:var(--c)}
+.notes h2{font-size:clamp(26px,3vw,36px);font-weight:700}
+.notes>p{max-width:70ch;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px}
+.tab{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:500;color:var(--mut);font-size:13px}
-td:first-child{font-family:Literata,Georgia,serif;font-style:italic;white-space:nowrap}
-.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sea);white-space:nowrap}
-.tag.ours{background:light-dark(#f6ecd6,#3a2f14)}
-</style>
-<section class="band rule">
-<h2>The ledger so far</h2>
-<p class="mut">Settled and strong readings come from scholarship. Readings marked ours are guesses we keep only while they survive every tablet they appear on.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Our reading</th><th>Confidence</th><th>Where</th></tr></thead><tbody id="lex"></tbody></table></div>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px}
+.cards h3{font-size:18px;font-weight:600;margin-bottom:4px}.cards p{margin:0;font-size:15px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel);white-space:nowrap}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.mapwrap{min-height:62vh}.log{max-height:none;border-left:0}.logscroll{overflow:visible}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:12px}.layers{flex-wrap:nowrap;overflow-x:auto;padding:8px}.lay{flex:none}.lay{font-size:12px;padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body>
+<header class="band top">
+<h1>Linear A: a sea chart of Minoan Crete</h1>
+<p>Nobody can read Linear A yet, but its tablets, its digs and our simulations still tell stories. Pick one, or drag the years along the bottom and explore.</p>
+<nav class="chips" id="chips" aria-label="Stories"></nav>
+</header>
+<main>
+<section class="stage" aria-label="Map and story">
+<div class="mapcol"><div class="mapwrap"><svg id="map" role="img" aria-label="Map of Minoan Crete and its world at the chosen year"></svg></div>
+<div class="layers" id="layers" role="group" aria-label="Map layers"></div></div>
+<aside class="log" aria-live="polite"><div class="logscroll" id="logscroll"><div id="story"></div></div>
+<div class="nav"><button class="btn" id="prev">Back</button><button class="btn go" id="next">Next story</button></div></aside>
 </section>
-
-<style>
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
-.cols h3{font-family:Literata,Georgia,serif;font-weight:600;font-size:19px;margin:0 0 6px}
-.cols p{margin:0}
-</style>
-<section class="band rule">
-<h2>Patterns</h2>
-<div class="cols" id="pat"></div>
+<section class="timeband" aria-label="Time">
+<div class="tbhead"><span class="yr" id="yr">1620 BC</span><button class="btn" id="play">Play the centuries</button><span class="tbnote" id="tbnote"></span></div>
+<div class="tbfig" id="tbfig"><svg id="tb" role="slider" aria-label="Year" tabindex="0" aria-valuemin="-2100" aria-valuemax="-1300"></svg></div>
+<div class="tkey"><span style="--c:#f4efe2">Crete's strength (model)</span><span style="--c:var(--vio)">Mainland power (model)</span><span style="--c:var(--blue)">Crete's fleet</span><span style="--c:var(--saff)">Dated events: tap one</span></div>
 </section>
-
-<section class="band rule">
-<h2>People in the ledgers</h2>
-<div class="cols">
-<div><h3>What we found in June</h3><p>Reading HT 13 and its neighbours cold, Erik saw that the tablets count people the way they count wine and figs: as units of a resource, not as the powerful. A bare 1 after a name is one person, or one head of stock, depending on the sign beside it.</p></div>
-<div><h3>What these tablets add</h3><p>HT 94 lists groups of men (62, then 18 of another kind) and the ship group (20) beside figs and wine, then names counted one each, with totals. HT 102 heads a grain line with <i>sa-ra₂</i> (976 units), a heading one scholar reads as personnel under the palace's direct control, which would make the grain rations.</p></div>
-<div><h3>What the script can't tell us</h3><p>Linear B has a word for slave (<i>do-e-ro</i>); Linear A has none we can read. Whether these were free workers, dependants, conscripts or unfree is open. What is visible is the bookkeeping posture: people entered, counted and totalled in the same columns as goods.</p></div>
-</div>
+<section class="band notes" id="notes">
+<h2>Field notes</h2>
+<p>The reference shelf behind the stories: our working lexicon, the ledgers' patterns, trade, the neighbours, and what our tests of the newest decipherment found.</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="panes"></div>
 </section>
-
-<style>
-.cf{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.cf li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-@media(max-width:600px){.cf li{grid-template-columns:minmax(0,1fr);gap:4px}}
-.st{font-size:13px;font-weight:500}
-</style>
-<section class="band rule">
-<h2>What fed them, and what they had to trade</h2>
-<div class="cols" id="food"></div>
-</section>
-
-<section class="band rule">
-<h2>Who they traded with, for what</h2>
-<p class="mut">Crete grew its food but had almost no metal. Bronze needed copper and tin from far away, so the island traded what it made and grew for what it lacked.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Partner</th><th>Crete got</th><th>Crete gave</th><th>How we know</th></tr></thead><tbody id="trade"></tbody></table></div>
-</section>
-
-<section class="band rule">
-<h2>The sea lanes</h2>
-<div class="cols" id="routes"></div>
-</section>
-
-<section class="band rule">
-<h2>Culture cues</h2>
-<div class="cols" id="cul"></div>
-</section>
-
-<section class="band rule">
-<h2>Where the readings conflict</h2>
-<ul class="cf" id="cf"></ul>
-</section>
-
-<footer class="band rule mut" style="font-size:14px">
-<p>Sources: <a href="https://sigla.phis.me">SigLA</a>, John Younger's <a href="http://www.people.ku.edu/~jyounger/LinearA/">Linear A texts and lexicon</a>, Schrijver's studies of Hagia Triada headings and the ship sign (Minos), Chiapello on HT 13 and Kauda, and the counts summarised in <a href="https://en.wikipedia.org/wiki/Linear_A">Wikipedia's Linear A article</a>. Coastlines: Natural Earth via world-atlas. Trade and subsistence: Britannica on Aegean trade; Bietak and Barnes on Tell el-Dab'a; Panagiotopoulos on the Keftiu paintings; Zeman-Wiśniewska and Querci on Crete–Cyprus routes; Vlachou and Vratsalis-Pantelaios on Gavdos. Our working notes live in <i>linear_a/LEXICON.md</i>.</p>
-<p>Neighbours: dates follow the Mesopotamian middle chronology (Bryce, Kuhrt, Freu); the sack of Babylon falls anywhere from 1595 to 1499 BC depending on the chronology. Mari was destroyed by Hammurabi in 1760–1757 BC; its archive names Kaptara (Crete). The Assuwa league of 22 states was crushed by Tudhaliya I/II around 1400 BC. The circles are sketches of influence, not borders.</p>
-<p>Pictures: museum photographs and facsimiles from Wikimedia Commons, credited under each picture with a link to its file page, where the licence is stated. Each was checked by eye; licences other than the Lion Gate's (CC BY-SA 2.5) were not confirmed here because the file pages would not load.</p>
-</footer>
-
+<footer class="band foot" id="foot"></footer>
+</main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
+{
 const IMG={
 tablet:{f:"Minoan_Linear_A,_Crete,_AMH,_145099.jpg",c:"Linear A tablet from Hagia Triada, probably 15th century BC. Heraklion Archaeological Museum.",a:"Photo: Zde"},
 harvester:{f:"Harvester_Vase,_steatite,_Agia_Triada,_1450_BC,_AMH,_145138.jpg",c:"The Harvester Vase from Hagia Triada: 27 men with harvest tools, singing to a sistrum, led by a man in a scale-patterned mantle. Steatite, c. 1550–1450 BC.",a:"Photo: Zde"},
@@ -278,10 +133,7 @@ const _esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const IMGOK=new Set(["scepter","bull","flotilla","flotilla2","grapes","harvester","ingot","kamares","keftiu","labrys","liongate","saffron","tablet"]);
 function figHTML(k){const m=IMG[k];if(!m||!IMGOK.has(k))return'';const pg=m.u||('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.f));const via=m.u?'World History Encyclopedia':'Wikimedia Commons';
 return`<figure><img src="img/${k}.jpg" alt="${_esc(m.c)}" loading="lazy"><figcaption>${_esc(m.c)} ${m.a==='Wikimedia Commons'?'Via':_esc(m.a)+', via'} <a href="${pg}" target="_blank" rel="noopener">${via}</a>${m.u?"":" (licence on the file page)"}.</figcaption></figure>`;}
-function setNote(n,t){const el=document.getElementById('note');const f=(IMGFOR[n]||IMGFOR[n.split(' — ')[0]]||[]).map(figHTML).join('');el.innerHTML=`<div><b>${_esc(n)}.</b> ${_esc(t)}</div>`+(f?`<div class="figs">${f}</div>`:'');}
-</script>
-<script>
-{
+
 const S=[
 {n:"Hagia Triada",lon:24.792,lat:35.059,c:"tab",t:147,ship:1,lex:1,k:1,d:"About half of all Linear A inscriptions; 1,103 sealed documents. Our tablets: HT 13 (wine, ka-u-de-ta), HT 6, 102, 120 (ka-pa, da-qe-ra), HT 94 (men and crews). Crew lists with the ship sign *86 on HT 27a, 45a and 94a; ship-loads on HT 8b and 26b."},
 {n:"Phaistos",lon:24.814,lat:35.051,c:"tab",t:3,lex:1,d:"Earliest Linear A, no later than about 1700 BC. Listed as pa-i-to on HT 120, under the heading da-qe-ra. 35 sealed documents."},
@@ -367,44 +219,7 @@ const CUL=[
 const PARTN=[
 {n:"Egypt (Avaris)",lon:31.82,lat:30.79,t:0},{n:"Marsa Matruh",lon:27.24,lat:31.35,d:"A landfall on the African coast on the way to Egypt, with Aegean-style pottery."},{n:"Cyprus",lon:33.4,lat:35.1,t:1},{n:"Ugarit",lon:35.78,lat:35.6,t:2},{n:"Byblos",lon:35.65,lat:34.12,t:2},{n:"Rhodes",lon:28.1,lat:36.3,d:"A waystation on the east lane; Minoan pottery has been found there."},{n:"Lavrion (Attica)",lon:24.05,lat:37.72,t:5}];
 const FOODPTS=[{n:"Mesara plain",lon:24.95,lat:35.04,d:"Grain, olives, vines: Crete's largest plain."},{n:"Vathypetro",lon:25.15,lat:35.21,d:"Minoan estate with a wine press and olive works."},{n:"Gavdos flocks",lon:24.08,lat:34.84,d:"Sheep and goats; prehistoric loom weights and spindle whorls across the island: wool weaving."}];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('lex').innerHTML=LEX.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="tag${r[2].startsWith('ours')?' ours':''}">${esc(r[2])}</span></td><td>${esc(r[3])}</td></tr>`).join('');
-document.getElementById('pat').innerHTML=PAT.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
-document.getElementById('cf').innerHTML=CF.map(c=>`<li><span class="st">${esc(c[0])}</span><span>${esc(c[1])}</span></li>`).join('');
-document.getElementById('food').innerHTML=FOOD.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
-document.getElementById('trade').innerHTML=TRADE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
-document.getElementById('routes').innerHTML=ROUTES.map(r=>`<div><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p></div>`).join('');
-document.getElementById('cul').innerHTML=CUL.map(r=>`<div><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p></div>`).join('');
-const COL={tab:"var(--clay)",off:"var(--vio)",cult:"var(--teal)",lex:"var(--ochre)"};
-const on={tab:1,off:1,cult:1,ship:1,lex:1,food:1,part:1,route:1,cul:1,ring:0,dig:1};let view="world",land=null;
-const B={world:[[20.2,30.2],[37,41.4]],aegean:[[21.3,30.9],[36,41.3]],crete:[[23.45,34.72],[26.4,35.72]]};
-const s=document.getElementById('map'),note=document.getElementById('note');
-const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const small=W<520;
-const[[a,b],[c,d]]=B[view];const p=d3.geoMercator().fitExtent([[12,12],[W-12,H-12]],{type:"MultiPoint",coordinates:[[a,b],[c,d]]});const path=d3.geoPath(p);
-const g=d3.select(s);g.selectAll('*').remove();
-if(land)g.append('path').datum(land).attr('d',path).attr('fill','var(--land)').attr('stroke','var(--mut)').attr('stroke-width',.4).attr('stroke-opacity',.5);
-if(on.route&&view!=='crete')for(const r of ROUTES){const line=d3.line().curve(d3.curveCatmullRom.alpha(.5))(r.c.map(q=>p(q)));const rg=g.append('g').style('cursor','pointer').on('click',()=>{setNote(r.n,r.d);});rg.append('path').attr('d',line).attr('fill','none').attr('stroke','transparent').attr('stroke-width',14);rg.append('path').attr('d',line).attr('fill','none').attr('stroke','var(--route)').attr('stroke-width',1.6).attr('stroke-opacity',.75).attr('stroke-dasharray',r.n==='South to Egypt'?'7 4':null);}
-if(on.lex){const k=p([24.08,34.84]),m=p([24.76,35.013]);g.append('path').attr('d',`M${k[0]},${k[1]} Q${(k[0]+m[0])/2},${k[1]-10} ${m[0]},${m[1]}`).attr('fill','none').attr('stroke','var(--ochre)').attr('stroke-width',1.5).attr('stroke-dasharray','5 4');}
-const cr=view==='crete';
-for(const x of S){const vis=(on[x.c]&&x.c!=='lex')||(on.lex&&(x.c==='lex'||x.lex))||(on.ship&&x.ship);if(!vis)continue;
-if(!cr&&x.c!=='off'&&!x.k)continue;if(view==='world'&&x.c==='off'&&['Ayios Stephanos','Tel Lachish','Melos'].includes(x.n)&&W<900){}
-const[px,py]=p([x.lon,x.lat]);const r=cr&&x.t?Math.max(5,Math.sqrt(x.t)*(small?1.4:2)):5;
-const gg=g.append('g').attr('tabindex',0).attr('role','button').attr('aria-label',x.n).style('cursor','pointer');
-const pick=()=>{setNote(x.n,x.d);};gg.on('click',pick).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
-gg.append('circle').attr('cx',px).attr('cy',py).attr('r',r+10).attr('fill','transparent');
-if(on[x.c]&&x.c!=='lex'||x.c==='lex')gg.append('circle').attr('cx',px).attr('cy',py).attr('r',r).attr('fill',COL[x.c]).attr('fill-opacity',.9);
-if(x.ship&&on.ship)gg.append('circle').attr('cx',px).attr('cy',py).attr('r',r+4).attr('fill','none').attr('stroke','var(--blue)').attr('stroke-width',1.6);
-if(x.lex&&on.lex)gg.append('circle').attr('cx',px).attr('cy',py).attr('r',r+(x.ship&&on.ship?9:4)).attr('fill','none').attr('stroke','var(--ochre)').attr('stroke-width',1.4).attr('stroke-dasharray','3 2');
-const below=cr&&['Phaistos','Archanes','Kommos','Myrtos Pyrgos'].includes(x.n);
-if((cr&&!small)||x.c==='off'||(!cr&&x.k)){if(small&&!cr&&x.c==='off'&&['Ayios Stephanos','Tel Lachish'].includes(x.n))continue;
-gg.append('text').attr('x',px+(x.n==='Phaistos'?r+6:0)).attr('y',below?py+r+16:py-r-8).attr('text-anchor',x.n==='Phaistos'?'start':'middle').attr('font-size',12).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--sea)').attr('stroke-width',3).text(x.n);}}};
-const draw2=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const[[a,b],[c,d]]=B[view];const p=d3.geoMercator().fitExtent([[12,12],[W-12,H-12]],{type:"MultiPoint",coordinates:[[a,b],[c,d]]});const g=d3.select(s);const cr=view==='crete';
-const mk=(x,col,shape,txt)=>{const[px,py]=p([x.lon,x.lat]);if(px<0||py<0||px>W||py>H)return;const gg=g.append('g').attr('tabindex',0).attr('role','button').attr('aria-label',x.n).style('cursor','pointer');const pick=()=>{setNote(x.n,x.d||txt);};gg.on('click',pick).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});gg.append('circle').attr('cx',px).attr('cy',py).attr('r',12).attr('fill','transparent');
-if(shape==='sq')gg.append('rect').attr('x',px-4.5).attr('y',py-4.5).attr('width',9).attr('height',9).attr('fill',col);else if(shape==='dia')gg.append('rect').attr('x',px-4).attr('y',py-4).attr('width',8).attr('height',8).attr('fill',col).attr('transform',`rotate(45 ${px} ${py})`).attr('transform',`rotate(45 ${px} ${py})`);else gg.append('circle').attr('cx',px).attr('cy',py).attr('r',4.5).attr('fill',col).attr('stroke','var(--bg)').attr('stroke-width',1);
-if(shape==='sq'&&!cr)gg.append('text').attr('x',px+8).attr('y',py+4).attr('font-size',12).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--sea)').attr('stroke-width',3).text(x.n);};
-if(on.part&&!cr)for(const x of PARTN){const t=x.t!=null?TRADE[x.t]:null;mk(x,'var(--ink)','sq',t?(t[0]+'. Crete got: '+t[1]+'. Crete gave: '+t[2]+'. '+t[3]+'.'):'');}
-if(on.cul)for(const x of CUL){if(cr||x.lon>30||x.n.startsWith('Akrotiri'))mk({...x,lon:x.lon+.05,lat:x.lat+.03},'var(--mag)','dia');}
-if(on.food)for(const x of FOODPTS){if(cr)mk({...x,lat:x.lat-.04},'var(--grn)','dot');}};
+
 const RS={kn:[25.163,35.298,"Knossos"],ht:[24.792,35.059,"Hagia Triada"],sk:[24.93,35.27,"Sklavokambos"],go:[25.794,35.106,"Gournia"],za:[26.262,35.098,"Zakros"],ak:[25.4,36.35,"Akrotiri"]};
 const RINGS=[{n:"The bull-leaping ring",s:["ht","sk","go","za"],d:"One gold ring with a bull-leaping scene stamped nodules found at Hagia Triada, Sklavokambos, Gournia and Zakros (CMS II,6 no. 43). One hand, or one office, sealing at four sites."},
 {n:"A second shared ring",s:["ht","sk","go"],d:"Another ring's impression turns up at Hagia Triada, Gournia and Sklavokambos (CMS II,6 no. 44)."},
@@ -412,11 +227,7 @@ const RINGS=[{n:"The bull-leaping ring",s:["ht","sk","go","za"],d:"One gold ring
 {n:"The big gold ring at Akrotiri",s:["ak","ht","sk"],d:"Akrotiri's sealings were stamped elsewhere and shipped in. One big gold ring on them is also known from Hagia Triada and Sklavokambos. Authority crossed the sea as a clay impression."},
 {n:"The Knossos palace signet",s:["kn","za","ht"],d:"A clay matrix of a palace signet was found at Knossos; replicas of its design turn up among the sealings of Zakros and Hagia Triada (Evans). Many scholars call these the Knossian replica rings."}];
 const RCOL=["var(--ochre)","var(--clay)","var(--blue)","var(--vio)","var(--grn)"];
-const draw3=()=>{if(!on.ring||view==='world')return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const[[a,b],[c,d]]=B[view];const p=d3.geoMercator().fitExtent([[12,12],[W-12,H-12]],{type:"MultiPoint",coordinates:[[a,b],[c,d]]});const g=d3.select(s);
-RINGS.forEach((r,i)=>{const gg=g.append('g').attr('tabindex',0).attr('role','button').attr('aria-label',r.n).style('cursor','pointer');const pick=()=>setNote(r.n,r.d+' Same-ring impressions are known from about 13 Cretan sites, plus Samothrace and four Mycenaean contexts.');gg.on('click',pick).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
-for(let x=0;x<r.s.length;x++)for(let y=x+1;y<r.s.length;y++){const A=p(RS[r.s[x]]),Bq=p(RS[r.s[y]]);const mx=(A[0]+Bq[0])/2,my=(A[1]+Bq[1])/2,dx=Bq[0]-A[0],dy=Bq[1]-A[1],L=Math.hypot(dx,dy)||1,k=(i-2)*0.06*L;const q=`M${A[0]},${A[1]} Q${mx-dy/L*k},${my+dx/L*k} ${Bq[0]},${Bq[1]}`;
-gg.append('path').attr('d',q).attr('fill','none').attr('stroke','transparent').attr('stroke-width',12);gg.append('path').attr('d',q).attr('fill','none').attr('stroke',RCOL[i]).attr('stroke-width',2).attr('stroke-opacity',.85);}});
-const[sx,sy]=p([RS.sk[0],RS.sk[1]]);g.append('circle').attr('cx',sx).attr('cy',sy).attr('r',3.5).attr('fill','var(--ochre)');if(view==='crete')g.append('text').attr('x',sx-7).attr('y',sy+4).attr('text-anchor','end').attr('font-size',12).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--sea)').attr('stroke-width',3).text('Sklavokambos');};
+
 const DIGS=[
 {n:"Knossos (Anetaki)",lon:25.17,lat:35.305,y:"Dug 2011–2017; published 2024–25",d:"A rescue dig under the modern upper village of Knossos found a cult building and, in a pit in its floor, an ivory scepter carrying the longest Linear A text known: about 119 signs. Nobody can read it yet; the full text is still to be published."},
 {n:"Zominthos",lon:24.84,lat:35.255,y:"2019 season",d:"A palace-like building on Mount Ida at about 1,200 m. Its archive room was identified from a tablet in Hieroglyphic or Linear A script listing 217 tripod vessels; a small stone altar there carries Linear A too."},
@@ -425,24 +236,75 @@ const DIGS=[
 {n:"Petsophas (Palaikastro)",lon:26.3,lat:35.2,y:"Found 2012; published 2017 on",d:"Surface finds at the peak sanctuary: fragments of stone libation tables inscribed with the libation formula (PK Za 27, PK Za 28)."},
 {n:"Mount Juktas",lon:25.12,lat:35.22,y:"New readings 2026",d:"IO Za 2, a libation-table text from the summit sanctuary, has a new proposed reading (Schümann 2026) that takes i-da-ma-te as a goddess's name. A proposal built on Indo-European comparisons. The same text is the keystone of Tom Di Mino's 2026 Semitic reading, which takes the formula's opening verb as Semitic \"to dwell\". Two opposite language families, one stone; neither is accepted yet."},
 {n:"Iklaina (mainland)",lon:21.75,lat:37.0,y:"2025 find",d:"A Linear B fragment 1.5 cm tall from an archive dated about 1480/70–1390/70 BC: Linear B in use 100–150 years earlier than thought. If it holds, Mycenaean scribes were already writing around the time the Cretan palaces fell."}];
-const draw4=()=>{if(!on.dig)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const[[a,b],[c,d]]=B[view];const p=d3.geoMercator().fitExtent([[12,12],[W-12,H-12]],{type:"MultiPoint",coordinates:[[a,b],[c,d]]});const g=d3.select(s);
-for(const x of DIGS){if(view!=='crete'&&x.lat<35.6&&x.lat>34.8&&x.n!=="Knossos (Anetaki)")continue;const[px,py]=p([x.lon,x.lat]);if(px<0||py<0||px>W||py>H)continue;const gg=g.append('g').attr('tabindex',0).attr('role','button').attr('aria-label',x.n).style('cursor','pointer');const pick=()=>setNote(x.n+' — '+x.y,x.d);gg.on('click',pick).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});gg.append('circle').attr('cx',px).attr('cy',py).attr('r',12).attr('fill','transparent');gg.append('rect').attr('x',px-5).attr('y',py-5).attr('width',10).attr('height',10).attr('fill','var(--bg)').attr('stroke','var(--ink)').attr('stroke-width',2).attr('transform',`rotate(45 ${px} ${py})`);if(['Zominthos','Knossos (Anetaki)','Iklaina (mainland)'].includes(x.n)&&(view==='crete'||x.n.startsWith('Iklaina')))gg.append('text').attr('x',px+9).attr('y',x.n.startsWith('Knossos')?py+18:py-8).attr('font-size',11).attr('font-weight',600).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--sea)').attr('stroke-width',3).text(x.n.replace(' (Palaikastro)','').replace(' (mainland)',''));}};
-const drawAll=()=>{draw();draw2();draw3();draw4();};
-document.getElementById('recfig').innerHTML=figHTML('scepter');
-document.getElementById('reclist').innerHTML=DIGS.map(x=>`<div><h3>${esc(x.n)}</h3><div class="mut" style="font-size:13px;margin-bottom:4px">${esc(x.y)}</div><p>${esc(x.d)}</p></div>`).join('');
 
-const ro=new ResizeObserver(drawAll);ro.observe(s);
-const setView=v=>{view=v;for(const k of ['world','aegean','crete'])document.getElementById('v-'+k).classList.toggle('on',v===k);drawAll();};
-document.getElementById('v-world').addEventListener('click',()=>setView('world'));
-document.getElementById('v-aegean').addEventListener('click',()=>setView('aegean'));
-document.getElementById('v-crete').addEventListener('click',()=>setView('crete'));
-for(const b of document.querySelectorAll('[data-l]'))b.addEventListener('click',()=>{const l=b.dataset.l;on[l]=on[l]?0:1;b.classList.toggle('on',!!on[l]);drawAll();});
-fetch('land-50m.json').then(r=>r.json()).then(w=>{land=topojson.feature(w,w.objects.land);drawAll();}).catch(()=>{note.textContent='The coastlines did not load; the sites are still placed correctly. Tap a site.';});
-}
-</script>
-<script>
-{
-const svg=document.getElementById('sim');
+const ANCH=[
+[-3100,"c. 3100 BC","Minoan culture grows out of Neolithic Crete."],
+[-2100,"2100–1925 BC","Population booms at Knossos, Phaistos and Malia, with big building projects."],
+[-1910,"1928–1893 BC","Kamares pottery reaches Egypt (reign of Amenemhat II): the Egypt lane opens.","kamares"],
+[-1900,"c. 1900 BC","The first palaces are built."],
+[-1780,"18th century BC","Crete appears in the Mari texts on the Euphrates: the tin route."],
+[-1750,"1875–1700 BC","Cretan Hieroglyphic and Linear A develop; the earliest Linear A is at Phaistos."],
+[-1700,"c. 1700 BC","Earthquakes destroy the first palaces. They are rebuilt on a grander scale, with new palaces at other sites."],
+[-1680,"1750/1720–1490/1470 BC","Minoan expansion into the southern Aegean: Kythera, the Cyclades, Miletus."],
+[-1620,"before the eruption","Akrotiri's Flotilla Fresco: 14 craft, seven of them large ships.","flotilla2"],
+[-1610,"c. 1610 BC (contested)","Thera erupts and buries Akrotiri. Radiocarbon studies put it between about 1627 and 1525 BC."],
+[-1600,"c. 1600 BC","Rich shaft graves at Mycenae: the mainland's wealth rises.","liongate"],
+[-1480,"c. 1480/70 BC","Linear B already being written at Iklaina on the mainland (a 2025 find, if its dating holds)."],[-1475,"decades before 1450","Minoan towns start building defensive walls."],
+[-1470,"c. 1479–1425 BC","Keftiu envoys painted in Theban tombs. In Rekhmire's tomb their breechcloths are painted over with kilts, read by some as a change of power on Crete.","keftiu"],
+[-1455,"c. 1490/1470–1450 BC","A wave of violent destructions burns every palace except Knossos. The fire bakes the Hagia Triada, Zakros and Khania tablets.","tablet"],
+[-1450,"c. 1450 BC","Minoan-style frescoes painted in the palace at Avaris, Egypt."],
+[-1420,"c. 1450–1375 BC","Mycenaean Greeks rule from Knossos. Linear B replaces Linear A."],
+[-1375,"c. 1375 BC","Knossos itself is destroyed."]];
+const PAL=[{n:"Knossos",lon:25.163,lat:35.298,k:1},{n:"Phaistos",lon:24.81,lat:35.05},{n:"Malia",lon:25.49,lat:35.29},{n:"Zakros",lon:26.26,lat:35.1},{n:"Khania",lon:24.02,lat:35.51}];
+const COLN=[{n:"Kythera",lon:23.03,lat:36.22,from:-1900},{n:"Akrotiri",lon:25.4,lat:36.35,from:-1700,thera:1},{n:"Kea",lon:24.33,lat:37.66,from:-1700},{n:"Miletus",lon:27.28,lat:37.53,from:-1650}];
+const MYC=[{n:"Mycenae",lon:22.76,lat:37.73},{n:"Tiryns",lon:22.8,lat:37.6},{n:"Pylos",lon:21.69,lat:37.03}];
+const O={thera:1,quake:1,eruption:-1610,g:0.015,ratio:1,knossosLag:75,mcap:220,nb:1};
+function upf(n,y){if(n==="Levant"){if(y>=-1761&&y<-1731)return 0.5+0.5*(y+1761)/30;if(y>=-1595&&y<-1575)return 0.7+0.3*(y+1595)/20;}
+if(n==="Egypt"){if(y>=-1650&&y<-1550)return 0.85;if(y>=-1550)return 1.15;}
+if(n==="Miletus"&&y>=-1430&&y<-1400)return 0.6;return 1;}
+
+function runLong(o){const out=[];let P=60,K=0.05,F=6,M=0,R=0.1,take=null,end=null,harv=1,lostCyc=0,maxK=1;
+const lanes=[{n:"Egypt",open:-1920,w:0.25},{n:"Levant",open:-1780,w:0.25},{n:"Cyclades",open:-1720,w:0.2},{n:"Miletus",open:-1650,w:0.15},{n:"Mainland",open:-2100,w:0.15}];
+for(let y=-2100;y<=-1300;y++){if(y===-1900)K=Math.max(K,0.3);
+if(o.quake&&y===-1700){K*=0.5;P*=0.93;maxK=1.25;}
+if(o.thera&&y===o.eruption){F*=0.5;P*=0.9;harv=0.6;lostCyc=0.9;K*=0.85;}
+harv+=(1-harv)*0.08;let open=0;for(const l of lanes)if(y>=l.open)open+=l.w*(l.n==="Cyclades"?(1-lostCyc):1)*(o.nb?upf(l.n,y):1);lostCyc*=0.995;
+const Cs=0.5*F+30*K+0.1*P,share=M>0?M/(M+Cs):0;R=open*Math.min(1,F/40)*(1-0.7*share);const tools=Math.min(1,R/0.6);
+const Kc=(take?140:250)*(0.6+0.4*tools)*harv;P+=0.006*P*(1-P/Kc);if(y>=-1900&&!take)K+=0.02*(maxK-K)*(0.5+0.5*tools);
+const Ft=(take?20:10+100*K*Math.min(1,P/Kc));F+=0.05*(Ft-F);if(y>=-1720)M+=(M<1?0.6:o.g*M*(1-M/o.mcap))+0.6*share*R;
+if(!take&&y>-1600&&M>Cs*o.ratio){take=y;K=0.35;F*=0.5;P*=0.8;}if(take&&!end&&y===take+o.knossosLag){end=y;K=0.05;}
+out.push({y,P,K,F,M,C:Cs,R,share,take:!!take,end:!!end});}return{series:out,take,end};}
+
+const NB=[
+{n:"Egypt",col:"var(--ochre)",ph:[[-2100,-1802,"Middle Kingdom: one Egypt","mk",[31.3,27.6],4.2],[-1802,-1650,"13th Dynasty: many short reigns","d13",[31.3,28],3.2],[-1650,-1550,"Hyksos kings rule the Delta from Avaris","split",[31.6,30.6],1.5,"Hyksos"],[-1650,-1550,"Theban kings hold the south","split",[32.6,25.9],1.8,"Thebes"],[-1550,-1458,"New Kingdom: Egypt reunited","nk",[31.3,27.6],4.2],[-1458,-1300,"Egypt's empire reaches into Syria","nk",[33.6,29.8],6.2]]},
+{n:"Hittites",col:"var(--grn)",ph:[[-2100,-1720,"Anatolian city-states; Assyrian merchant colony at Kanesh","cs",[35.5,38.8],1.4],[-1720,-1650,"Anatolian kingdoms at war","war",[35.3,39],1.8],[-1650,-1590,"Hittite Old Kingdom: Aleppo and Babylon sacked","hit",[35.8,38.3],3.8],[-1590,-1430,"Hittites: murders, coups, lost lands","hitc",[34.6,40],2.2],[-1430,-1300,"Hittites recover and crush the west","hitn",[33.8,39.3],3.8]]},
+{n:"West Anatolia",col:"var(--grn)",dash:1,ph:[[-1650,-1430,"Arzawa, Luwian kingdom of the west coast","arz",[28.1,38],1.5],[-1430,-1400,"Assuwa: 22 western states revolt","asw",[27.9,39.2],2.2],[-1400,-1300,"Arzawa, between Hittites and Mycenaeans","arz2",[28.1,38],1.5]]},
+{n:"Mari",col:"var(--mag)",ph:[[-1800,-1761,"Mari: its letters name Kaptara (Crete)","mari",[40.9,34.55],1.6]]},
+{n:"Yamhad",col:"var(--mag)",ph:[[-1810,-1600,"Yamhad, the kingdom of Aleppo","yam",[37.3,36.1],2.2]]},
+{n:"Mitanni",col:"var(--mag)",ph:[[-1550,-1300,"Mitanni, Hurrian kingdom of the upper Euphrates","mit",[40,36.9],3.2]]},
+{n:"Babylon",col:"var(--blue)",ph:[[-1894,-1792,"Babylon, one city-state among many","ob",[44.4,32.5],0.9],[-1792,-1750,"Hammurabi's Babylon rules Mesopotamia","ob",[44.1,33.2],3.4],[-1750,-1595,"Babylon shrinks under Hammurabi's heirs","ob",[44.4,32.5],1.8],[-1595,-1570,"Babylon sacked; a gap","gap",[44.4,32.5],0.6],[-1570,-1300,"Kassite kings rule Babylonia","kas",[44.8,32.2],2.6]]},
+{n:"Assyria",col:"var(--ink)",ph:[[-2000,-1750,"Assur's merchants carry tin to Anatolia","oa",[43.26,35.46],1.1],[-1750,-1500,"Assur, a minor city","oa2",[43.26,35.46],0.6],[-1500,-1350,"Assur under Mitanni","oa3",[43.26,35.46],0.5],[-1350,-1300,"Assyria rising again","ma",[43.26,35.46],1.2]]},
+{n:"Levant ports",col:"var(--teal)",ph:[[-2100,-1300,"Ugarit and Byblos: ports under whoever is strongest","lev",[35.7,34.9],1.0]]},
+{n:"Cyprus",col:"var(--teal)",ph:[[-2100,-1300,"Cyprus (Alashiya): copper","cyp",[33.2,35.05],0.9]]}];
+const NBEV=[[-1792,"Hammurabi becomes king of Babylon and, over 40 years, takes all Mesopotamia."],[-1761,"Hammurabi destroys Mari (1760–1757 BC). The archive that names Crete in the tin trade ends, and the tin route loses its hub."],[-1650,"Hattusili I founds the Hittite kingdom. In Egypt, Hyksos kings rule the Delta from Avaris."],[-1600,"The Hittites take Aleppo: Yamhad, the great Syrian kingdom, is gone."],[-1595,"Mursili I sacks Babylon, ending Hammurabi's dynasty."],[-1590,"Mursili I is murdered on his return; decades of Hittite coups follow."],[-1550,"Ahmose takes Avaris and reunites Egypt. Mitanni rises on the upper Euphrates."],[-1457,"Thutmose III wins at Megiddo; Egypt's empire reaches toward the Euphrates."],[-1400,"The Hittites crush the Assuwa league of 22 western Anatolian states."]];
+const NBT=[
+["Egypt","The richest state in the region; Crete's main southern partner.","4: Middle Kingdom, 13th Dynasty, a split (Hyksos north, Thebes south), New Kingdom","Kamares pottery under Amenemhat II, Minoan frescoes at Avaris, Keftiu envoys in Theban tombs. Crete traded with every Egyptian regime, the Hyksos included."],
+["Hittites (central Anatolia)","City-states, then a kingdom that raided as far as Babylon.","4, plus decades of palace murders","No direct link known. Their wars in the west shaped the coast that Miletus faced."],
+["West Anatolia (Arzawa, Assuwa)","Luwian kingdoms and leagues on the Aegean coast.","3","The Miletus lane ran into this coast; Arzawa later sided with the Mycenaeans."],
+["Mari","A Euphrates kingdom and archive.","Ends: destroyed 1760–1757 BC","Its letters name Kaptara (Crete) and tin bound for it."],
+["Yamhad (Aleppo)","The great Syrian kingdom of its day.","Ends: taken by the Hittites c. 1600 BC","It stood behind the ports that faced Crete."],
+["Babylon","Mesopotamia's centre.","3: Hammurabi's dynasty, the 1595 sack, Kassite kings","The far end of the tin route."],
+["Assyria","Merchant city of Assur.","3","Its traders ran tin overland to Anatolia until about 1750 BC."],
+["Mitanni","Hurrian kingdom of the upper Euphrates.","Rises c. 1550 BC","Held the inland routes after Yamhad and Babylon fell."],
+["Levant ports (Ugarit, Byblos)","Trading cities.","Few at port level; their overlords changed often","Crete's eastern partners: ivory, gold-working, goods from inland."],
+["Cyprus (Alashiya)","Copper island.","None known","Copper, the main ingredient of Crete's bronze."],
+["Mainland Greece","Villages, then shaft-grave lords, then Mycenaean palaces.","Rises throughout","The power that took Crete."],
+["Crete","Palace states, perhaps under Knossos.","2 that we can see: palaces from c. 1900 BC, Mycenaean rule from c. 1450 BC","Linear A is unread, so any changes of rule inside Crete are invisible to us."]];
+const regAt=(pol,y)=>pol.ph.filter(q=>y>=q[0]&&y<q[1]);
+function longest(pol){let best=0,run=0,prev=null;for(let y=-2100;y<-1300;y+=5){const r=regAt(pol,y).map(q=>q[3]).filter(x=>!['cs','war','gap','split'].includes(x)).join('+')||null;if(r&&r===prev)run+=5;else run=r?5:0;prev=r;best=Math.max(best,run);}return best;}
+function changesBy(pol,y){let c=0,prev=undefined;for(let t=-2100;t<=y;t+=5){const r=regAt(pol,t).map(q=>q[3]).join('+')||null;if(prev!==undefined&&r!==prev&&prev!==null)c++;prev=r;}return c;}
+
+const SIM=(()=>{
 const R={
 kauda:[[24.08,34.84],[24.45,34.93],[24.76,35.01]],
 egypt:[[24.76,35.01],[25.6,33.3],[27.24,31.35],[29.9,31.25],[31.82,30.95],[33.5,31.3],[34.6,32.6],[35.3,33.9],[35.65,34.12],[35.0,35.0],[33.9,35.15],[31.5,35.5],[28.2,35.9],[26.3,35.15],[25.3,34.98],[24.76,35.01]],
@@ -462,7 +324,7 @@ const BASE=[
 {id:"ma",n:"Malia",lon:25.492,lat:35.293,pop:6000,land:20,ships:2,routes:["miletus"],real:6}];
 const PART=[{n:"Egypt",lon:31.82,lat:30.79},{n:"Cyprus",lon:33.4,lat:35.1},{n:"Ugarit",lon:35.78,lat:35.6},{n:"Byblos",lon:35.65,lat:34.12},{n:"Miletus",lon:27.28,lat:37.53},{n:"Lavrion",lon:24.05,lat:37.72},{n:"Laconia",lon:22.71,lat:36.79},{n:"Kauda",lon:24.08,lat:34.84}];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const $=id=>document.getElementById(id);
+
 const P={spd:4,hv:1,pop:1,pw:0.15,kp:300,kv:0.1,gw:1};
 let T,C,voy,year,week,acc,running=true,last=0,land=null,proj=null,paths={},lens={},yearLog;
 function km(r){let d=0;for(let i=1;i<r.length;i++){const[a,b]=r[i-1],[c,e]=r[i];const dx=(c-a)*Math.cos((b+e)/2*Math.PI/180)*111,dy=(e-b)*111;d+=Math.hypot(dx,dy);}return d;}
@@ -501,173 +363,227 @@ for(const g of pri){if(g==="grain"&&c.grain>c.pop*0.058*26)continue;const q=Math
 function arrive(v,c){for(const[g,q]of Object.entries(v.got)){c[g]=(c[g]||0)+q;c.seal+=1;}c.tabs+=1;}
 function kauda(){const hh=P.kp/5,wineL=hh*P.kv*1000-P.kp*5,units=Math.max(0,wineL/29),cloth=P.kp*0.02;const ht=C[0];ht.wine+=units;ht.cloth+=cloth;ht.seal+=2;ht.tabs+=1;yearLog.kauda={wine:units,cloth};voy.push({home:"kauda",r:"kauda",w:0,dur:1,load:{},got:{},traded:1,done:0,fade:2,kauda:1});}
 function endYear(){yearLog.prev={...yearLog,C:C.map(c=>({id:c.id,seal:c.seal}))};year+=1;for(const c of C){c.seal=0;c.tabs=0;c.rations=0;c.voy=0;c.shortfall=Math.max(0,c.shortfall-10);}yearLog.voyages=0;yearLog.crewWeeks=0;}
-function setup(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return false;proj=d3.geoMercator().fitExtent([[10,10],[W-10,H-10]],{type:"MultiPoint",coordinates:[[20.6,30.4],[36.3,38.3]]});
-const line=d3.line().curve(d3.curveCatmullRom.alpha(.5));const g=d3.select(svg);g.selectAll('*').remove();
-if(land)g.append('path').datum(land).attr('d',d3.geoPath(proj)).attr('fill','var(--land)').attr('stroke','var(--mut)').attr('stroke-width',.4).attr('stroke-opacity',.5);
-for(const[k,r]of Object.entries(R)){const p=g.append('path').attr('d',line(r.map(q=>proj(q)))).attr('fill','none').attr('stroke','var(--route)').attr('stroke-opacity',.35).attr('stroke-width',1.2);paths[k]=p.node();lens[k]=p.node().getTotalLength();}
-for(const x of PART){const[px,py]=proj([x.lon,x.lat]);g.append('rect').attr('x',px-4).attr('y',py-4).attr('width',8).attr('height',8).attr('fill','var(--ink)');g.append('text').attr('x',px+7).attr('y',py-6).attr('font-size',11).attr('fill','var(--mut)').attr('paint-order','stroke').attr('stroke','var(--sea)').attr('stroke-width',3).text(x.n);}
-for(const c of C){const[px,py]=proj([c.lon,c.lat]);g.append('circle').attr('id','t-'+c.id).attr('cx',px).attr('cy',py).attr('r',6).attr('fill','var(--clay)');g.append('text').attr('x',px).attr('y',py+(c.id==='ht'?18:-10)).attr('text-anchor','middle').attr('font-size',11).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--sea)').attr('stroke-width',3).text(c.n);}
-g.append('g').attr('id','ships');return true;}
-function render(frac){if(!proj&&!setup())return;const sg=d3.select('#ships');const pts=voy.map(v=>{const L=lens[v.r];let f=Math.min(1,(v.w+frac)/v.dur);if(!LOOP[v.r]&&!v.kauda)f=f<0.5?f*2:2-f*2;const pt=paths[v.r].getPointAtLength(L*f);return{x:pt.x,y:pt.y,k:v.kauda,full:Object.keys(v.got).length>0,done:v.done};});
-sg.selectAll('circle').data(pts).join('circle').attr('cx',d=>d.x).attr('cy',d=>d.y).attr('r',d=>d.k?3.5:4.5).attr('fill',d=>d.k?'var(--ochre)':d.full?'var(--teal)':'var(--bg)').attr('stroke',d=>d.k?'none':'var(--route)').attr('stroke-width',1.5).attr('opacity',d=>d.done?0.3:1);
-for(const c of C){d3.select('#t-'+c.id).attr('r',5+Math.min(10,Math.sqrt(c.seal)/2.5)).attr('fill',c.shortfall>8?'var(--ochre)':'var(--clay)');}
-const w=week%52;$('clock').textContent=`Year ${year} · ${MON[Math.floor(w/52*12)]}${season(w)?' · sailing season':' · ships in harbour'}`;}
-function table(){$('sim-tab').innerHTML=C.map(c=>`<tr><td>${c.n}</td><td>${Math.round(c.pop).toLocaleString()}</td><td>${Math.round(c.grain).toLocaleString()}</td><td>${Math.round(c.bronze).toLocaleString()} kg${c.shortfall>8?' · tools short':''}</td><td>${c.out}</td><td>${c.voy}</td><td>${Math.round(c.seal)}</td></tr>`).join('');}
-function evidence(){const src=week%52<20&&yearLog.prev?yearLog.prev.C.map(x=>({...x,...C.find(c=>c.id===x.id),seal:x.seal})):C;
-const ss=src.reduce((a,c)=>a+c.seal,0)||1,rs=BASE.reduce((a,c)=>a+c.real,0);
-$('ev-seal').innerHTML=BASE.map(b=>{const s=src.find(c=>c.id===b.id).seal/ss*100,r=b.real/rs*100;return`<div class="bar"><span>${b.n}</span><span class="track"><i style="width:${s.toFixed(1)}%;background:var(--teal)"></i><i style="width:${r.toFixed(1)}%;background:var(--clay)"></i></span></div>`;}).join('');
-const ratio=BASE.map(b=>({n:b.n,f:(b.real/rs)/((src.find(c=>c.id===b.id).seal/ss)||1e-9)})).sort((a,b)=>a.f-b.f);
-$('ev-seal-t').textContent=`Most under-represented in the real finds compared with the model: ${ratio[0].n} (${(ratio[0].f*100).toFixed(0)}% of expected), then ${ratio[1].n}. Most over-represented: ${ratio[ratio.length-1].n}. Where the finds fall far below the model, the archive probably didn't survive (no fire to bake it, or later building on top), or the paperwork went on something perishable. Turn Zakros\'s gateway role off and its paperwork collapses: a tiny farm hinterland can\'t explain 560 sealings, but goods passing through for the east can.`;
-const kw=(yearLog.kauda.wine||((P.kp/5)*P.kv*1000-P.kp*5)/29);$('ev-kw').textContent=`${Math.max(0,kw).toFixed(0)} units a year`;
-$('ev-kw-t').textContent=`What ${P.kp} people with ${P.kv} ha of vines per household could spare after drinking their own. HT 13 lists 130½ units (about 3,800 litres at Linear B's measure). ${Math.abs(kw-130.5)<40?'Close: a modest island community could plausibly fill that tablet.':kw<130.5?'Short: the Kaudans would need more vines, or they collected wine from beyond the island.':'More than enough: HT 13 could be one delivery among several.'}`;
-const pyears=976/3.07;$('ev-gr').textContent=`≈ ${Math.round(pyears)} person-years`;
-const crew=(yearLog.prev?yearLog.prev.crewWeeks:yearLog.crewWeeks)*0.058;$('ev-gr-t').textContent=`At about 0.6 kg of grain a day, 976 units feeds ${Math.round(pyears)} people for a year. All the simulated crews together ate about ${Math.round(crew)} units ${yearLog.prev?'last year':'so far this year'}. HT 102 is far too big for sailors alone: it reads like rations for a palace workforce, the sa-ra₂ personnel, which fits the June finding that people were counted as a resource.`;
-const v=yearLog.prev?yearLog.prev.voyages:yearLog.voyages,short=C.filter(c=>c.shortfall>8).map(c=>c.n);$('ev-br').textContent=`${v} voyages ${yearLog.prev?'last year':'so far'}`;
-$('ev-br-t').textContent=`Crete has almost no copper or tin, so every hoe and sickle depends on ships. ${short.length?'Tools are running short at '+short.join(', ')+': next harvest drops.':'No town is short of bronze right now.'} Cut the fleet's chances (lower the harvest so there is less to trade) and the shortfall spreads from the towns with the smallest farms.`;}
-function frame(t){const dt=last?Math.min(0.1,(t-last)/1000):0;last=t;if(running){acc+=dt*P.spd;while(acc>=1){acc-=1;weekTick();}}render(acc);if(Math.floor(t/400)!==Math.floor((t-dt*1000)/400)){table();evidence();}requestAnimationFrame(frame);}
-const bind=(id,f)=>{const el=$(id),o=$('o-'+id);const up=()=>{P[id]=+el.value;o.textContent=f(+el.value);};el.addEventListener('input',up);up();};
-bind('spd',v=>v+' weeks a second');bind('hv',v=>v<0.85?'poor':v>1.1?'rich':'normal');bind('pop',v=>'×'+v.toFixed(1));bind('pw',v=>v<0.2?'mostly ships':v>0.7?'mostly farms':'mixed');bind('kp',v=>v+' people');bind('gw',v=>v<0.1?'off':v>0.7?'strong':'partial');bind('kv',v=>v.toFixed(2)+' ha');
-$('pop').addEventListener('change',()=>{reset();});
-$('sim-play').addEventListener('click',()=>{running=!running;$('sim-play').textContent=running?'Pause':'Play';});
-$('sim-reset').addEventListener('click',()=>{reset();});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){running=false;$('sim-play').textContent='Play';}
-reset();const ro2=new ResizeObserver(()=>{proj=null;});ro2.observe(svg);
-fetch('land-50m.json').then(r=>r.json()).then(w=>{land=topojson.feature(w,w.objects.land);proj=null;}).catch(()=>{});
-requestAnimationFrame(frame);
-}
-</script>
 
-<script>
-{
+return {reset,weekTick,R,LOOP,BASE,P,get C(){return C},get voy(){return voy},get week(){return week},get year(){return year},get log(){return yearLog},km};
+})();
+const FOOT="<p>Sources: <a href=\"https://sigla.phis.me\">SigLA</a>, John Younger's <a href=\"http://www.people.ku.edu/~jyounger/LinearA/\">Linear A texts and lexicon</a>, Schrijver's studies of Hagia Triada headings and the ship sign (Minos), Chiapello on HT 13 and Kauda, and the counts summarised in <a href=\"https://en.wikipedia.org/wiki/Linear_A\">Wikipedia's Linear A article</a>. Coastlines: Natural Earth via world-atlas. Trade and subsistence: Britannica on Aegean trade; Bietak and Barnes on Tell el-Dab'a; Panagiotopoulos on the Keftiu paintings; Zeman-Wi\u015bniewska and Querci on Crete\u2013Cyprus routes; Vlachou and Vratsalis-Pantelaios on Gavdos. Our working notes live in <i>linear_a/LEXICON.md</i>.</p>\n<p>Neighbours: dates follow the Mesopotamian middle chronology (Bryce, Kuhrt, Freu); the sack of Babylon falls anywhere from 1595 to 1499 BC depending on the chronology. Mari was destroyed by Hammurabi in 1760\u20131757 BC; its archive names Kaptara (Crete). The Assuwa league of 22 states was crushed by Tudhaliya I/II around 1400 BC. The circles are sketches of influence, not borders.</p>\n<p>Pictures: museum photographs and facsimiles from Wikimedia Commons, credited under each picture with a link to its file page, where the licence is stated. Each was checked by eye; licences other than the Lion Gate's (CC BY-SA 2.5) were not confirmed here because the file pages would not load.</p>";
 const $=id=>document.getElementById(id);
-const ANCH=[
-[-3100,"c. 3100 BC","Minoan culture grows out of Neolithic Crete."],
-[-2100,"2100–1925 BC","Population booms at Knossos, Phaistos and Malia, with big building projects."],
-[-1910,"1928–1893 BC","Kamares pottery reaches Egypt (reign of Amenemhat II): the Egypt lane opens.","kamares"],
-[-1900,"c. 1900 BC","The first palaces are built."],
-[-1780,"18th century BC","Crete appears in the Mari texts on the Euphrates: the tin route."],
-[-1750,"1875–1700 BC","Cretan Hieroglyphic and Linear A develop; the earliest Linear A is at Phaistos."],
-[-1700,"c. 1700 BC","Earthquakes destroy the first palaces. They are rebuilt on a grander scale, with new palaces at other sites."],
-[-1680,"1750/1720–1490/1470 BC","Minoan expansion into the southern Aegean: Kythera, the Cyclades, Miletus."],
-[-1620,"before the eruption","Akrotiri's Flotilla Fresco: 14 craft, seven of them large ships.","flotilla2"],
-[-1610,"c. 1610 BC (contested)","Thera erupts and buries Akrotiri. Radiocarbon studies put it between about 1627 and 1525 BC."],
-[-1600,"c. 1600 BC","Rich shaft graves at Mycenae: the mainland's wealth rises.","liongate"],
-[-1480,"c. 1480/70 BC","Linear B already being written at Iklaina on the mainland (a 2025 find, if its dating holds)."],[-1475,"decades before 1450","Minoan towns start building defensive walls."],
-[-1470,"c. 1479–1425 BC","Keftiu envoys painted in Theban tombs. In Rekhmire's tomb their breechcloths are painted over with kilts, read by some as a change of power on Crete.","keftiu"],
-[-1455,"c. 1490/1470–1450 BC","A wave of violent destructions burns every palace except Knossos. The fire bakes the Hagia Triada, Zakros and Khania tablets.","tablet"],
-[-1450,"c. 1450 BC","Minoan-style frescoes painted in the palace at Avaris, Egypt."],
-[-1420,"c. 1450–1375 BC","Mycenaean Greeks rule from Knossos. Linear B replaces Linear A."],
-[-1375,"c. 1375 BC","Knossos itself is destroyed."]];
-const PAL=[{n:"Knossos",lon:25.163,lat:35.298,k:1},{n:"Phaistos",lon:24.81,lat:35.05},{n:"Malia",lon:25.49,lat:35.29},{n:"Zakros",lon:26.26,lat:35.1},{n:"Khania",lon:24.02,lat:35.51}];
-const COLN=[{n:"Kythera",lon:23.03,lat:36.22,from:-1900},{n:"Akrotiri",lon:25.4,lat:36.35,from:-1700,thera:1},{n:"Kea",lon:24.33,lat:37.66,from:-1700},{n:"Miletus",lon:27.28,lat:37.53,from:-1650}];
-const MYC=[{n:"Mycenae",lon:22.76,lat:37.73},{n:"Tiryns",lon:22.8,lat:37.6},{n:"Pylos",lon:21.69,lat:37.03}];
-const O={thera:1,quake:1,eruption:-1610,g:0.015,ratio:1,knossosLag:75,mcap:220,nb:1};
-function upf(n,y){if(n==="Levant"){if(y>=-1761&&y<-1731)return 0.5+0.5*(y+1761)/30;if(y>=-1595&&y<-1575)return 0.7+0.3*(y+1595)/20;}
-if(n==="Egypt"){if(y>=-1650&&y<-1550)return 0.85;if(y>=-1550)return 1.15;}
-if(n==="Miletus"&&y>=-1430&&y<-1400)return 0.6;return 1;}
-let RUN,Y=-1620,playing=false,land=null;
-function runLong(o){const out=[];let P=60,K=0.05,F=6,M=0,R=0.1,take=null,end=null,harv=1,lostCyc=0,maxK=1;
-const lanes=[{n:"Egypt",open:-1920,w:0.25},{n:"Levant",open:-1780,w:0.25},{n:"Cyclades",open:-1720,w:0.2},{n:"Miletus",open:-1650,w:0.15},{n:"Mainland",open:-2100,w:0.15}];
-for(let y=-2100;y<=-1300;y++){if(y===-1900)K=Math.max(K,0.3);
-if(o.quake&&y===-1700){K*=0.5;P*=0.93;maxK=1.25;}
-if(o.thera&&y===o.eruption){F*=0.5;P*=0.9;harv=0.6;lostCyc=0.9;K*=0.85;}
-harv+=(1-harv)*0.08;let open=0;for(const l of lanes)if(y>=l.open)open+=l.w*(l.n==="Cyclades"?(1-lostCyc):1)*(o.nb?upf(l.n,y):1);lostCyc*=0.995;
-const Cs=0.5*F+30*K+0.1*P,share=M>0?M/(M+Cs):0;R=open*Math.min(1,F/40)*(1-0.7*share);const tools=Math.min(1,R/0.6);
-const Kc=(take?140:250)*(0.6+0.4*tools)*harv;P+=0.006*P*(1-P/Kc);if(y>=-1900&&!take)K+=0.02*(maxK-K)*(0.5+0.5*tools);
-const Ft=(take?20:10+100*K*Math.min(1,P/Kc));F+=0.05*(Ft-F);if(y>=-1720)M+=(M<1?0.6:o.g*M*(1-M/o.mcap))+0.6*share*R;
-if(!take&&y>-1600&&M>Cs*o.ratio){take=y;K=0.35;F*=0.5;P*=0.8;}if(take&&!end&&y===take+o.knossosLag){end=y;K=0.05;}
-out.push({y,P,K,F,M,C:Cs,R,share,take:!!take,end:!!end});}return{series:out,take,end};}
+SIM.reset();
+const esc=_esc;
+const VIEWS={east:[[20.2,29.6],[37,41.4]],wide:[[20.5,24],[46.5,41.8]],aegean:[[21.6,34.2],[28.6,38.6]],crete:[[23.45,34.7],[26.4,35.72]],south:[[23.6,34.55],[25.4,35.45]],central:[[24.55,34.95],[25.75,35.42]]};
+const LAYERS=[{id:"sites",n:"Tablets and finds",c:"var(--clay)"},{id:"lanes",n:"Sea lanes",c:"var(--route)"},{id:"partners",n:"Trade partners",c:"var(--saff)"},{id:"neigh",n:"Neighbours",c:"var(--vio)"},{id:"fleet",n:"Fleet",c:"var(--blue)"},{id:"rings",n:"Shared rings",c:"var(--ochre)"},{id:"digs",n:"Recent digs",c:"#fff"},{id:"life",n:"Daily life",c:"var(--grn)"}];
+const LANE_OPEN={"East to the Levant":-1780,"South to Egypt":-1920,"Straight to Cyprus":-1780,"North to the mainland":-2100,"Up the Cyclades":-1720,"Into the east Aegean":-1650};
+const OFFLAB=new Set(['Miletus','Kythera','Thera (Akrotiri)','Samothrace','Kea','Troy','Tel Haror','Melos']);
+const LOFF={Knossos:[9,-5,'start'],Phaistos:[9,15,'start'],Archanes:[0,17,'middle'],'Mount Juktas':[-9,4,'end'],Tylissos:[-8,-6,'end'],Kommos:[-9,12,'end'],Petsophas:[0,-10,'middle'],Gournia:[0,-10,'middle']};
 const fmt=y=>Math.abs(Math.round(y))+' BC';
-function recompute(){RUN=runLong(O);const at=y=>RUN.series.find(s=>s.y===y);
-$('lr-take').textContent=RUN.take?fmt(RUN.take):'Not before 1300 BC';
-$('lr-take-t').textContent=RUN.take?`In this run the mainland overtakes Crete in ${fmt(RUN.take)} and Knossos falls in ${RUN.end?fmt(RUN.end):'after 1300 BC'}. The dated destructions are about 1490/1470–1450 BC and about 1375 BC. ${Math.abs(RUN.take+1455)<=25?'This run lands inside the anchors.':'This run misses the anchors: the settings disagree with what happened.'}`:'With these settings the mainland never catches up before 1300 BC, which history rules out.';
-const pre=at(Math.max(-2100,O.eruption-1));$('lr-fleet').textContent=`≈ ${Math.round(pre.F)} large ships`;
-$('lr-fleet-t').textContent=`Crete's whole fleet just before the eruption, in this run. Akrotiri's fresco shows seven large ships for one town, so this is roughly a dozen harbour towns at Akrotiri's scale. The year simulation above runs 21 ships between five palace towns, which leaves room for the rest of the island's harbours.`;
-const no=runLong({...O,thera:0}),dd=RUN.take&&no.take?no.take-RUN.take:null;
-$('lr-thera-o').textContent=O.thera?(dd===null?'—':dd===0?'No change':(Math.abs(dd)+(dd>0?' years earlier':' years later'))):'Switched off';
-$('lr-thera-t').textContent=O.thera?`Compared with a run with no eruption: the fleet halves, the Cyclades lane is lost and harvests fail for years, but Crete recovers, and the takeover moves by only ${dd===null?'—':Math.abs(dd)+' years'}. The anchors agree: roughly 150 years separate the eruption from the destructions. The volcano weakened Crete; the mainland's rise decided it.`:'Switch the eruption back on to compare.';}
-function drawChart(){const s=$('lrchart'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const m={l:34,r:10,t:10,b:24},iw=W-m.l-m.r,ih=H-m.t-m.b;
-const x=y=>m.l+(y+2100)/800*iw,mx=Math.max(...RUN.series.map(d=>Math.max(d.P,d.F,d.C,d.M))),yy=v=>m.t+ih-v/mx*ih;
-const pl=k=>'M'+RUN.series.filter((d,i)=>i%2===0).map(d=>`${x(d.y).toFixed(1)},${yy(d[k]).toFixed(1)}`).join('L');
-let h='';for(const t of[-2100,-1900,-1700,-1500,-1300])h+=`<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mut)">${-t}</text>`;
-for(const a of ANCH)if(a[0]>=-2100)h+=`<line x1="${x(a[0])}" x2="${x(a[0])}" y1="${m.t+ih-6}" y2="${m.t+ih}" stroke="var(--mut)"/>`;
-if(O.thera)h+=`<line x1="${x(O.eruption)}" x2="${x(O.eruption)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ochre)" stroke-dasharray="3 3"/>`;
-if(RUN.take)h+=`<line x1="${x(RUN.take)}" x2="${x(RUN.take)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--vio)" stroke-dasharray="3 3"/>`;
-h+=`<path d="${pl('P')}" fill="none" stroke="var(--clay)" stroke-width="2"/><path d="${pl('F')}" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="${pl('C')}" fill="none" stroke="var(--teal)" stroke-width="2"/><path d="${pl('M')}" fill="none" stroke="var(--vio)" stroke-width="2"/>`;
-h+=`<line x1="${x(Y)}" x2="${x(Y)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-width="1.5"/>`;s.innerHTML=h;}
-function drawMap(){const s=$('lrmap'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const p=d3.geoMercator().fitExtent([[8,8],[W-8,H-8]],{type:"MultiPoint",coordinates:[[21.4,34.6],[28.3,38.1]]});
-const d=RUN.series.find(q=>q.y===Y)||RUN.series[0],g=d3.select(s);g.selectAll('*').remove();
-if(land)g.append('path').datum(land).attr('d',d3.geoPath(p)).attr('fill','var(--land)').attr('stroke','var(--mut)').attr('stroke-width',.4).attr('stroke-opacity',.5);
-const cr=p([25.1,35.25]);const lane=(to,w,lab,open)=>{if(Y<open)return;const[q1,q2]=p(to);const cm=d.share||0;g.append('line').attr('x1',cr[0]).attr('y1',cr[1]).attr('x2',q1).attr('y2',q2).attr('stroke',cm>0.5||d.take?'var(--vio)':'var(--route)').attr('stroke-width',Math.max(0.6,d.R*w*9)).attr('stroke-opacity',.7);if(lab)g.append('text').attr('x',q1).attr('y',q2-4).attr('font-size',11).attr('text-anchor','middle').attr('fill','var(--mut)').text(lab);};
-lane([28.2,34.75],1,'to Egypt and the Levant',-1920);lane([23.03,36.22],0.6,'',-2100);lane([24.5,36.75],0.8,'',-1720);lane([27.28,37.53],0.6,'',-1650);
-for(const c of COLN){if(Y<c.from)continue;const[x,y]=p([c.lon,c.lat]);const dead=c.thera&&O.thera&&Y>=O.eruption;g.append('circle').attr('cx',x).attr('cy',y).attr('r',4).attr('fill',dead?'var(--mut)':'var(--clay)').attr('fill-opacity',dead?.5:.8);g.append('text').attr('x',x+6).attr('y',y+4).attr('font-size',11).attr('fill','var(--ink)').text(c.n+(dead?' (buried)':''));}
-for(const c of PAL){const[x,y]=p([c.lon,c.lat]);const burned=d.take&&!c.k,gone=d.end;const r=Y<-1900?2.5:3+d.K*7;g.append('circle').attr('cx',x).attr('cy',y).attr('r',r).attr('fill',burned||gone?'var(--mut)':c.k&&d.take?'var(--vio)':'var(--clay)');if(burned||gone)g.append('text').attr('x',x).attr('y',y+3.5).attr('font-size',11).attr('text-anchor','middle').attr('fill','var(--bg)').text('×');}
-const kn=p([25.163,35.298]);g.append('text').attr('x',kn[0]).attr('y',kn[1]-14).attr('font-size',11).attr('text-anchor','middle').attr('fill','var(--ink)').text(d.end?'Knossos destroyed':d.take?'Knossos (Mycenaean)':'Knossos');
-for(const c of MYC){if(d.M<3)continue;const[x,y]=p([c.lon,c.lat]);const sz=3+Math.sqrt(d.M)*0.9;g.append('rect').attr('x',x-sz/2).attr('y',y-sz/2).attr('width',sz).attr('height',sz).attr('fill','var(--vio)');g.append('text').attr('x',x+sz/2+4).attr('y',y+4).attr('font-size',11).attr('fill','var(--ink)').text(c.n);}
-const ships=Math.round(d.F/5);for(let i=0;i<ships;i++){const[x0,y0]=p([24.3+(i%9)*0.28,35.62+Math.floor(i/9)*0.12]);g.append('path').attr('d',`M${x0-4},${y0} L${x0+4},${y0} L${x0+2},${y0+3} L${x0-2},${y0+3}Z`).attr('fill',d.take?'var(--vio)':'var(--blue)');}
-g.append('text').attr('x',p([24.3,35.62])[0]).attr('y',p([24.3,35.62])[1]-8).attr('font-size',11).attr('fill','var(--mut)').text(`≈ ${Math.round(d.F)} large ships (each mark = 5)`);
-$('lr-year').textContent=fmt(Y);$('o-lry').textContent=fmt(Y);
-const near=ANCH.reduce((b,a)=>Math.abs(a[0]-Y)<Math.abs(b[0]-Y)?a:b);for(const li of document.querySelectorAll('#anch li'))li.classList.toggle('now',+li.dataset.y===near[0]&&Math.abs(near[0]-Y)<=20);}
+let RUN=runLong(O);const at=y=>RUN.series[Math.max(0,Math.min(800,Math.round(y)+2100))];
+const st={ch:0,year:-1500,view:'east',box:VIEWS.east,on:new Set(['sites','lanes','partners']),card:null,focus:null,ring:null,sim:false};
+let land=null,proj=null;
+const svg=$('map'),tb=$('tb');
 
-const NB=[
-{n:"Egypt",col:"var(--ochre)",ph:[[-2100,-1802,"Middle Kingdom: one Egypt","mk",[31.3,27.6],4.2],[-1802,-1650,"13th Dynasty: many short reigns","d13",[31.3,28],3.2],[-1650,-1550,"Hyksos kings rule the Delta from Avaris","split",[31.6,30.6],1.5,"Hyksos"],[-1650,-1550,"Theban kings hold the south","split",[32.6,25.9],1.8,"Thebes"],[-1550,-1458,"New Kingdom: Egypt reunited","nk",[31.3,27.6],4.2],[-1458,-1300,"Egypt's empire reaches into Syria","nk",[33.6,29.8],6.2]]},
-{n:"Hittites",col:"var(--grn)",ph:[[-2100,-1720,"Anatolian city-states; Assyrian merchant colony at Kanesh","cs",[35.5,38.8],1.4],[-1720,-1650,"Anatolian kingdoms at war","war",[35.3,39],1.8],[-1650,-1590,"Hittite Old Kingdom: Aleppo and Babylon sacked","hit",[35.8,38.3],3.8],[-1590,-1430,"Hittites: murders, coups, lost lands","hitc",[34.6,40],2.2],[-1430,-1300,"Hittites recover and crush the west","hitn",[33.8,39.3],3.8]]},
-{n:"West Anatolia",col:"var(--grn)",dash:1,ph:[[-1650,-1430,"Arzawa, Luwian kingdom of the west coast","arz",[28.1,38],1.5],[-1430,-1400,"Assuwa: 22 western states revolt","asw",[27.9,39.2],2.2],[-1400,-1300,"Arzawa, between Hittites and Mycenaeans","arz2",[28.1,38],1.5]]},
-{n:"Mari",col:"var(--mag)",ph:[[-1800,-1761,"Mari: its letters name Kaptara (Crete)","mari",[40.9,34.55],1.6]]},
-{n:"Yamhad",col:"var(--mag)",ph:[[-1810,-1600,"Yamhad, the kingdom of Aleppo","yam",[37.3,36.1],2.2]]},
-{n:"Mitanni",col:"var(--mag)",ph:[[-1550,-1300,"Mitanni, Hurrian kingdom of the upper Euphrates","mit",[40,36.9],3.2]]},
-{n:"Babylon",col:"var(--blue)",ph:[[-1894,-1792,"Babylon, one city-state among many","ob",[44.4,32.5],0.9],[-1792,-1750,"Hammurabi's Babylon rules Mesopotamia","ob",[44.1,33.2],3.4],[-1750,-1595,"Babylon shrinks under Hammurabi's heirs","ob",[44.4,32.5],1.8],[-1595,-1570,"Babylon sacked; a gap","gap",[44.4,32.5],0.6],[-1570,-1300,"Kassite kings rule Babylonia","kas",[44.8,32.2],2.6]]},
-{n:"Assyria",col:"var(--ink)",ph:[[-2000,-1750,"Assur's merchants carry tin to Anatolia","oa",[43.26,35.46],1.1],[-1750,-1500,"Assur, a minor city","oa2",[43.26,35.46],0.6],[-1500,-1350,"Assur under Mitanni","oa3",[43.26,35.46],0.5],[-1350,-1300,"Assyria rising again","ma",[43.26,35.46],1.2]]},
-{n:"Levant ports",col:"var(--teal)",ph:[[-2100,-1300,"Ugarit and Byblos: ports under whoever is strongest","lev",[35.7,34.9],1.0]]},
-{n:"Cyprus",col:"var(--teal)",ph:[[-2100,-1300,"Cyprus (Alashiya): copper","cyp",[33.2,35.05],0.9]]}];
-const NBEV=[[-1792,"Hammurabi becomes king of Babylon and, over 40 years, takes all Mesopotamia."],[-1761,"Hammurabi destroys Mari (1760–1757 BC). The archive that names Crete in the tin trade ends, and the tin route loses its hub."],[-1650,"Hattusili I founds the Hittite kingdom. In Egypt, Hyksos kings rule the Delta from Avaris."],[-1600,"The Hittites take Aleppo: Yamhad, the great Syrian kingdom, is gone."],[-1595,"Mursili I sacks Babylon, ending Hammurabi's dynasty."],[-1590,"Mursili I is murdered on his return; decades of Hittite coups follow."],[-1550,"Ahmose takes Avaris and reunites Egypt. Mitanni rises on the upper Euphrates."],[-1457,"Thutmose III wins at Megiddo; Egypt's empire reaches toward the Euphrates."],[-1400,"The Hittites crush the Assuwa league of 22 western Anatolian states."]];
-const NBT=[
-["Egypt","The richest state in the region; Crete's main southern partner.","4: Middle Kingdom, 13th Dynasty, a split (Hyksos north, Thebes south), New Kingdom","Kamares pottery under Amenemhat II, Minoan frescoes at Avaris, Keftiu envoys in Theban tombs. Crete traded with every Egyptian regime, the Hyksos included."],
-["Hittites (central Anatolia)","City-states, then a kingdom that raided as far as Babylon.","4, plus decades of palace murders","No direct link known. Their wars in the west shaped the coast that Miletus faced."],
-["West Anatolia (Arzawa, Assuwa)","Luwian kingdoms and leagues on the Aegean coast.","3","The Miletus lane ran into this coast; Arzawa later sided with the Mycenaeans."],
-["Mari","A Euphrates kingdom and archive.","Ends: destroyed 1760–1757 BC","Its letters name Kaptara (Crete) and tin bound for it."],
-["Yamhad (Aleppo)","The great Syrian kingdom of its day.","Ends: taken by the Hittites c. 1600 BC","It stood behind the ports that faced Crete."],
-["Babylon","Mesopotamia's centre.","3: Hammurabi's dynasty, the 1595 sack, Kassite kings","The far end of the tin route."],
-["Assyria","Merchant city of Assur.","3","Its traders ran tin overland to Anatolia until about 1750 BC."],
-["Mitanni","Hurrian kingdom of the upper Euphrates.","Rises c. 1550 BC","Held the inland routes after Yamhad and Babylon fell."],
-["Levant ports (Ugarit, Byblos)","Trading cities.","Few at port level; their overlords changed often","Crete's eastern partners: ivory, gold-working, goods from inland."],
-["Cyprus (Alashiya)","Copper island.","None known","Copper, the main ingredient of Crete's bronze."],
-["Mainland Greece","Villages, then shaft-grave lords, then Mycenaean palaces.","Rises throughout","The power that took Crete."],
-["Crete","Palace states, perhaps under Knossos.","2 that we can see: palaces from c. 1900 BC, Mycenaean rule from c. 1450 BC","Linear A is unread, so any changes of rule inside Crete are invisible to us."]];
-const regAt=(pol,y)=>pol.ph.filter(q=>y>=q[0]&&y<q[1]);
-function longest(pol){let best=0,run=0,prev=null;for(let y=-2100;y<-1300;y+=5){const r=regAt(pol,y).map(q=>q[3]).filter(x=>!['cs','war','gap','split'].includes(x)).join('+')||null;if(r&&r===prev)run+=5;else run=r?5:0;prev=r;best=Math.max(best,run);}return best;}
-function changesBy(pol,y){let c=0,prev=undefined;for(let t=-2100;t<=y;t+=5){const r=regAt(pol,t).map(q=>q[3]).join('+')||null;if(prev!==undefined&&r!==prev&&prev!==null)c++;prev=r;}return c;}
-function drawNb(){const s=$('nbmap'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const p=d3.geoMercator().fitExtent([[8,8],[W-8,H-8]],{type:"MultiPoint",coordinates:[[20.5,24],[46.5,41.5]]});const path=d3.geoPath(p);
-const d=RUN.series.find(q=>q.y===Y)||RUN.series[0],g=d3.select(s);g.selectAll('*').remove();
-if(land)g.append('path').datum(land).attr('d',path).attr('fill','var(--land)').attr('stroke','var(--mut)').attr('stroke-width',.4).attr('stroke-opacity',.5);
-const small=W<560,labs=[];
-for(const pol of NB)for(const q of regAt(pol,Y)){const c=d3.geoCircle().center(q[4]).radius(q[5])();g.append('path').datum(c).attr('d',path).attr('fill',pol.col).attr('fill-opacity',.16).attr('stroke',pol.col).attr('stroke-width',1.2).attr('stroke-dasharray',pol.dash?'4 3':null);labs.push([q[4],q[6]||pol.n]);}
-const mr=0.5+Math.sqrt(Math.max(0,d.M))*0.11;if(Y>=-1900||d.M>1){g.append('path').datum(d3.geoCircle().center([22.6,37.6]).radius(mr)()).attr('d',path).attr('fill','var(--vio)').attr('fill-opacity',.2).attr('stroke','var(--vio)');labs.push([[22.6,37.6],d.take?"Mycenaeans":"Mainland"]);}
-const cr=d.end?0.4:0.5+d.K*0.9;g.append('path').datum(d3.geoCircle().center([24.9,35.2]).radius(cr)()).attr('d',path).attr('fill',d.take?'var(--vio)':'var(--clay)').attr('fill-opacity',.3).attr('stroke',d.take?'var(--vio)':'var(--clay)');labs.push([[24.9,34.6],d.end?"Crete (Knossos fallen)":d.take?"Crete (Mycenaean)":"Crete"]);
-const kr=p([24.9,35.2]);for(const[n,to]of[["Egypt",[31.6,31.0]],["Levant",[35.6,34.6]],["Miletus",[27.28,37.53]]]){const f=O.nb?upf(n,Y):1;const t=p(to);g.append('line').attr('x1',kr[0]).attr('y1',kr[1]).attr('x2',t[0]).attr('y2',t[1]).attr('stroke',f<1?'var(--clay)':'var(--route)').attr('stroke-width',Math.max(.6,2.4*f*(d.R||.2)/.6)).attr('stroke-opacity',.6).attr('stroke-dasharray',f<1?'4 3':null);}
-if(!small)for(const[c,n]of labs){const[x,y]=p(c);g.append('text').attr('x',x).attr('y',y+4).attr('text-anchor','middle').attr('font-size',11).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--sea)').attr('stroke-width',3).text(n);}
-const live=NB.flatMap(pol=>regAt(pol,Y).map(q=>`<li><b>${_esc(pol.n)}:</b> ${_esc(q[2])}</li>`)).join('');
-const ev=NBEV.filter(e=>Math.abs(e[0]-Y)<=15).map(e=>`<span class="ev"><b>${Math.abs(e[0])} BC.</b> ${_esc(e[1])}</span>`).join('');
-$('nb-now').innerHTML=`<b>${fmt(Y)}</b>${ev}<ul>${live}</ul>`;
-const partners=NB.filter(q=>["Egypt","Levant ports","Yamhad","Mari","Mitanni","Cyprus","West Anatolia"].includes(q.n));const ch=partners.reduce((a,q)=>a+changesBy(q,Y),0);
-$('nb-deal').textContent=ch+(ch===1?' change':' changes');$('nb-deal-t').textContent=`Changes of rule among Crete's trading neighbours (Egypt, the Syrian kingdoms behind the Levant ports, Cyprus, west Anatolia) between 2100 BC and ${fmt(Y)}. Crete's ships kept sailing through all of them.`;}
-function nbStatic(){$('nbtab').innerHTML=NBT.map(r=>`<tr><td>${_esc(r[0])}</td><td>${_esc(r[1])}</td><td>${_esc(r[2])}</td><td>${_esc(r[3])}</td></tr>`).join('');
-const L=NB.filter(q=>q.ph.length>1||q.ph[0][1]-q.ph[0][0]<700).map(q=>[q.n,longest(q)]).sort((a,b)=>b[1]-a[1]);const cr=RUN.take?RUN.take+1900:0;
-$('nb-stab').textContent=`Crete: ≈ ${cr} years`;$('nb-stab-t').textContent=`Crete's palaces ran about ${cr} years under one system, from the first palaces to the takeover in this run. The longest unbroken stretches next door: ${L.slice(0,4).map(q=>q[0]+' '+q[1]).join(', ')} years (within 2100–1300 BC). Part of Crete's calm may be our blindness: no Minoan king list survives. And it is the palaces' calm: the people the tablets count alongside goods left no record of how stable their lives were.`;
-const off=runLong({...O,nb:0}),on=runLong({...O,nb:1}),dd=on.take&&off.take?off.take-on.take:null;
-$('nb-eff').textContent=dd===null?'—':dd===0?'No change':Math.abs(dd)+(Math.abs(dd)===1?' year':' years')+(dd>0?' earlier':' later');
-$('nb-eff-t').textContent=`Takeover with the neighbours' upheavals on, compared with a quiet neighbourhood. The fall of Mari halves the Levant lane for a generation and the 1595 sack dents it again; divided Egypt trades a little less, and reunited Egypt a little more. ${O.nb?'Switched on now.':'Switched off now; the comparison still runs.'} Crete's lanes bend but don't break: no single neighbour's collapse decides its fate in the model.`;}
-function all(){drawChart();drawMap();drawNb();}
-$('anch').innerHTML=ANCH.map(a=>`<li tabindex="0" data-y="${a[0]}"><b>${a[1]}</b><span>${a[2]}${a[3]?figHTML(a[3]):''}</span></li>`).join('');
-for(const li of document.querySelectorAll('#anch li')){const go=()=>{Y=Math.max(-2100,+li.dataset.y);$('lry').value=Y;all();};li.addEventListener('click',go);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});}
-$('lry').addEventListener('input',e=>{Y=+e.target.value;all();});
-const up=()=>{O.nb=$('lr-nb').checked?1:0;O.thera=$('lr-thera').checked?1:0;O.quake=$('lr-quake').checked?1:0;O.eruption=+$('lre').value;O.g=+$('lrg').value;$('o-lre').textContent=fmt(O.eruption);$('o-lrg').textContent=O.g<0.0135?'slow':O.g>0.0165?'fast':'as anchored';recompute();nbStatic();all();};
-for(const id of['lr-thera','lr-quake','lre','lrg','lr-nb'])$(id).addEventListener('input',up);
-$('lr-play').addEventListener('click',()=>{playing=!playing;$('lr-play').textContent=playing?'Pause':'Play the centuries';if(playing&&Y>=-1300)Y=-2100;});
-let lt=0;const tick=t=>{if(playing&&t-lt>60){lt=t;Y=Math.min(-1300,Y+5);$('lry').value=Y;all();if(Y>=-1300){playing=false;$('lr-play').textContent='Play the centuries';}}requestAnimationFrame(tick);};
-up();const ro3=new ResizeObserver(all);ro3.observe($('lrmap'));ro3.observe($('lrchart'));ro3.observe($('nbmap'));requestAnimationFrame(tick);
-fetch('land-50m.json').then(r=>r.json()).then(w=>{land=topojson.feature(w,w.objects.land);all();}).catch(()=>{});
+/* ---------- the stories ---------- */
+const CH=[
+{id:"start",t:"An island that kept accounts",era:"c. 1800–1450 BC",year:-1500,view:"east",on:["sites","lanes","partners"],
+body:`<p>For about 350 years, scribes on Crete wrote in a script we call Linear A. Roughly 1,500 inscriptions survive. Most are a few lines on clay, and most come from one country house at Hagia Triada.</p><p>We can sound the signs out, because the Mycenaean Greeks borrowed them for Linear B. Sounded out, it's a language nobody recognises.</p><p>This chart gathers what the tablets, the digs and our own simulations say. Each story moves the map and the years. Tap anything on the map for its card, or drag the band along the bottom and watch Crete's world change.</p>`,figs:["tablet"]},
+{id:"kauda",t:"A jar of wine from Kauda",era:"Tablet HT 13, c. 1450 BC",year:-1460,view:"south",on:["sites","lanes","life"],focus:[24.08,34.84],
+body:`<p>HT 13 opens with <i>ka-u-de-ta</i> and the wine sign. Our reading: "from the Kaudans". Kauda (Gavdos) is the small island south of Crete, on the sailing lane to Egypt.</p><p>The tablet lists six entries and a <i>ku-ro</i>, a total, of 130½ units. That's about 3,800 litres by Linear B's measure. One line is damaged. The sum only works if the damaged entry was 5, not 5½. Try it:</p>`,widget:"sum",
+after:`<p>Could Kauda fill that jar? A survey of Gavdos found prehistoric loom weights and spindle whorls across the island: herders and weavers. In our year simulation, 300 islanders with a tenth of a hectare of vines each could spare about 155 units a year. A modest island could have paid this tablet.</p>`,figs:["grapes"]},
+{id:"fleet",t:"Seven ships in a fresco",era:"Akrotiri, before the eruption",year:-1620,view:"aegean",on:["sites","lanes","fleet"],focus:[25.4,36.35],
+body:`<p>On a wall at Akrotiri, on Thera, a painter showed a fleet arriving at a harbour town: fourteen craft, seven of them large oared ships. That is one town's navy, painted from life.</p>`,widget:"fleet",
+after:`<p>The tablets know ships too. On HT 94 a ship sign is counted after groups of men, with 20 beside it: a crew. The year simulation sends crews of 20 and feeds them from the palace stores.</p>`,figs:["flotilla2","flotilla"]},
+{id:"year",t:"One year at sea",era:"A Neopalatial year, simulated week by week",year:-1500,view:"east",on:["partners"],sim:true,
+body:`<p>Crete has almost no copper or tin, so every bronze sickle depends on ships. Watch a year go by: harvests in summer, wine in autumn, ships out from spring to autumn with cloth, oil and wine, home with copper, tin and grain. Every consignment gets sealed, and the seals pile up as paperwork.</p>`,widget:"sim",
+after:`<p>What the run says about the finds. Zakros only gets its real share of the paperwork when it works as a gateway, sealing other towns' trade. Knossos and Malia should hold a quarter and an eighth of the island's records, yet the finds give them 6% and 0.3%. Their late archives didn't survive. Hagia Triada burned, so its archive did.</p>`,figs:["ingot"]},
+{id:"thera",t:"The mountain that blew",era:"Thera erupts, c. 1610 BC (contested: 1627–1525)",year:-1615,view:"aegean",on:["sites","lanes","fleet"],focus:[25.4,36.4],play:[-1625,-1590],
+body:`<p>Thera exploded in one of the largest eruptions humans have seen and buried Akrotiri under ash. Oddly, the ash is why we have Akrotiri's sealed documents: they were never baked, but nothing disturbed them.</p><p>In the long-run model the eruption halves Crete's fleet, cuts the Cyclades lane and ruins harvests for years. Then Crete recovers.</p>`,widget:"thera",
+after:`<p>The dates agree with the model: about 150 years separate the eruption from the fires that ended the palaces. The volcano weakened Crete. The mainland's rise decided it.</p>`,figs:["saffron"]},
+{id:"rings",t:"Rings that travel",era:"Sealings, c. 1500–1450 BC",year:-1460,view:"crete",on:["sites","rings"],
+body:`<p>Minoan officials sealed documents with gold signet rings. The same ring's impression turns up at several sites: one hand, or one office, reaching across the island.</p><p>Hagia Triada sits in every ring we drew, partly because it has the most sealings in which to find a match. Akrotiri's sealings were stamped somewhere else and shipped in. Authority crossed the sea as a lump of clay.</p>`,widget:"rings",
+after:`<p>Zakros holds about 555 sealings, and 486 of them are flat-based nodules, the kind that sealed folded documents. That's paperwork arriving: Zakros as a gateway, again. Same-ring impressions are known from about 13 Cretan sites, plus Samothrace and four Mycenaean contexts.</p>`,figs:["harvester"]},
+{id:"people",t:"People in the ledgers",era:"Hagia Triada, c. 1450 BC",year:-1460,view:"central",on:["sites","life"],focus:[24.792,35.059],
+body:`<p>The tablets count people the way they count wine and figs. On HT 94, groups of men and a ship's crew sit beside figs and wine, then names at one unit each, then a total. A bare 1 after a name is one unit of a resource.</p>`,widget:"people",
+after:`<p>Who were they? Linear A has no readable word for slave, so free workers, dependants and the unfree can't be told apart. Klee's note on this chart's stability figure: when we say Crete's palaces ran 450 calm years, that was the palaces' calm. The people counted alongside the goods left no record of how stable their lives were.</p>`,figs:["harvester"]},
+{id:"neigh",t:"Neighbours burn, Crete sails on",era:"1800–1450 BC",year:-1761,view:"wide",on:["neigh","lanes","partners"],play:[-1790,-1450],
+body:`<p>Around Crete, empires rose and fell. Hammurabi destroyed Mari, whose letters name Crete as Kaptara. Hittite kings sacked Aleppo and Babylon, then murdered each other for decades. Egypt split under the Hyksos, then reunited and marched to the Euphrates.</p><p>Crete traded with every Egyptian regime, the Hyksos included. Press play and watch the circles shift.</p>`,widget:"neigh",figs:["kamares"]},
+{id:"fall",t:"Walls, fire and a new script",era:"c. 1490–1375 BC",year:-1455,view:"crete",on:["sites","fleet","digs"],play:[-1480,-1370],
+body:`<p>Decades before 1450 BC, Minoan towns started building walls. Then a wave of fires burned every palace except Knossos. Those fires baked the clay tablets hard, which is the only reason we can read the Hagia Triada, Zakros and Khania archives today.</p><p>Mycenaean Greeks ruled from Knossos, writing Linear B. In a Theban tomb, Cretan envoys' breechcloths were painted over with kilts. A 2025 find at Iklaina, on the mainland, suggests Linear B was already in use by about 1480–1470 BC.</p>`,widget:"fall",
+after:`<p>Knossos itself fell around 1375 BC. Linear A lingered a little in non-administrative use, then stopped.</p>`,figs:["keftiu","liongate"]},
+{id:"scepter",t:"The scepter and the prayer",era:"Found 2024; read 2026?",year:-1500,view:"central",on:["sites","digs"],focus:[25.14,35.26],
+body:`<p>Under the modern village of Knossos, a rescue dig found an ivory scepter carrying the longest Linear A text known: about 119 signs. The ring records a feast in the ledger's own vocabulary: animals, jars, grain, olives, cloth, hides. The handle is a separate account by a second scribe.</p><p>On Mount Juktas, a prayer on a libation table now has two opposite 2026 readings: Schümann's, from Indo-European, and Tom di Mino's, from Semitic ("I make myself a dwelling, O Diqqitu").</p>`,widget:"tests",
+after:`<p>Our tests of di Mino's work: the Semitic fit is real in the names, which suits a trading island full of foreigners. The scribes' own working words and prayers don't yet favour any language. Crete looks like a melting pot whose scribes' tongue is still unknown.</p>`,figs:["scepter"]},
+{id:"yours",t:"Your turn",era:"2100–1300 BC, your settings",year:-1610,view:"aegean",on:["sites","lanes","fleet","neigh"],
+body:`<p>Every number in these stories comes from simple models with guessed settings, tied to the dated events. Change the settings and see what breaks. If the palaces fall far from about 1450 BC, the settings disagree with what happened.</p>`,widget:"yours"}];
+
+/* ---------- map ---------- */
+const NS='http://www.w3.org/2000/svg';
+function boxNow(){return st.box;}
+function fit(box,W,H){return d3.geoMercator().fitExtent([[10,10],[W-10,H-10]],{type:"MultiPoint",coordinates:box});}
+let baseKey='';
+function draw(){
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+proj=fit(st.box,W,H);const path=d3.geoPath(proj);const g=d3.select(svg);
+const key=JSON.stringify(st.box)+W+'x'+H+(land?1:0);
+if(key!==baseKey){baseKey=key;g.select('#base').remove();const b=g.insert('g',':first-child').attr('id','base');
+b.append('defs').html('<linearGradient id="seag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#155572"/><stop offset="1" stop-color="#0b2f43"/></linearGradient><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/></pattern>');
+b.append('rect').attr('width',W).attr('height',H).attr('fill','url(#seag)');
+b.append('rect').attr('width',W).attr('height',H).attr('fill','url(#hatch)');
+if(land)b.append('path').datum(land).attr('d',path).attr('fill','var(--land)').attr('stroke','var(--landedge)').attr('stroke-width',.8);}
+g.select('#dyn').remove();const d=g.append('g').attr('id','dyn');
+const s=at(st.year),Y=st.year,v=st.view,crete=['crete','south','central'].includes(v);
+const inView=([lon,lat])=>{const[x,y]=proj([lon,lat]);return x>-20&&y>-20&&x<W+20&&y<H+20;};
+const pick=(el,title,text,imgs)=>{el.attr('tabindex',0).attr('role','button').attr('aria-label',title).style('cursor','pointer').on('click',()=>card(title,text,imgs)).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card(title,text,imgs);}});};
+const label=(x,y,t,anchor='middle',cls='')=>d.append('text').attr('x',x).attr('y',y).attr('text-anchor',anchor).attr('class',cls).text(t);
+/* neighbours */
+if(st.on.has('neigh')){for(const pol of NB)for(const q of regAt(pol,Y)){const c=d3.geoCircle().center(q[4]).radius(q[5])();const gg=d.append('g');gg.append('path').datum(c).attr('d',path).attr('fill',pol.col).attr('fill-opacity',.22).attr('stroke',pol.col).attr('stroke-width',1.4).attr('stroke-dasharray',pol.dash?'4 3':null);pick(gg,pol.n,q[2]+'.');const[cx,cy]=proj(q[4]);if(cx>0&&cx<W)label(cx,cy+4,q[6]||pol.n);}
+if(Y>=-1900||s.M>1){const mr=0.5+Math.sqrt(Math.max(0,s.M))*0.11;d.append('path').datum(d3.geoCircle().center([22.6,37.6]).radius(mr)()).attr('d',path).attr('fill','var(--vio)').attr('fill-opacity',.28).attr('stroke','var(--vio)');}}
+/* lanes */
+if(st.on.has('lanes')&&!crete){const line=d3.line().curve(d3.curveCatmullRom.alpha(.5));for(const r of ROUTES){const open=LANE_OPEN[r.n]??-2100;if(Y<open)continue;const lost=r.n==='Up the Cyclades'&&O.thera&&Y>=O.eruption&&Y<O.eruption+60;const gg=d.append('g');const dd=line(r.c.map(q=>proj(q)));gg.append('path').attr('d',dd).attr('fill','none').attr('stroke','transparent').attr('stroke-width',14);gg.append('path').attr('d',dd).attr('fill','none').attr('stroke',s.take?'var(--vio)':'var(--route)').attr('stroke-width',Math.max(1,(s.R||.3)*3.2)).attr('stroke-opacity',lost?.25:.85).attr('stroke-dasharray',r.n==='South to Egypt'?'7 5':null);pick(gg,r.n,r.d+(lost?' Cut for years after the eruption in the model.':''));}}
+if(st.on.has('lanes')&&v==='south'){const k=proj([24.08,34.84]),m=proj([24.76,35.013]);d.append('path').attr('d',`M${k[0]},${k[1]} Q${(k[0]+m[0])/2},${k[1]-30} ${m[0]},${m[1]}`).attr('fill','none').attr('stroke','var(--saff)').attr('stroke-width',2.5).attr('stroke-dasharray','6 5');}
+/* rings */
+if(st.on.has('rings')&&v!=='east'&&v!=='wide'){RINGS.forEach((r,i)=>{if(st.ring!==null&&st.ring!==i)return;const gg=d.append('g');for(let a=0;a<r.s.length;a++)for(let b=a+1;b<r.s.length;b++){const A=proj(RS[r.s[a]]),Bq=proj(RS[r.s[b]]);const mx=(A[0]+Bq[0])/2,my=(A[1]+Bq[1])/2,dx=Bq[0]-A[0],dy=Bq[1]-A[1],L=Math.hypot(dx,dy)||1,k=(i-2)*0.07*L;const q=`M${A[0]},${A[1]} Q${mx-dy/L*k},${my+dx/L*k} ${Bq[0]},${Bq[1]}`;gg.append('path').attr('d',q).attr('fill','none').attr('stroke','transparent').attr('stroke-width',12);gg.append('path').attr('d',q).attr('fill','none').attr('stroke',RCOL[i].replace('var(--clay)','#ff8a6a').replace('var(--blue)','#7cc4ff')).attr('stroke-width',2.6);}pick(gg,r.n,r.d);});const[sx,sy]=proj([RS.sk[0],RS.sk[1]]);d.append('circle').attr('cx',sx).attr('cy',sy).attr('r',4).attr('fill','var(--ochre)');if(crete)label(sx-8,sy+4,'Sklavokambos','end','on-land');}
+/* daily life */
+if(st.on.has('life')&&crete){for(const x of FOODPTS){const[px,py]=proj([x.lon,x.lat-.03]);const gg=d.append('g');gg.append('circle').attr('cx',px).attr('cy',py).attr('r',12).attr('fill','transparent');gg.append('circle').attr('cx',px).attr('cy',py).attr('r',5).attr('fill','var(--grn)').attr('stroke','#fff').attr('stroke-width',1.2);pick(gg,x.n,x.d);}
+for(const x of CUL){if(!inView([x.lon,x.lat]))continue;const[px,py]=proj([x.lon+.04,x.lat+.03]);const gg=d.append('g');gg.append('circle').attr('cx',px).attr('cy',py).attr('r',12).attr('fill','transparent');gg.append('rect').attr('x',px-4).attr('y',py-4).attr('width',8).attr('height',8).attr('fill','var(--mag)').attr('transform',`rotate(45 ${px} ${py})`);pick(gg,x.n,x.d,IMGFOR[x.n]);}}
+/* partners */
+if(st.on.has('partners')&&!crete){for(const x of PARTN){if(!inView([x.lon,x.lat]))continue;const t=x.t!=null?TRADE[x.t]:null;const[px,py]=proj([x.lon,x.lat]);const gg=d.append('g');gg.append('circle').attr('cx',px).attr('cy',py).attr('r',12).attr('fill','transparent');gg.append('rect').attr('x',px-5).attr('y',py-5).attr('width',10).attr('height',10).attr('fill','var(--saff)').attr('stroke','#0b2f43');if(x.n.startsWith('Lavrion'))label(px-9,py+4,x.n,'end');else label(px+9,py+4,x.n,'start');pick(gg,x.n,x.d||(t?t[0]+'. Crete got: '+t[1]+'. Crete gave: '+t[2]+'. How we know: '+t[3]+'.':''),IMGFOR[x.n]);}}
+/* sites */
+if(st.on.has('sites')){const written=Y>=-1800;
+for(const x of S){if(!inView([x.lon,x.lat]))continue;if(!crete&&x.c!=='off'&&!x.k)continue;
+const[px,py]=proj([x.lon,x.lat]);const pal=PAL.find(p=>x.n.startsWith(p.n));const burned=pal&&((s.take&&!pal.k)||s.end);const buried=x.n.startsWith('Thera')&&O.thera&&Y>=O.eruption;
+let r=crete&&x.t?Math.max(5,Math.min(24,Math.sqrt(x.t)*1.8)):5.5;const col=x.c==='off'?'var(--vio)':x.c==='cult'?'var(--teal)':'var(--clay)';
+const gg=d.append('g').attr('opacity',written||x.c==='cult'?1:.45);gg.append('circle').attr('cx',px).attr('cy',py).attr('r',r+10).attr('fill','transparent');
+gg.append('circle').attr('cx',px).attr('cy',py).attr('r',r).attr('fill',burned||buried?'#3b2a24':col).attr('stroke','#fff').attr('stroke-width',1.3);
+if(burned)gg.append('text').attr('x',px).attr('y',py+4).attr('text-anchor','middle').text('×');
+if(x.lex)gg.append('circle').attr('cx',px).attr('cy',py).attr('r',r+4).attr('fill','none').attr('stroke','var(--saff)').attr('stroke-width',1.5).attr('stroke-dasharray','3 2');
+const nm=x.n+(burned?' (burned)':buried?' (buried)':'');pick(gg,nm,x.d+(burned?' In this year of the model its palace has burned.':''),IMGFOR[x.n]);
+const onCrete=x.lat>34.75&&x.lat<35.7&&x.lon>23.4&&x.lon<26.5;const show=crete?(x.t||x.k||x.c==='cult'):(!onCrete&&x.c==='off'&&OFFLAB.has(x.n));
+if(show&&!(v==='central'&&x.n==='Kommos')){const o=crete?LOFF[x.n]:null;if(o)label(px+o[0],py+o[1],nm,o[2],'on-land');else label(px,py-r-7,nm,'middle',crete?'on-land':'');}}
+if(!crete){const[cx,cy]=proj([24.9,34.72]);if(inView([24.9,34.72]))label(cx,cy+10,'Crete');}
+if(!crete&&!st.on.has('neigh'))for(const c of COLN){if(Y<c.from||!inView([c.lon,c.lat]))continue;const[px,py]=proj([c.lon,c.lat]);if(S.some(x=>Math.abs(x.lon-c.lon)<.15&&Math.abs(x.lat-c.lat)<.15))continue;d.append('circle').attr('cx',px).attr('cy',py).attr('r',4).attr('fill','#f4efe2').attr('stroke','var(--clay)');label(px+7,py+4,c.n,'start');}
+for(const c of MYC){if(s.M<3||!inView([c.lon,c.lat])||crete)continue;const[px,py]=proj([c.lon,c.lat]);const sz=4+Math.sqrt(s.M)*.8;d.append('rect').attr('x',px-sz/2).attr('y',py-sz/2).attr('width',sz).attr('height',sz).attr('fill','var(--vio)').attr('stroke','#fff');if(c.n==='Mycenae')label(px-sz/2-5,py+4,c.n,'end');}}
+/* digs */
+if(st.on.has('digs')){for(const x of DIGS){if(!inView([x.lon,x.lat]))continue;if(!crete&&x.lat<35.6&&x.lat>34.8&&!x.n.startsWith('Knossos'))continue;const[px,py]=proj([x.lon,x.lat]);const gg=d.append('g');gg.append('circle').attr('cx',px).attr('cy',py).attr('r',12).attr('fill','transparent');gg.append('rect').attr('x',px-5.5).attr('y',py-5.5).attr('width',11).attr('height',11).attr('fill','#0b2f43').attr('stroke','#fff').attr('stroke-width',2).attr('transform',`rotate(45 ${px} ${py})`);pick(gg,x.n+' — '+x.y,x.d,IMGFOR[x.n]);if(['Zominthos','Knossos (Anetaki)','Iklaina (mainland)'].includes(x.n)&&(crete||x.n.startsWith('Iklaina')))label(px+10,x.n.startsWith('Knossos')?py+18:py-9,x.n,'start',crete?'on-land':'');}}
+/* fleet */
+if(st.on.has('fleet')&&v!=='wide'&&v!=='central'){const n=Math.round(s.F/5);const a0=crete?[24.1,35.6]:[23.9,35.75],dx=crete?.22:.32,dy=crete?.06:.16;for(let i=0;i<n;i++){const[x0,y0]=proj([a0[0]+(i%10)*dx,a0[1]+Math.floor(i/10)*dy]);d.append('path').attr('d',`M${x0-6},${y0} L${x0+6},${y0} L${x0+3},${y0+4} L${x0-3},${y0+4}Z M${x0},${y0} L${x0},${y0-7} L${x0+4},${y0-2}Z`).attr('fill',s.take?'var(--vio)':'#f4efe2');}
+const[lx,ly]=proj(a0);label(lx-8,ly-14,`≈ ${Math.round(s.F)} large ships (each = 5)`,'start');}
+/* focus pulse */
+if(st.focus&&inView(st.focus)){const[fx,fy]=proj(st.focus);const pc=d.append('circle').attr('cx',fx).attr('cy',fy).attr('r',16).attr('fill','none').attr('stroke','var(--saff)').attr('stroke-width',2.5);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pc.append('animate').attr('attributeName','r').attr('values','12;26;12').attr('dur','2.4s').attr('repeatCount','indefinite');}
+d.append('g').attr('id','boats');if(st.sim)simLayer();}
+function card(title,text,imgs){st.card={title,text,imgs:imgs||[]};renderPanel();}
+
+/* ---------- view tween ---------- */
+let tweenId=0;
+function goView(v){const to=VIEWS[v];st.view=v;const from=st.box;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!land){st.box=to;draw();return;}
+const id=++tweenId,t0=performance.now(),D=650;const step=t=>{if(id!==tweenId)return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-(-2*k+2)**2/2;st.box=from.map((p,i)=>p.map((q,j)=>q+(to[i][j]-q)*e));draw();if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+
+/* ---------- the year simulation on the main map ---------- */
+let simAcc=0,simLast=0,simPaths={},simKey='';
+function simLayer(){const g=d3.select('#boats');const line=d3.line().curve(d3.curveCatmullRom.alpha(.5));simPaths={};
+for(const[k,r]of Object.entries(SIM.R)){const p=g.append('path').attr('d',line(r.map(q=>proj(q)))).attr('fill','none').attr('stroke','var(--route)').attr('stroke-opacity',.3).attr('stroke-width',1.2);simPaths[k]={n:p.node(),L:p.node().getTotalLength()};}
+for(const c of SIM.C){const[px,py]=proj([c.lon,c.lat]);g.append('circle').attr('id','tw-'+c.id).attr('cx',px).attr('cy',py).attr('r',6).attr('fill','var(--clay)').attr('stroke','#fff');const o={ht:[0,20,'middle'],kn:[-6,-10,'end'],ma:[6,-10,'start'],za:[0,-11,'middle'],kh:[0,-11,'middle']}[c.id];g.append('text').attr('x',px+o[0]).attr('y',py+o[1]).attr('text-anchor',o[2]).attr('class','on-land').text(c.n);}
+g.append('g').attr('id','ships');}
+function simRender(frac){const sg=d3.select('#ships');if(sg.empty())return;const pts=SIM.voy.map(v=>{const P=simPaths[v.r];if(!P)return null;let f=Math.min(1,(v.w+frac)/v.dur);if(!SIM.LOOP[v.r]&&!v.kauda)f=f<.5?f*2:2-f*2;const pt=P.n.getPointAtLength(P.L*f);return{x:pt.x,y:pt.y,k:v.kauda,full:Object.keys(v.got).length>0,done:v.done};}).filter(Boolean);
+sg.selectAll('circle').data(pts).join('circle').attr('cx',q=>q.x).attr('cy',q=>q.y).attr('r',q=>q.k?4:5).attr('fill',q=>q.k?'var(--saff)':q.full?'var(--teal)':'#f4efe2').attr('stroke','#0b2f43').attr('stroke-width',1.2).attr('opacity',q=>q.done?.3:1);
+for(const c of SIM.C)d3.select('#tw-'+c.id).attr('r',5+Math.min(11,Math.sqrt(c.seal)/2.5));}
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function simWidget(){const el=$('w-sim');if(!el)return;const w=SIM.week%52,lg=SIM.log;
+const src=w<20&&lg.prev?lg.prev.C.map(x=>({...SIM.C.find(c=>c.id===x.id),seal:x.seal})):SIM.C;const ss=src.reduce((a,c)=>a+c.seal,0)||1,rs=SIM.BASE.reduce((a,c)=>a+c.real,0);
+$('w-clock').textContent=`Year ${SIM.year}, ${MON[Math.floor(w/52*12)]}`;$('w-season').textContent=w>=13&&w<=43?'Sailing season':'Ships in harbour';
+$('w-voy').textContent=String(lg.prev&&w<20?lg.prev.voyages:lg.voyages);
+$('w-bars').innerHTML=SIM.BASE.map(b=>{const m=src.find(c=>c.id===b.id).seal/ss*100,r=b.real/rs*100;return`<div><span>${esc(b.n)}</span><span class="tr"><i style="width:${m.toFixed(1)}%;background:var(--teal)"></i><i style="width:${r.toFixed(1)}%;background:var(--clay)"></i></span></div>`;}).join('');}
+function simLoop(t){if(!st.sim){simLast=0;return;}const dt=simLast?Math.min(.1,(t-simLast)/1000):0;simLast=t;simAcc+=dt*SIM.P.spd;while(simAcc>=1){simAcc-=1;SIM.weekTick();}simRender(simAcc);if(Math.floor(t/400)!==Math.floor((t-dt*1000)/400))simWidget();requestAnimationFrame(simLoop);}
+
+/* ---------- story panel ---------- */
+function figs(keys){return(keys||[]).map(k=>`<div class="fig2">${figHTML(k)}</div>`).join('');}
+function widget(kind){
+if(kind==='sum')return`<div class="widget"><div class="sumrow" id="w-sum"></div><label class="chk" style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="w-reza"> Read the damaged <i>re-za</i> line as 5½</label></div>`;
+if(kind==='fleet'){const pre=at(O.eruption-1);return`<div class="widget"><div class="big">≈ ${Math.round(pre.F)} large ships</div><div class="lbl">Crete's whole fleet just before the eruption, in the long-run model. At Akrotiri's seven, that's about ${Math.round(pre.F/7)} harbour towns of its size.</div></div>`;}
+if(kind==='sim')return`<div class="widget" id="w-sim"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div class="big" id="w-clock">Year 1</div><div class="lbl" id="w-season"></div></div><div><div class="big" id="w-voy">0</div><div class="lbl">voyages this year</div></div></div><div class="lbl" style="margin:10px 0 4px">Share of the island's sealings</div><div class="bars" id="w-bars"></div><div class="key"><span style="--c:var(--teal)">This run</span><span style="--c:var(--clay)">Actually found</span></div><div class="ctl" style="margin-top:10px"><label>Speed <output id="o-spd"></output><input type="range" id="spd" min="1" max="12" step="1" value="${SIM.P.spd}"></label><label>Harvest <output id="o-hv"></output><input type="range" id="hv" min="0.6" max="1.4" step="0.05" value="${SIM.P.hv}"></label><label>Zakros as a gateway <output id="o-gw"></output><input type="range" id="gw" min="0" max="1" step="0.05" value="${SIM.P.gw}"></label></div></div>`;
+if(kind==='thera')return`<div class="widget"><div class="big" id="w-th"></div><div class="lbl" id="w-th-t"></div><div class="ctl" style="margin-top:10px"><label>Eruption date <output id="o-lre"></output><input type="range" id="lre" min="-1630" max="-1525" step="5" value="${O.eruption}"></label></div></div>`;
+if(kind==='rings')return`<div class="widget"><div class="lbl" style="margin-bottom:6px">Show one ring at a time</div><div style="display:flex;flex-wrap:wrap;gap:6px" id="w-rings">${['All',...RINGS.map(r=>r.n.replace('The ',''))].map((n,i)=>`<button class="btn" data-r="${i-1}" style="min-height:36px;padding:6px 10px;font-weight:500">${esc(n)}</button>`).join('')}</div></div>`;
+if(kind==='people')return`<div class="widget"><div class="big">976 units ≈ ${Math.round(976/3.07)} person-years</div><div class="lbl">HT 102 heads a grain account of 976 units with <i>sa-ra₂</i>, which one scholar reads as personnel under the palace. At about 0.6 kg of grain a day, that feeds some 318 people for a year: a workforce's rations, far too much for ships' crews.</div></div>`;
+if(kind==='neigh'){const off=runLong({...O,nb:0}),on=runLong({...O,nb:1}),dd=on.take&&off.take?off.take-on.take:0;const L=NB.filter(q=>q.ph.length>1||q.ph[0][1]-q.ph[0][0]<700).map(q=>[q.n,longest(q)]).sort((a,b)=>b[1]-a[1]);const cr=RUN.take?RUN.take+1900:0;
+return`<div class="widget"><div class="big">${Math.abs(dd)} year${Math.abs(dd)===1?'':'s'}</div><div class="lbl">How far all the neighbours' wars and collapses move Crete's fall in the model. Crete's lanes bend; they don't break.</div></div><div class="widget"><div class="big">≈ ${cr} years</div><div class="lbl">Crete's palace system ran unbroken, by the model's takeover date. Next door, the longest stretches were ${esc(L.slice(0,3).map(q=>q[0]+' '+q[1]).join(', '))} years. No Minoan king list survives, so some of Crete's calm may be our blindness.</div></div>`;}
+if(kind==='fall')return`<div class="widget"><div class="big">${RUN.take?fmt(RUN.take):'Not before 1300 BC'}</div><div class="lbl">The model's takeover year, with Knossos falling in ${RUN.end?fmt(RUN.end):'—'}. The dated fires are about 1490/1470–1450 BC; Knossos about 1375 BC.</div></div>`;
+if(kind==='tests')return`<div class="widget"><div class="lbl" style="margin-bottom:6px">Which language's roots fit Linear A better than chance? (how far each real language beats 40 fakes built like it)</div><div class="scroll"><table style="font-size:14px"><thead><tr><th>Words</th><th>Semitic</th><th>Egyptian</th><th>Hattic</th></tr></thead><tbody><tr><td>Names</td><td><b>+2.2</b></td><td>+1.4</td><td>0.0</td></tr><tr><td>Core vocabulary</td><td>+0.5</td><td>+1.6</td><td>+1.6</td></tr><tr><td>Religious words</td><td>+0.4</td><td>+1.2</td><td>−0.2</td></tr></tbody></table></div></div>`;
+if(kind==='yours')return`<div class="widget ctl"><label class="chk"><input type="checkbox" id="u-thera" ${O.thera?'checked':''}> Thera erupts</label><label>Eruption date <output id="o-ue"></output><input type="range" id="u-e" min="-1630" max="-1525" step="5" value="${O.eruption}"></label><label class="chk"><input type="checkbox" id="u-quake" ${O.quake?'checked':''}> Earthquakes of about 1700 BC</label><label class="chk"><input type="checkbox" id="u-nb" ${O.nb?'checked':''}> Neighbours' upheavals disturb trade</label><label>Mainland growth <output id="o-ug"></output><input type="range" id="u-g" min="0.010" max="0.020" step="0.0005" value="${O.g}"></label></div><div class="widget"><div class="big" id="u-take"></div><div class="lbl" id="u-take-t"></div></div>`;
+return'';}
+function renderPanel(){const el=$('story');const c=CH[st.ch];
+if(st.card){const k=st.card;el.innerHTML=`<button class="back" id="backbtn">← Back to “${esc(c.t)}”</button><div class="era">Explore</div><h2>${esc(k.title)}</h2><p>${esc(k.text)}</p>${figs(k.imgs)}`;$('backbtn').onclick=()=>{st.card=null;renderPanel();};$('logscroll').scrollTop=0;return;}
+el.innerHTML=`<div class="era">${esc(c.era)}</div><h2>${esc(c.t)}</h2>${c.body}${widget(c.widget)}${c.after||''}${figs(c.figs)}`;
+$('prev').disabled=st.ch===0;$('next').textContent=st.ch===CH.length-1?'Back to the start':'Next: '+CH[(st.ch+1)%CH.length].t;$('logscroll').scrollTop=0;wire(c.widget);}
+function wire(kind){
+if(kind==='sum'){const up=()=>{const half=$('w-reza').checked;const rows=[['re-za',half?5.5:5],['te-tu',56],['te-ki',27.5],['ku-zu-ni',18],['da-si-*118',19],['i-du-ne-si',5]];const sum=rows.reduce((a,r)=>a+r[1],0);const f=x=>String(Math.floor(x))+(x%1?'½':'');
+$('w-sum').innerHTML=rows.map(r=>`<span><i>${esc(r[0])}</i></span><span>${f(r[1])}</span>`).join('')+`<span class="tot">Sum</span><span class="tot">${f(sum)}</span><span><i>ku-ro</i> on the tablet</span><span>130½ ${sum===130.5?'✓':'✗'}</span>`;};$('w-reza').onchange=up;up();}
+if(kind==='sim'){const bind=(id,f)=>{const e=$(id),o=$('o-'+id);const u=()=>{SIM.P[id]=+e.value;o.textContent=f(+e.value);};e.oninput=u;u();};bind('spd',v=>v+' weeks a second');bind('hv',v=>v<.85?'poor':v>1.1?'rich':'normal');bind('gw',v=>v<.1?'off':v>.7?'strong':'partial');simWidget();}
+if(kind==='thera'){const up=()=>{O.eruption=+$('lre').value;$('o-lre').textContent=fmt(O.eruption);recompute();const no=runLong({...O,thera:0});const dd=RUN.take&&no.take?no.take-RUN.take:0;$('w-th').textContent=dd===0?'No change':Math.abs(dd)+(Math.abs(dd)===1?' year':' years')+(dd>0?' earlier':' later');$('w-th-t').textContent='How much the eruption moves the palaces\' fall in the model, compared with no eruption at all.';};$('lre').oninput=up;up();}
+if(kind==='rings'){for(const b of document.querySelectorAll('#w-rings button'))b.onclick=()=>{const i=+b.dataset.r;st.ring=i<0?null:i;draw();if(i>=0)card(RINGS[i].n,RINGS[i].d);};}
+if(kind==='yours'){const up=()=>{O.thera=$('u-thera').checked?1:0;O.quake=$('u-quake').checked?1:0;O.nb=$('u-nb').checked?1:0;O.eruption=+$('u-e').value;O.g=+$('u-g').value;$('o-ue').textContent=fmt(O.eruption);$('o-ug').textContent=O.g<.0135?'slow':O.g>.0165?'fast':'as anchored';recompute();
+$('u-take').textContent=RUN.take?'Palaces fall '+fmt(RUN.take):'No takeover before 1300 BC';$('u-take-t').textContent=RUN.take?`Knossos falls ${RUN.end?fmt(RUN.end):'after 1300 BC'}. ${Math.abs(RUN.take+1455)<=25?'Inside the dated destructions.':'Outside the dated destructions: these settings disagree with what happened.'}`:'With these settings the mainland never overtakes Crete, which disagrees with what happened.';};
+for(const id of['u-thera','u-quake','u-nb','u-e','u-g'])$(id).oninput=up;up();}}
+function recompute(){RUN=runLong(O);drawBand();draw();}
+
+/* ---------- chapters ---------- */
+function setChapter(i){st.ch=(i+CH.length)%CH.length;const c=CH[st.ch];st.card=null;st.ring=null;st.focus=c.focus||null;st.on=new Set(c.on);st.sim=!!c.sim;stopPlay();
+for(const[j,b]of[...$('chips').children].entries()){b.classList.toggle('on',j===st.ch);b.setAttribute('aria-current',j===st.ch?'true':'false');}
+if(st.sim)SIM.reset();syncLayers();setYear(c.year,false);goView(c.view);renderPanel();
+if(st.sim){requestAnimationFrame(t=>{simLast=0;requestAnimationFrame(simLoop);});}
+if(c.play&&!matchMedia('(prefers-reduced-motion: reduce)').matches){setYear(c.play[0],false);startPlay(c.play[1]);}
+try{history.replaceState(null,'','#'+c.id);}catch(e){}}
+$('chips').innerHTML=CH.map((c,i)=>`<button class="chip" data-i="${i}">${esc(c.t)}</button>`).join('');
+for(const b of $('chips').children)b.onclick=()=>setChapter(+b.dataset.i);
+$('prev').onclick=()=>setChapter(st.ch-1);$('next').onclick=()=>setChapter(st.ch+1);
+
+/* ---------- layers ---------- */
+$('layers').innerHTML=LAYERS.map(l=>`<button class="lay" data-l="${l.id}" aria-pressed="false"><i style="background:${l.c}"></i>${esc(l.n)}</button>`).join('');
+function syncLayers(){for(const b of $('layers').children){const on=st.on.has(b.dataset.l);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));}}
+for(const b of $('layers').children)b.onclick=()=>{const l=b.dataset.l;st.on.has(l)?st.on.delete(l):st.on.add(l);syncLayers();draw();};
+
+/* ---------- time band ---------- */
+let tbx=null;
+function drawBand(){const W=tb.clientWidth,H=tb.clientHeight;if(!W||!H)return;const m={l:8,r:8,t:22,b:20},iw=W-m.l-m.r,ih=H-m.t-m.b;const x=y=>m.l+(y+2100)/800*iw;tbx={x,m,iw,W};
+const ser=RUN.series,mx=Math.max(...ser.map(q=>Math.max(q.C,q.M))),fx=Math.max(...ser.map(q=>q.F)),yy=v=>m.t+ih-v/mx*ih,yf=v=>m.t+ih-v/fx*ih*.55;
+const take=RUN.take||-1300;const eras=[[-2100,-1900,'Before the palaces'],[-1900,-1700,'First palaces'],[-1700,take,'New palaces'],[take,-1300,'Mycenaean rule']];
+let h=eras.map((e,i)=>`<rect x="${x(e[0])}" y="${m.t}" width="${Math.max(0,x(e[1])-x(e[0]))}" height="${ih}" fill="${['#0f3a50','#123f58','#16506e','#2a2c55'][i]}"/>${x(e[1])-x(e[0])>90?`<text x="${x(e[0])+6}" y="${m.t+14}">${e[2]}</text>`:''}`).join('');
+const area=k=>'M'+ser.filter((q,i)=>i%2===0).map(q=>`${x(q.y).toFixed(1)},${yy(q[k]).toFixed(1)}`).join('L')+`L${x(-1300)},${m.t+ih}L${x(-2100)},${m.t+ih}Z`;
+const ln=(k,f)=>'M'+ser.filter((q,i)=>i%2===0).map(q=>`${x(q.y).toFixed(1)},${f(q[k]).toFixed(1)}`).join('L');
+h+=`<path d="${area('C')}" fill="#f4efe2" fill-opacity=".22"/><path d="${ln('C',yy)}" fill="none" stroke="#f4efe2" stroke-width="2"/><path d="${ln('M',yy)}" fill="none" stroke="var(--vio)" stroke-width="2.5"/><path d="${ln('F',yf)}" fill="none" stroke="var(--blue)" stroke-width="1.5"/>`;
+if(O.thera)h+=`<line x1="${x(O.eruption)}" x2="${x(O.eruption)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--saff)" stroke-dasharray="3 3"/>`;
+for(const a of ANCH)if(a[0]>=-2100)h+=`<g class="anc" data-y="${a[0]}" style="cursor:pointer"><line x1="${x(a[0])}" x2="${x(a[0])}" y1="${m.t-8}" y2="${m.t+ih}" stroke="var(--saff)" stroke-opacity=".35"/><circle cx="${x(a[0])}" cy="${m.t-8}" r="5" fill="var(--saff)"/><circle cx="${x(a[0])}" cy="${m.t-8}" r="12" fill="transparent"/></g>`;
+const step=W<520?200:100;for(let t=-2100;t<=-1300;t+=step)h+=`<text x="${x(t)}" y="${H-5}" text-anchor="${t===-2100?'start':t===-1300?'end':'middle'}">${-t}</text>`;
+const cx=x(st.year);h+=`<line x1="${cx}" x2="${cx}" y1="${m.t-14}" y2="${m.t+ih}" stroke="#fff" stroke-width="2"/><rect x="${cx-7}" y="${m.t+ih/2-14}" width="14" height="28" rx="4" fill="#fff"/>`;
+tb.innerHTML=h;tb.setAttribute('aria-valuenow',st.year);tb.setAttribute('aria-valuetext',fmt(st.year));
+for(const a of tb.querySelectorAll('.anc'))a.addEventListener('pointerdown',e=>{e.stopPropagation();stopPlay();setYear(+a.dataset.y);});}
+function setYear(y,redraw=true){st.year=Math.max(-2100,Math.min(-1300,Math.round(y)));$('yr').textContent=fmt(st.year);const near=ANCH.reduce((b,a)=>Math.abs(a[0]-st.year)<Math.abs(b[0]-st.year)?a:b);$('tbnote').textContent=Math.abs(near[0]-st.year)<=15?near[1]+': '+near[2]:'';drawBand();if(redraw)draw();}
+const yAt=e=>{const r=tb.getBoundingClientRect();return -2100+(e.clientX-r.left-tbx.m.l)/tbx.iw*800;};
+let drag=false;tb.addEventListener('pointerdown',e=>{if(!tbx)return;drag=true;tb.setPointerCapture(e.pointerId);stopPlay();setYear(yAt(e));});
+tb.addEventListener('pointermove',e=>{if(drag)setYear(yAt(e));});tb.addEventListener('pointerup',()=>{drag=false;});
+tb.addEventListener('keydown',e=>{const k={ArrowLeft:-5,ArrowRight:5,PageDown:-50,PageUp:50}[e.key];if(k){e.preventDefault();stopPlay();setYear(st.year+k);}});
+let playId=0,playTo=-1300;
+function startPlay(to){playTo=to??-1300;if(st.year>=playTo)setYear(-2100,false);const id=++playId;$('play').textContent='Pause';let last=0;const f=t=>{if(id!==playId)return;if(!last)last=t;if(t-last>=45){last=t;setYear(st.year+4);if(st.year>=playTo){stopPlay();return;}}requestAnimationFrame(f);};requestAnimationFrame(f);}
+function stopPlay(){playId++;$('play').textContent='Play the centuries';}
+$('play').onclick=()=>{if($('play').textContent==='Pause')stopPlay();else startPlay(-1300);};
+
+/* ---------- field notes ---------- */
+const TABS=[["Lexicon",`<div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Our reading</th><th>Confidence</th><th>Where</th></tr></thead><tbody>${LEX.map(r=>`<tr><td data-l="Word"><i>${esc(r[0])}</i></td><td data-l="Reading">${esc(r[1])}</td><td data-l="Confidence"><span class="tag">${esc(r[2])}</span></td><td data-l="Where">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`],
+["Ledger patterns",`<div class="cards">${PAT.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('')}</div><h3 style="margin:26px 0 10px;font-size:20px">Where the evidence disagrees</h3><div class="cards">${CF.map(c=>`<div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}</div>`],
+["Trade and food",`<div class="scroll"><table class="stack"><thead><tr><th>Partner</th><th>Crete got</th><th>Crete gave</th><th>How we know</th></tr></thead><tbody>${TRADE.map(r=>`<tr><td data-l="Partner">${esc(r[0])}</td><td data-l="Got">${esc(r[1])}</td><td data-l="Gave">${esc(r[2])}</td><td data-l="Evidence">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div><div class="cards" style="margin-top:24px">${FOOD.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('')}</div>`],
+["Neighbours",`<div class="scroll"><table class="stack"><thead><tr><th>Neighbour</th><th>What it was</th><th>Changes of rule, 2100–1300 BC</th><th>What it meant for Crete</th></tr></thead><tbody>${NBT.map(r=>`<tr><td data-l="Neighbour">${esc(r[0])}</td><td data-l="What">${esc(r[1])}</td><td data-l="Changes">${esc(r[2])}</td><td data-l="For Crete">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`],
+["Recent digs",`<div class="cards">${DIGS.map(x=>`<div><h3>${esc(x.n)}</h3><div style="font-size:13px;color:var(--mut);margin-bottom:4px">${esc(x.y)}</div><p>${esc(x.d)}</p></div>`).join('')}</div>`],
+["Dated events",`<div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What happened</th></tr></thead><tbody>${ANCH.map(a=>`<tr><td data-l="When" style="white-space:nowrap">${esc(a[1])}</td><td data-l="What">${esc(a[2])}</td></tr>`).join('')}</tbody></table></div>`],
+["Testing the decipherment",`<p style="max-width:70ch">Tom di Mino's <i>Ya Diktu</i> (2026) reads Linear A as an archaic Semitic language. We tested his public data (lexicon, corpus and 5,189 Proto-Semitic roots) without his new sign values: do Linear A's consonants fit each language's roots better than scrambled values, and better than 40 fake languages built to the same size and letter mix?</p><div class="scroll"><table><thead><tr><th>Words</th><th>Semitic</th><th>Luwian</th><th>Egyptian</th><th>Hurrian</th><th>Hattic</th></tr></thead><tbody><tr><td>Names (174)</td><td><b>+2.19</b></td><td>−0.72</td><td>+1.39</td><td>−0.71</td><td>+0.01</td></tr><tr><td>Core vocabulary (80)</td><td>+0.52</td><td>+0.27</td><td>+1.64</td><td>+0.63</td><td>+1.63</td></tr><tr><td>Religious words (80)</td><td>+0.43</td><td>+0.91</td><td>+1.20</td><td>−0.33</td><td>−0.16</td></tr></tbody></table></div><p style="max-width:70ch">Standard deviations above each language's own fakes. Semitic clearly fits the names, as a trading island full of foreigners would. No language yet fits the scribes' own working words or prayers. His readings of <i>ka-pa</i> (village) and <i>da-qe-ra</i> (walled town) match what we found from tablet structure alone; two of his translated tablets don't add up to their totals. Full write-up and scripts: the linear-a repository.</p>`]];
+$('tabs').innerHTML=TABS.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${esc(t[0])}</button>`).join('');
+$('panes').innerHTML=TABS.map((t,i)=>`<div class="pane${i?'':' on'}" role="tabpanel">${t[1]}</div>`).join('');
+for(const b of $('tabs').children)b.onclick=()=>{const i=+b.dataset.t;[...$('tabs').children].forEach((x,j)=>{x.classList.toggle('on',i===j);x.setAttribute('aria-selected',String(i===j));});[...$('panes').children].forEach((p,j)=>p.classList.toggle('on',i===j));};
+$('foot').innerHTML=FOOT;
+
+/* ---------- start ---------- */
+const ro=new ResizeObserver(()=>{baseKey='';draw();drawBand();});ro.observe(svg);ro.observe(tb);
+const start=Math.max(0,CH.findIndex(c=>'#'+c.id===location.hash));
+setChapter(start);
+const t0=performance.now();
+fetch('land-50m.json').then(r=>r.json()).then(w=>{land=topojson.feature(w,w.objects.land);baseKey='';draw();}).catch(()=>{card('The coastlines did not load','The sites, lanes and stories still work; only the land outline is missing.');});
+
 }
 </script>
-
 </body></html>
