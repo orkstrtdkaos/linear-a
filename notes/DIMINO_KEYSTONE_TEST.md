@@ -81,3 +81,19 @@ Each group was scored against the Semitic roots and against the same 40 frequenc
 | Words on religious objects | 43 | 44.2% | +0.39 | 21 / 40 |
 
 **Verdict.** The signal lives in the names. The recurrent vocabulary and the religious words, the prayer included, show nothing beyond what a fake language gets. That fits trade contact: Semitic-named people in the Hagia Triada ledgers, which di Mino himself partly reads as Ugaritic, Hurrian and Egyptian names. It does not, so far, support the core language being Semitic. Power is low for the small groups (17 and 43 words), so this is "no evidence yet", not "evidence against". Script: `dimino_tests/nulltest4.py`.
+
+## Run 4: the languages compete (2026-12-06, 15:55 CST)
+Erik's melting-pot point: a trading island would mix many languages, which is why di Mino opened his search beyond Semitic. So each candidate language got the same test, judged against 40 fake languages built to its own size and consonant mix. "Excess" below is how far the real language sits above its own fakes, in standard deviations. Words with 2+ written consonants. Script: `tests/nulltest5.py`.
+
+| Group | Semitic | Luwian | Egyptian | Hurrian | Hattic |
+|---|---|---|---|---|---|
+| Names (hapax list entries, n=174) | **+2.19** (1/40 fakes beat it) | −0.72 | +1.39 (3/40) | −0.71 | +0.01 |
+| Core vocabulary (2+ documents, n=80) | +0.52 (11/40) | +0.27 | +1.64 (4/40) | +0.63 | +1.63 (1/40) |
+| Religious words (n=80) | +0.43 (17/40) | +0.91 | +1.20 (6/40) | −0.33 | −0.16 |
+
+**Reading it.**
+- **Names:** Semitic wins clearly, with Egyptian a distant second. A melting pot with a Semitic majority among the named people, which agrees with di Mino's own onomasticon (316 of 384 names Semitic).
+- **Core vocabulary:** no clear winner. Hattic and Egyptian lead faintly, Semitic is middling. With 15 comparisons on the table, a single 1-in-40 result is about what luck delivers. Worth noting only because Davis's typology (2025) also found Minoan features that resemble Hattic.
+- **Religious words:** no language stands out.
+
+**Where this leaves the Semitic hypothesis.** It earns the names. It hasn't yet earned the language the scribes wrote their own terms and prayers in. The honest state is open: a Semitic-named population, recorded in a script whose working language remains unidentified.
