@@ -1,0 +1,83 @@
+# Di Mino's keystone, tested against our ledgers — 2026-12-06
+
+Source: Tom di Mino, *Ya Diktu: Grammar of the Minoan Peak Sanctuary Libation Formula* (60 pp., dated December 2026; PDF Erik downloaded), and his public repo `github.com/plasma-ai/kaphtor` (`data/linear-a/translations.json`, 655 texts, 428 of them Hagia Triada). His full `lexicon.json` and `corpus.json` sit in Git LFS and the session proxy wouldn't fetch them; the translations file was enough for this pass.
+
+Erik's push (14:02): don't be so skeptical, one right keystone is all it takes. Agreed. The test of a keystone is what it unlocks that it wasn't built from.
+
+## His keystone
+IO Za 2 (Juktas): A-TA-I-*301-WA-JA · JA-DI-KI-TU · JA-SA-SA-RA-[ME · U-NA-KA-NA]-SI · I-PI-NA-MA · SI-RU-TE · TA-NA-RA-TE-U-TI-NU · I-DA-[
+→ "I make myself a dwelling — O Diqqitu! — in righteousness. So, behold my gathering in the presence of sacred song. May you be favorable toward us."
+*301 = /na/ (√n-w-y "dwell"); also a logogram for *nawā* "dwelling, temple" when it stands alone (236 of 272 attestations, mostly Hagia Triada nodules).
+
+## Against our lexicon (his readings vs. what we found from structure alone)
+| Word | Ours (structure, before reading him) | His | Verdict |
+|---|---|---|---|
+| ku-ro | total (consensus) | *kull* "all" (Gordon) | agree; old evidence, not his |
+| ki-ro | deficit (consensus) | *kilʾu* "owed" | agree |
+| ka-pa | a place / district heading (HT 6, 94, 102) | *kapa(r)* "village" | **converges** with our independent finding |
+| da-qe-ra | a level above ka-pa; heads a list that includes Phaistos | *ḏā-Qīra* "the walled town" | **converges** in rank |
+| pa-i-to | Phaistos | Phaistos | consensus |
+| da-me | a place (first entry under da-qe-ra; takes grain on HT 95+113bis) | *damʿu* "sanctuary's share / blood" | **conflicts**: in HT 120 his list mixes a ritual category, a name, a gentilic and a town where ours reads one class |
+| *86 | ship / crew sign, warrior reading unproven | "ship: its crew" | agrees |
+| sa-ra₂ (HT 102, 976 units) | big ration allocation, ≈318 person-years | *šarra* "queen / royal establishment" | compatible |
+| TE | "from"? untested | *terûmā* "contribution" | untested both ways |
+
+## Arithmetic (where a reading should still add up)
+- HT 13: his entries (re-za 5½, 56, 27½, 18, 19, 5) sum to 131, not the 130½ he prints. Our earlier finding stands: the total only works if the damaged re-za line was 5.
+- HT 9a: his entries sum to 31, not the 31¾ he prints (a damaged entry, probably).
+- HT 88: six ki-ro entries of 1 = 6. Checks.
+So the readings ride on totals the tool doesn't verify. Not fatal to the language claim, but a scribe would have caught it.
+
+## The fair worry
+Glosses come from a wide pool: Akkadian, Ugaritic, Hebrew, Aramaic, Amorite, Ge'ez, Arabic, plus Hurrian, Egyptian and Ugaritic personal names, and gods from Eshmun to Sokar to Anat. With that much freedom almost any role can be filled with a fitting word. Barber's point: below a corpus threshold a decipherment can be neither proved nor disproved. The convergences above are real, but they may be fitted *to* the structure rather than predicted *from* it.
+
+## A clean test we can run
+Make him predict before we look. His *301 logogram = "temple/dwelling" on 236 nodules. Prediction: those nodules cluster with cult goods and cult findspots, not with ordinary storeroom traffic. Check SigLA/GORILA contexts for the HT Wa *301 nodules against the rest. If *301 nodules come from the same deposits and co-occur with the same signs as everything else, the logogram reading loses; if they cluster with cult, it gains.
+
+## Run 1: the *301 test (2026-12-06, 15:20 CST)
+Erik downloaded his `lexicon.json` (743 entries) and `corpus.json` (1,719 records) at his ask; both match the LFS hashes in the repo (e0abe94c…, b1c1d49b…).
+- *301 appears in 286 documents. 235 times it stands alone, 230 of them on Hagia Triada nodules.
+- **All 861 Hagia Triada nodules come from one deposit** (Portico 11 and Room 13): the *301 nodules (230) and the rest (631) alike. So findspot can't tell *301 apart. The cult-clustering test I proposed can't discriminate here.
+- *301 is the commonest single-sign label in that deposit: *301 225, KU 152, KA 149, SI 92, RO 90, ZE 40, TE 25, I 25. It behaves exactly like the other one-sign labels.
+- His own lexicon already reads it that way. Entry for *301: *nawā* "abode, encampment: the pastoral camp as a unit of people, counted and supplied; perhaps the peak sanctuary shrines" (PROBABLE), with the note that its fellows on the nodules are single syllabograms and the nodules hung from documents, not goods. So the data version is more careful than the paper's "temple".
+- The other labels he reads as first-sign abbreviations: KU *kull*, KA *kapp* "bowl/measure", SI *šay* "tribute", RO *rōš* "first grade", ZE *zēru* "seed-grain", TE *terûmā*, I *ḥipru* "ration". Each is plausible, and each is chosen from every Semitic word that begins with that syllable. Abbreviations can't be tested one at a time.
+- **Verdict on *301:** inconclusive, not against him. The deposit is uniform and his reading already fits the label pattern.
+
+## The test that would decide
+He has built it himself: the Shoresh root-match engine (`docs/shoresh-preregistration.md`), pre-registered before it was built, with decoys and thresholds fixed in advance. It asks whether a word sits closer to a Semitic root than chance would put it. Its status: "PRE-REGISTERED (engine built; no gold run)". The gold run, the decisive one, hasn't been done. Running a simple version of that null test here would need his `semitic_roots.json` (8.6 MB, also in LFS).
+
+## Run 2: is the Semitic match better than chance? (2026-12-06, 15:30 CST)
+Erik downloaded `semitic_roots.json` too (5,189 Proto-Semitic roots, SED-based; hash matches the repo's LFS pointer, bbfb18eb…). Scripts: `linear_a/dimino_tests/nulltest*.py`.
+
+**Method.** Uses only the standard Linear B sound values, none of di Mino's new ones, so it's independent of his readings. Take every Linear A word of 2–4 signs whose signs all have known values: 436 distinct words. Reduce each to its written consonants. Reduce each root to the consonants Linear A could write: stops merged by place, r and l merged, the sibilants merged, laryngeals dropped. Count how many words match a root. Then scramble which consonant each Linear A sign series stands for and count again. If the true values don't beat the scrambles, any match rate is luck.
+
+**Results** (words with 3 or more written consonants, n = 282):
+| Root list | Matches with true values | Scrambled mean | z | p |
+|---|---|---|---|---|
+| Semitic (5,189) | 59.6% | 49.7% | +2.3 | ≈0.006 |
+| Luwian (1,677) | 25.9% | 19.5% | +1.4 | ≈0.09 |
+| Egyptian (3,053) | 41.5% | 37.7% | +0.7 | ≈0.24 |
+| Hattic (299) | 8.9% | 6.6% | +0.9 | ≈0.19 |
+| Hurrian (129) | 5.7% | 2.4% | +2.7 | ≈0.01 (tiny list, noisy) |
+| A random fake language, same size and consonant frequencies as the Semitic list | 52.5% | 45.6% | +2.0 | ≈0.02 |
+
+The raw match rates are high for every list, because merged consonant classes make short skeletons easy to hit. That's the flexibility worry in numbers. And even a fake language beats the scrambles, because Linear A's common consonants line up with common consonants anywhere.
+
+**The decisive comparison:** 40 fake languages built to the Semitic list's size, length mix and consonant frequencies. Their z-scores ran from −0.54 to +2.51 (mean +1.16). Semitic scored **+2.69, above all 40**.
+
+**Verdict.** There is a real but modest signal: Linear A's consonant skeletons fit Proto-Semitic roots better than chance, and better than a frequency-matched fake language. It's about two standard deviations, not a landslide. It doesn't prove the language is Semitic: loanwords and names from Semitic-speaking trade partners (measures, goods, persons) would produce the same kind of signal in a non-Semitic language. But it is the first test I've run that the Semitic hypothesis could have failed, and it didn't. Next: rerun with names and logogram-adjacent words separated out, to see whether the signal lives in the vocabulary or only in the names.
+
+## Run 3: names or vocabulary? (2026-12-06, 15:35 CST)
+The question: is the Semitic signal in the language itself, or only in names and loans that trade would bring in? Words were split by how they're used, from the corpus alone, with no meanings assigned:
+- **Hapax list entries:** written once, on a tablet, followed by a number. Mostly personal names.
+- **Recurrent words:** in 3 or more documents. Terms, places, the formula.
+- **Words on religious objects:** stone vessels, libation tables, metal votives. Di Mino's keystone domain.
+
+Each group was scored against the Semitic roots and against the same 40 frequency-matched fake languages (words with 3+ written consonants).
+| Group | n | Semitic match | z | Fakes scoring ≥ Semitic |
+|---|---|---|---|---|
+| Hapax list entries (names) | 110 | 64.5% | +2.28 | 2 / 40 |
+| Recurrent words | 17 | 58.8% | +0.77 | 12 / 40 |
+| Words on religious objects | 43 | 44.2% | +0.39 | 21 / 40 |
+
+**Verdict.** The signal lives in the names. The recurrent vocabulary and the religious words, the prayer included, show nothing beyond what a fake language gets. That fits trade contact: Semitic-named people in the Hagia Triada ledgers, which di Mino himself partly reads as Ugaritic, Hurrian and Egyptian names. It does not, so far, support the core language being Semitic. Power is low for the small groups (17 and 43 words), so this is "no evidence yet", not "evidence against". Script: `dimino_tests/nulltest4.py`.
