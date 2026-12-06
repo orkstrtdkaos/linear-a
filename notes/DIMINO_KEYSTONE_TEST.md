@@ -97,3 +97,15 @@ Erik's melting-pot point: a trading island would mix many languages, which is wh
 - **Religious words:** no language stands out.
 
 **Where this leaves the Semitic hypothesis.** It earns the names. It hasn't yet earned the language the scribes wrote their own terms and prayers in. The honest state is open: a Semitic-named population, recorded in a script whose working language remains unidentified.
+
+## Correction and his own test suite (2026-12-06, 16:10 CST)
+**Correction.** In Run 1, I said the decisive test "hasn't been run". That was true only of his Shoresh root-match engine (pre-registered, no gold run). Erik pointed to his separate twelve-test kernel suite (linear-a.ai/about, public API at api.linear-a.ai/v1, no key), which has been run and calibrated: every calibrated test is first checked on Linear B tablets and must identify them as Greek. That is the right control, and I didn't credit it.
+
+**What the kernel summary shows** (read from `/v1/kernel/summary` and `/v1/kernel/anchors?subset=full_8`):
+- The headline joint Z = +3.504 combines A, B and D by Stouffer's method: (−0.21 − 1.09 + 7.37)/√3 = 3.50. **It is carried entirely by D.**
+- **A** (word shape, all vocabulary): Semitic ranks first, but permutation p = 0.587. **B** (Kober trios): first, p = 0.846. The whole-vocabulary tests don't beat chance. That agrees with our Run 3/4 finding.
+- **D** (8 anchor words): KU-RO *kullu*, KI-RO *kilu*, A-KA-NU *aganu*, SU-PU *suppu*, PA-TA-QE *karpatu*, KA-DI *kadu*, KU-NI-SU *kunišu*, PA-RA *barru*. Z = 7.37. Without 3 trade loans: Z = 6.22. Arithmetic-only KU-RO/KI-RO: Z = 4.59. These are Gordon's classic matches: totals, vessels, grain. Their meanings are fixed independently of language (by arithmetic and ideograms), which is the strength. They're also the word class that travels with trade, which is the weakness.
+- **I** (bound-affix morphology, 505 words, lexicon-free): M = +40.03, p = 0.0036 (5-seed mean p = 0.0385). Linear B calibrates as Greek, 5 of 5 seeds. **This is the strongest evidence about the language itself**, not its loans. It counts in his favour, and our root-skeleton tests can't see morphology.
+- **H** (roster names, n = 57): Mycenaean Linear B ranks first, Amorite second, p = 0.094. **E** (votive verbs): p = 0.208.
+
+**Updated verdict.** Stronger than I said. Accounting and vessel words look Akkadian beyond chance. That could mean Minoan was Semitic, or that Minoan scribes borrowed Near Eastern bookkeeping words along with the tin trade (Mari's archive names Crete). The test that separates the two is Kernel I. Next: ask whether I's affix signal holds with names and commodity words removed.
