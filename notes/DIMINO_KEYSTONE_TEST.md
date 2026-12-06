@@ -109,3 +109,33 @@ Erik's melting-pot point: a trading island would mix many languages, which is wh
 - **H** (roster names, n = 57): Mycenaean Linear B ranks first, Amorite second, p = 0.094. **E** (votive verbs): p = 0.208.
 
 **Updated verdict.** Stronger than I said. Accounting and vessel words look Akkadian beyond chance. That could mean Minoan was Semitic, or that Minoan scribes borrowed Near Eastern bookkeeping words along with the tin trade (Mari's archive names Crete). The test that separates the two is Kernel I. Next: ask whether I's affix signal holds with names and commodity words removed.
+
+## Run 5: where each language's matches fall (H1, H3, H6, H7) — 2026-12-06, 16:30 CST
+From `notes/BORROWING_HYPOTHESES.md`. Words are sorted into fields by their place in the texts only (no meanings): vessel names (beside vessel signs), commodity words (just before a goods sign), tablet headings, list entries (just before a number: people and places), ritual words (libation tables, votives), labels on objects. Six languages scored, now including a Pre-Greek list (1,156 Greek words of the Aegean substrate, from di Mino's repo). "Excess" is how far each language sits above 30 fake languages built like it (sd). Scripts: `tests/nulltest6.py`, `tests/nulltest6_egyptian_check.py`.
+
+| Field (n) | Semitic | Egyptian | Pre-Greek | Hurrian | Hattic | Luwian |
+|---|---|---|---|---|---|---|
+| Vessel names (10) | −0.06 | +1.65 | +0.86 | +1.78 | +1.85 | −0.67 |
+| Commodity words (67) | +1.59 | **+2.55** (0/30) | +1.53 | +0.38 | −0.04 | +0.51 |
+| Tablet headings (98) | +1.00 | **+2.76** (1/30) | +0.66 | +1.39 | +0.65 | +0.21 |
+| List entries: people, places (215) | **+2.35** (0/30) | +1.37 | +1.88 (1/30) | −0.46 | +0.49 | −0.23 |
+| Ritual words (50) | −0.38 | +2.10 (1/30) | −0.82 | −1.37 | −0.21 | +0.29 |
+| Labels on objects (58) | +0.17 | +0.76 | +0.92 | +0.59 | +0.28 | −0.57 |
+
+**Robustness of the Egyptian result** (three ways of spelling Egyptian):
+
+| Field | Yod kept | Yod dropped | 3+ consonants only |
+|---|---|---|---|
+| Commodity words | +2.79 | +1.74 | +2.15 |
+| Headings | +3.29 | +1.92 | +2.26 |
+| Ritual | +1.59 | +0.67 | +2.01 |
+
+The commodity and heading results hold under all three; the ritual one depends on the spelling choice.
+
+**What it says, with the caveats first.** This is exploratory: 36 comparisons, small fields, and no Linear B calibration yet. Di Mino calibrates every test on Linear B as Greek; ours hasn't been checked that way. With that said:
+1. **H1 (Semitic = loans clustered in trade fields):** not as predicted. Semitic is strongest in **people and places** (+2.35), middling on commodity words (+1.59), and absent from ritual words (−0.38), the opposite of di Mino's prayer reading.
+2. **H3 (Egypt in crafts and luxuries, not accounts):** half right, half surprising. Egyptian leads on **commodity words and tablet headings**, robustly, and on ritual words in some spellings. It's the strongest field-specific signal in our tests so far. Nobody, us included, expected Egyptian in the headings.
+3. **H6 (Minoan = the pre-Greek substrate):** a modest yes in two fields: names (+1.88) and commodity words (+1.53). Greek words of the substrate share sound shapes with Linear A's people, places and goods, which fits Minoan being at least part of that substrate.
+4. **H7 (cumin):** KU-MI-NA is on a Hagia Triada roundel next to the goat sign (HT Wc 3014: KU-MI-NA QE · CAP). Di Mino reads it "cumin, by the *qê*-measure; goat" (PROBABLE). A Semitic spice word on a receipt is just where a trade loan should sit.
+
+**The picture now:** a Semitic-named population (with pre-Greek-sounding names alongside), counting goods whose words lean Egyptian, in a script whose prayers fit no tested language. That is a melting pot, not a single answer. The calibration step that comes next: run the same field test on Linear B (whose language we know is Greek) and check that Egyptian doesn't light up there too. That needs a Linear B word list, which isn't in di Mino's repo.
