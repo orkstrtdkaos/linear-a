@@ -139,3 +139,50 @@ The commodity and heading results hold under all three; the ritual one depends o
 4. **H7 (cumin):** KU-MI-NA is on a Hagia Triada roundel next to the goat sign (HT Wc 3014: KU-MI-NA QE · CAP). Di Mino reads it "cumin, by the *qê*-measure; goat" (PROBABLE). A Semitic spice word on a receipt is just where a trade loan should sit.
 
 **The picture now:** a Semitic-named population (with pre-Greek-sounding names alongside), counting goods whose words lean Egyptian, in a script whose prayers fit no tested language. That is a melting pot, not a single answer. The calibration step that comes next: run the same field test on Linear B (whose language we know is Greek) and check that Egyptian doesn't light up there too. That needs a Linear B word list, which isn't in di Mino's repo.
+
+---
+
+## Run 6 (2026-12-06): the Greek calibration, and town by town
+
+Linear B word list: `shannon_Linear_B_Lexicon.csv` from the Hugging Face dataset Nacryos/ancient-scripts-datasets (MIT). Usable 2–4-sign words: 844 personal names, 158 places and ethnics, 554 other words. Scripts: `tests/nulltest7.py` (6a) and `tests/nulltest8_greek_control.py` (6b); results in `tests/nulltest8_results.csv`.
+
+### 6a. The calibration fails, and that changes the earlier runs
+
+Linear B is Greek. None of our root lists is Greek, so Greek should score near zero on all of them. It doesn't (excess sd over fake languages):
+
+| Linear B set | Semitic | Egyptian | Pre-Greek | Luwian | Hattic | Hurrian |
+|---|---|---|---|---|---|---|
+| Names (825) | +5.01 | +3.76 | +4.29 | +1.99 | +0.43 | −0.99 |
+| Places (153) | +2.41 | +2.99 | +1.55 | +1.88 | +1.25 | −0.30 |
+| Vocabulary (526) | +2.46 | +2.83 | +2.32 | +1.61 | +1.69 | −0.64 |
+
+So the fake-language null is too easy. Any real language written in this script beats random strings on Semitic and Egyptian, probably because real words share sound shapes (common consonant pairs, CV structure) that fakes lack. **Runs 3–5's "beats the fakes" results are not evidence for Semitic or Egyptian on their own.** The fair question is: does Linear A match X more than Greek does, at the same sample size?
+
+### 6b. Linear A against same-size Greek samples
+
+Each Linear A set is scored against 25 random Linear B samples of the same size (names against Linear B names, other fields against Linear B vocabulary, towns against all of Linear B). The figure is Linear A's excess over Greek in Greek-sd units; in brackets, how many of the 25 Greek samples matched or beat it.
+
+| Set (n) | Semitic | Egyptian | Pre-Greek | Hurrian | Hattic | Luwian |
+|---|---|---|---|---|---|---|
+| List entries: people, places (222) | −0.58 | −1.94 | **+1.91** (1) | +0.36 | +0.89 | −2.50 |
+| Commodity words (70) | +0.62 | +0.97 | **+2.51** (0) | +1.51 (1) | +0.39 | −0.06 |
+| Tablet headings (107) | +0.48 | −0.07 | **+2.26** (0) | **+4.28** (0) | +1.12 | −0.43 |
+| Ritual words (57) | −2.50 | +1.33 | −2.01 | −1.18 | −1.06 | −0.15 |
+| Labels on objects (67) | −1.88 | +0.06 | +0.19 | +1.11 | +0.17 | −0.65 |
+| Hagia Triada (249) | +0.49 | −2.95 | +1.51 (2) | **+2.11** (1) | +0.70 | −1.51 |
+| Zakros (65) | −0.66 | −0.73 | **+2.42** (0) | +1.00 | −0.01 | −0.71 |
+| Khania (42) | −1.02 | −1.43 | **+2.58** (0) | **+2.40** (0) | +0.86 | +0.68 |
+| Knossos + Arkhanes (48) | −1.55 | +0.69 | −0.59 | +1.38 | −0.21 | −1.81 |
+| Phaistos (30) | +0.71 | −1.10 | +0.79 | +0.37 | +0.66 | +0.39 |
+| East Crete: Palaikastro, Petras (39) | −0.55 | +1.69 (1) | +0.99 | +0.65 | +0.76 | +0.32 |
+| Sanctuaries: Iouktas, Syme (18) | −2.95 | +1.04 | −2.07 | −1.42 | −1.72 | −1.52 |
+
+**What survives the calibration:**
+1. **Semitic names: gone.** Linear A's names match Semitic roots *less* well than Greek names do (z 2.96 against a Greek mean of 3.40). Caveat: many Linear B names, especially at Knossos, are themselves non-Greek (likely Minoan), so this control is conservative for names. Di Mino's eight trade-word anchors (KU-RO, KI-RO, SU-PU…) aren't touched by this; they rest on meaning and position, not on skeleton rates.
+2. **Egyptian commodity words and headings: gone** (+0.97, −0.07). Run 5's strongest result was produced by the method, not by Egypt.
+3. **Pre-Greek: the one consistent survivor.** Linear A matches the pre-Greek substrate list better than Greek does in names, commodity words and headings, and at Zakros, Khania and (weaker) Hagia Triada. Greek's own pre-Greek loans are the words Greek took from whoever lived in the Aegean before it. Linear A resembling that layer more than ordinary Greek does is what you'd expect if Minoan was part of the source. Examples of matches, which are suggestive but each could be chance: MI-NU-TE ~ *minthē* "mint"; A-PA-RA-NE ~ *aparinē* "cleavers"; TA-PA ~ *tapēs* "carpet"; MA-KA-RI-TE ~ *amakrōtis* "wild leek".
+4. **Hurrian: a new, unexplained thread.** Strongest single cell (headings +4.28), plus Hagia Triada and Khania. It was flat against fakes, so it's flagged to watch, not claimed. With 72 comparisons a few cells above +2 are expected by chance; Hurrian's root list is small and its fit to this skeleton method hasn't been checked.
+
+**Erik's town-by-town idea:** the split works, and towns do differ, but not along the predicted line. Zakros, the port facing Egypt and the Levant, shows *no* Egyptian or Semitic lean; it leans pre-Greek, like Khania in the west. The only Egyptian-positive area is far-east Crete (Palaikastro and Petras, +1.69, n=39), which is small and weak. Hagia Triada, the big Mesara estate, is the *least* Egyptian-like set we have (−2.95). Samples per town are small (18–65 words outside Hagia Triada), so this rules out a strong port-merchant Egyptian layer in the vocabulary, not a weak one; loan words can be few and still real.
+
+**Method lesson:** every future test runs against a Greek-in-the-same-script control first. The fake-language null alone is not enough.

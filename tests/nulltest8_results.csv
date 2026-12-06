@@ -1,0 +1,73 @@
+kind,set,n,control,lang,z_LA,z_Greek_mean,excess_over_Greek,greek_beats_or_ties
+field,"List entries (people, places)",222,LB names,Semitic,2.96,3.4,-0.58,18
+field,"List entries (people, places)",222,LB names,Luwian,0.35,1.62,-2.5,25
+field,"List entries (people, places)",222,LB names,Egyptian,0.43,1.57,-1.94,24
+field,"List entries (people, places)",222,LB names,Hurrian,0.64,0.3,0.36,10
+field,"List entries (people, places)",222,LB names,Hattic,1.08,0.66,0.89,4
+field,"List entries (people, places)",222,LB names,Pre-Greek,2.41,1.62,1.91,1
+field,Commodity words,70,LB vocabulary,Semitic,1.84,1.47,0.62,5
+field,Commodity words,70,LB vocabulary,Luwian,0.74,0.8,-0.06,14
+field,Commodity words,70,LB vocabulary,Egyptian,1.57,0.68,0.97,4
+field,Commodity words,70,LB vocabulary,Hurrian,1.19,-0.14,1.51,1
+field,Commodity words,70,LB vocabulary,Hattic,0.68,0.41,0.39,10
+field,Commodity words,70,LB vocabulary,Pre-Greek,2.25,0.89,2.51,0
+field,Tablet headings,107,LB vocabulary,Semitic,2.28,1.98,0.48,8
+field,Tablet headings,107,LB vocabulary,Luwian,0.63,0.9,-0.43,18
+field,Tablet headings,107,LB vocabulary,Egyptian,0.95,1.0,-0.07,15
+field,Tablet headings,107,LB vocabulary,Hurrian,2.74,-0.02,4.28,0
+field,Tablet headings,107,LB vocabulary,Hattic,1.44,0.78,1.12,3
+field,Tablet headings,107,LB vocabulary,Pre-Greek,2.39,1.23,2.26,0
+field,Ritual words,57,LB vocabulary,Semitic,-0.09,1.28,-2.5,25
+field,Ritual words,57,LB vocabulary,Luwian,0.68,0.82,-0.15,15
+field,Ritual words,57,LB vocabulary,Egyptian,2.0,0.68,1.33,2
+field,Ritual words,57,LB vocabulary,Hurrian,-0.99,-0.18,-1.18,21
+field,Ritual words,57,LB vocabulary,Hattic,-0.38,0.48,-1.06,21
+field,Ritual words,57,LB vocabulary,Pre-Greek,-0.47,0.86,-2.01,25
+field,Labels on objects,67,LB vocabulary,Semitic,0.33,1.42,-1.88,24
+field,Labels on objects,67,LB vocabulary,Luwian,0.17,0.81,-0.65,19
+field,Labels on objects,67,LB vocabulary,Egyptian,0.75,0.69,0.06,11
+field,Labels on objects,67,LB vocabulary,Hurrian,0.75,-0.14,1.11,4
+field,Labels on objects,67,LB vocabulary,Hattic,0.55,0.44,0.17,11
+field,Labels on objects,67,LB vocabulary,Pre-Greek,1.02,0.91,0.19,9
+site,Hagia Triada,249,LB all,Semitic,3.05,2.75,0.49,8
+site,Hagia Triada,249,LB all,Luwian,0.69,1.49,-1.51,25
+site,Hagia Triada,249,LB all,Egyptian,0.09,1.43,-2.95,25
+site,Hagia Triada,249,LB all,Hurrian,1.45,-0.09,2.11,1
+site,Hagia Triada,249,LB all,Hattic,1.2,0.74,0.7,6
+site,Hagia Triada,249,LB all,Pre-Greek,2.2,1.42,1.51,2
+site,Zakros,65,LB all,Semitic,1.1,1.61,-0.66,18
+site,Zakros,65,LB all,Luwian,0.4,0.97,-0.71,19
+site,Zakros,65,LB all,Egyptian,0.34,0.99,-0.73,18
+site,Zakros,65,LB all,Hurrian,0.57,-0.53,1.0,5
+site,Zakros,65,LB all,Hattic,0.41,0.42,-0.01,15
+site,Zakros,65,LB all,Pre-Greek,2.77,1.02,2.42,0
+site,Khania,42,LB all,Semitic,0.59,1.39,-1.02,20
+site,Khania,42,LB all,Luwian,1.37,0.69,0.68,4
+site,Khania,42,LB all,Egyptian,-0.67,0.6,-1.43,23
+site,Khania,42,LB all,Hurrian,1.78,-0.66,2.4,0
+site,Khania,42,LB all,Hattic,1.02,0.16,0.86,3
+site,Khania,42,LB all,Pre-Greek,3.25,0.83,2.58,0
+site,Knossos + Arkhanes,48,LB all,Semitic,0.37,1.46,-1.55,25
+site,Knossos + Arkhanes,48,LB all,Luwian,-0.89,0.82,-1.81,24
+site,Knossos + Arkhanes,48,LB all,Egyptian,1.14,0.62,0.69,5
+site,Knossos + Arkhanes,48,LB all,Hurrian,1.28,-0.38,1.38,3
+site,Knossos + Arkhanes,48,LB all,Hattic,0.03,0.26,-0.21,14
+site,Knossos + Arkhanes,48,LB all,Pre-Greek,0.42,0.9,-0.59,16
+site,Phaistos,30,LB all,Semitic,1.87,1.24,0.71,8
+site,Phaistos,30,LB all,Luwian,1.02,0.61,0.39,8
+site,Phaistos,30,LB all,Egyptian,-0.72,0.35,-1.1,22
+site,Phaistos,30,LB all,Hurrian,-0.09,-0.52,0.37,9
+site,Phaistos,30,LB all,Hattic,1.01,0.31,0.66,5
+site,Phaistos,30,LB all,Pre-Greek,1.33,0.65,0.79,5
+site,"East Crete (Palaikastro, Petras)",39,LB all,Semitic,0.85,1.31,-0.55,17
+site,"East Crete (Palaikastro, Petras)",39,LB all,Luwian,1.09,0.73,0.32,9
+site,"East Crete (Palaikastro, Petras)",39,LB all,Egyptian,2.04,0.55,1.69,1
+site,"East Crete (Palaikastro, Petras)",39,LB all,Hurrian,-0.05,-0.69,0.65,7
+site,"East Crete (Palaikastro, Petras)",39,LB all,Hattic,0.91,0.18,0.76,7
+site,"East Crete (Palaikastro, Petras)",39,LB all,Pre-Greek,1.7,0.79,0.99,5
+site,"Sanctuaries (Iouktas, Syme)",18,LB all,Semitic,-1.54,1.18,-2.95,25
+site,"Sanctuaries (Iouktas, Syme)",18,LB all,Luwian,-0.82,1.04,-1.52,24
+site,"Sanctuaries (Iouktas, Syme)",18,LB all,Egyptian,1.44,0.32,1.04,4
+site,"Sanctuaries (Iouktas, Syme)",18,LB all,Hurrian,-1.84,-0.27,-1.42,25
+site,"Sanctuaries (Iouktas, Syme)",18,LB all,Hattic,-1.5,0.29,-1.72,24
+site,"Sanctuaries (Iouktas, Syme)",18,LB all,Pre-Greek,-1.58,0.74,-2.07,25
