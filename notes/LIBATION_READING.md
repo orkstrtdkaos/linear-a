@@ -42,7 +42,7 @@ The new find in that folder: the **Archanes seals** (Archanes, Knossos and Moni 
 **Observations from our own runs:**
 
 1. **Slot 1 changes most, at both ends, around a fixed core (-I-*301-).** Words that take that many prefixes and suffixes are usually verbs. This agrees with Davis, who argued from the variation between vessels that the formula is verb-first, VSO ([Davis 2013](https://doi.org/10.1515/kadmos-2013-0003) (not read in full)), and with Thomas, who takes I-*301 as the verb root ([Thomas 2020](https://doi.org/10.1515/kadmos-2020-0001)). The same pattern appears in a second verb: TA-NA-RA-TE-U-TI-NU (IO Za 2) has the same TA-NA-…-U-TI-NU frame as TA-NA-I-*301-U-TI-NU (IO Za 6), so RA-TE is a second verb root.
-2. **Slot 2 holds names, and the identifiable ones are places.** SE-TO-I-JA (Prassa) is a place name in Linear B (*se-to-i-ja*). DI-KI-TE/DI-KI-TU matches Linear B *di-ka-ta*, Mount Dikte, whose adjective *di-ka-ta-jo* is an epithet of Zeus. I-DA is Mount Ida. A-DI-KI-TE is on a Palaikastro table, the town where the Greek temple of Diktaian Zeus later stood. The hymn to "Zeus of Dikte" was found there ([BSA, Palaikastro Hymn](https://resolve.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/palaikastro-hymn-of-the-kouretes/C085735D0326F5775E2ECE2D62C5ED4A)). Whether the cult ran unbroken from Minoan times is disputed: the Greek sanctuary dates from about 900 BC.
+2. **Slot 2 holds names, and the identifiable ones are places.** *Klee's correction (free turn 26): that's selection, not a finding. Places are the only slot-2 names we can identify, because place names are what carried over into Linear B. The ones we can't identify (O-SU-QA-RE, JA-SU-MA-TU, JA-I-NWA-RO, PI-TE-RI, A-KO-A-NE, and TU-RU-SA, whose match to Linear B tu-ri-so is loose) outnumber the ones we can, and most are probably people. Read slot 2 as "the giver", sometimes a place's people, often a person.* [K] SE-TO-I-JA (Prassa) is a place name in Linear B (*se-to-i-ja*). DI-KI-TE/DI-KI-TU matches Linear B *di-ka-ta*, Mount Dikte, whose adjective *di-ka-ta-jo* is an epithet of Zeus. I-DA is Mount Ida. A-DI-KI-TE is on a Palaikastro table, the town where the Greek temple of Diktaian Zeus later stood. The hymn to "Zeus of Dikte" was found there ([BSA, Palaikastro Hymn](https://resolve.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/palaikastro-hymn-of-the-kouretes/C085735D0326F5775E2ECE2D62C5ED4A)). Whether the cult ran unbroken from Minoan times is disputed: the Greek sanctuary dates from about 900 BC.
 3. **Slot 3 is a name with an ending.** The stem (J)A-SA-SA-RA:
    - stays fixed from the Archanes seals (about 2000 BC) to the latest tables;
    - stands alone (PK Za 4, A-SA-SA-RA);
@@ -74,7 +74,8 @@ The new find in that folder: the **Archanes seals** (Archanes, Knossos and Moni 
 |---|---|---|---|---|
 | A-TA-I-*301-WA-JA | main verb | STRONG | **"may (it) be offered / let … give"** | most inflected word; verb-first order (Davis); -WA-JA as a wish form (Thomas, GUESS); poured offerings on the vessels |
 | JA-DI-KI-TU / A-DI-KI-TE | giver, named by place | STRONG (Dikte); MODERATE (role) | **"Dikte" = the people or shrine of Dikte** | Linear B *di-ka-ta*; Palaikastro |
-| TU-RU-SA, SE-TO-I-JA, I-DA… | giver, named by place | MODERATE | other communities or mountains | SE-TO-I-JA is a Linear B place name |
+| SE-TO-I-JA, I-DA | giver, named by place | MODERATE | other communities or mountains | SE-TO-I-JA is a Linear B place name |
+| TU-RU-SA, O-SU-QA-RE, JA-SU-MA-TU, PI-TE-RI, A-KO-A-NE… | giver, unidentified | MODERATE (role) | probably people's names | no Linear B match; see Klee's correction in Part 2 |
 | (J)A-SA-SA-RA-ME | divine recipient | MODERATE | **"to Asasara"** | name 500 years old, on seals and a statuette; -ME/-NE as a case ending (GUESS: "to/for") |
 | U-NA-KA-NA-SI | second verb | MODERATE (role); GUESS (meaning) | **"pours (oil)"**, -SI one, -TI many | agreement pattern; oil sign joined to it |
 | I-PI-NA-MA / -MI-NA | object of slot 4 | MODERATE (role); GUESS (meaning) | ***ipinama*, "the libation / the offering-vessel(s)"** | singular/plural pair; agreement |
@@ -108,7 +109,7 @@ The new find in that folder: the **Archanes seals** (Archanes, Knossos and Moni 
 > **"Let *Jasumatu* offer (olives): (one) pours (oil)…"**
 
 **The whole formula in one line, as we read it:**
-> **"May [the people of PLACE] offer to Asasara; [they] pour the libation(s), *sirute*."**
+> **"May [the giver: a person, or a place's people] offer to Asasara; [they] pour the libation(s), *sirute*."**
 
 ### Alternative: an Anatolian-shaped reading (GUESS)
 
@@ -125,7 +126,7 @@ That would make the formula a prayer addressed to Asasara. It fits Davis's "requ
 | Davis 2013 (not read in full) | verb, "give" | subject (giver) | object, "offering" | a clause asking divine favour | unknown; verb-first |
 | Thomas 2020 | verb root I-*301; -WA-JA maybe a wish form | subject | direct object | U-NA-KA-NA-SI verb (-SI sg, -TI pl, -RU- plural object); I-PI-NA-MA noun (-MI-NA pl); SI-RU-TE adjective | unknown; heavily inflected verbs |
 | Di Mino | "I make myself a dwelling" (Semitic √nwy) | "O Diqqitu!" | "in righteousness" | "so behold my gathering, in the presence of … sacred song" | Semitic |
-| **Ours** | verb, "may … offer" | the giver, named by place (Dikte, Setoija, Ida) | **divine name, "to Asasara"** | (one/they) **pour** the *ipinama*(s), *sirute* | local Aegean; Semitic ruled out as the base |
+| **Ours** | verb, "may … offer" | the giver: places where we can identify them (Dikte, Setoija, Ida), probably people elsewhere | **divine name, "to Asasara"** | (one/they) **pour** the *ipinama*(s), *sirute* | local Aegean; Semitic ruled out as the base |
 
 **Where we differ from Di Mino:** his reading needs Semitic internal vowel patterns, which Run 7 found missing from Linear A. It also treats A-SA-SA-RA as an accusative ending *-am*, which doesn't fit a stem that stands alone on seals 500 years earlier.
 
