@@ -24,6 +24,8 @@ Code and outputs: `tests/run8_setup.py` and `tests/run8_notebook.ipynb`.
 
 The new find in that folder: the **Archanes seals** (Archanes, Knossos and Moni Odigitria; dated EM III–MM IA, about 2100–1900 BC in Di Mino's CHIC records) carry **A-SA-SA-RA-NE**. That's the libation formula's A-SA-SA-RA-ME some 500 years earlier, on seals rather than offering tables.
 
+> **Correction (2026-12-07, free turn 36):** the Archanes link is weaker than this says. [Ferrara, Montecchi & Valério 2021](https://doi.org/10.1017/S0068245420000155) call it "tenuous". On the seals the signs form two separate groups (CH 042-019 and 019-095-052), the final signs don't match the Linear A word, they read CH 095 as a bird motif rather than *ra*, and they class the seals as Cretan Hieroglyphic, not Linear A. So "A-SA-SA-RA-NE, 500 years earlier" is a disputed equation, not a finding. The divine-name reading of Asasara isn't ours either: it goes back to Pope (1961), "The Minoan Goddess Asasara". Ferrara et al. themselves follow Davis in taking the word as the offered object or the act of offering.
+
 ---
 
 ## Part 2: what the texts show by themselves
@@ -44,7 +46,7 @@ The new find in that folder: the **Archanes seals** (Archanes, Knossos and Moni 
 1. **Slot 1 changes most, at both ends, around a fixed core (-I-*301-).** Words that take that many prefixes and suffixes are usually verbs. This agrees with Davis, who argued from the variation between vessels that the formula is verb-first, VSO ([Davis 2013](https://doi.org/10.1515/kadmos-2013-0003) (not read in full)), and with Thomas, who takes I-*301 as the verb root ([Thomas 2020](https://doi.org/10.1515/kadmos-2020-0001)). The same pattern appears in a second verb: TA-NA-RA-TE-U-TI-NU (IO Za 2) has the same TA-NA-…-U-TI-NU frame as TA-NA-I-*301-U-TI-NU (IO Za 6), so RA-TE is a second verb root.
 2. **Slot 2 holds names, and the identifiable ones are places.** *Klee's correction (free turn 26): that's selection, not a finding. Places are the only slot-2 names we can identify, because place names are what carried over into Linear B. The ones we can't identify (O-SU-QA-RE, JA-SU-MA-TU, JA-I-NWA-RO, PI-TE-RI, A-KO-A-NE, and TU-RU-SA, whose match to Linear B tu-ri-so is loose) outnumber the ones we can, and most are probably people. Read slot 2 as "the giver", sometimes a place's people, often a person.* [K] SE-TO-I-JA (Prassa) is a place name in Linear B (*se-to-i-ja*). DI-KI-TE/DI-KI-TU matches Linear B *di-ka-ta*, Mount Dikte, whose adjective *di-ka-ta-jo* is an epithet of Zeus. I-DA is Mount Ida. A-DI-KI-TE is on a Palaikastro table, the town where the Greek temple of Diktaian Zeus later stood. The hymn to "Zeus of Dikte" was found there ([BSA, Palaikastro Hymn](https://resolve.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/palaikastro-hymn-of-the-kouretes/C085735D0326F5775E2ECE2D62C5ED4A)). Whether the cult ran unbroken from Minoan times is disputed: the Greek sanctuary dates from about 900 BC.
 3. **Slot 3 is a name with an ending.** The stem (J)A-SA-SA-RA:
-   - stays fixed from the Archanes seals (about 2000 BC) to the latest tables;
+   - stays fixed across the tables (the Archanes seals' A-SA-SA-RA-NE may be an earlier form, but that link is disputed; see the correction in Part 1);
    - stands alone (PK Za 4, A-SA-SA-RA);
    - is written on a terracotta **statuette** (PO Zc 1);
    - is written split from its ending (IO Za 16: JA-SA-SA-RA · ME).
@@ -76,7 +78,7 @@ The new find in that folder: the **Archanes seals** (Archanes, Knossos and Moni 
 | JA-DI-KI-TU / A-DI-KI-TE | giver, named by place | STRONG (Dikte); MODERATE (role) | **"Dikte" = the people or shrine of Dikte** | Linear B *di-ka-ta*; Palaikastro |
 | SE-TO-I-JA, I-DA | giver, named by place | MODERATE | other communities or mountains | SE-TO-I-JA is a Linear B place name |
 | TU-RU-SA, O-SU-QA-RE, JA-SU-MA-TU, PI-TE-RI, A-KO-A-NE… | giver, unidentified | MODERATE (role) | probably people's names | no Linear B match; see Klee's correction in Part 2 |
-| (J)A-SA-SA-RA-ME | divine recipient | MODERATE | **"to Asasara"** | name 500 years old, on seals and a statuette; -ME/-NE as a case ending (GUESS: "to/for") |
+| (J)A-SA-SA-RA-ME | divine recipient | GUESS (was MODERATE; downgraded 2026-12-07) | **"to Asasara"** | stands alone, on a statuette and a silver pin; the Archanes-seal link is disputed (Ferrara et al. 2021); rival: the offering itself (Davis 2013); goddess reading first proposed by Pope 1961 |
 | U-NA-KA-NA-SI | second verb | MODERATE (role); GUESS (meaning) | **"pours (oil)"**, -SI one, -TI many | agreement pattern; oil sign joined to it |
 | I-PI-NA-MA / -MI-NA | object of slot 4 | MODERATE (role); GUESS (meaning) | ***ipinama*, "the libation / the offering-vessel(s)"** | singular/plural pair; agreement |
 | SI-RU-TE | attribute or closing word | MODERATE (role) | ***sirute*** (meaning unknown) | never changes; stands with I-PI-NA-MA alone on IO Za 15 and VRY Za 1 as a fixed phrase |
@@ -132,7 +134,7 @@ That would make the formula a prayer addressed to Asasara. It fits Davis's "requ
 
 **Where we add to Davis and Thomas:**
 - the place-name identity of slot 2 (SE-TO-I-JA, DI-KI-TE against Linear B);
-- the divine-name case for slot 3 (Archanes seals, the statuette);
+- a case for slot 3 as a divine name (the statuette, the standalone uses), now graded GUESS after Ferrara et al. 2021 weakened the Archanes link;
 - the agreement check that confirms Thomas's plural analysis;
 - the oil and olive signs that tie slot 4 to pouring.
 
@@ -149,3 +151,4 @@ Sources:
 - [Beekes 2014](https://doi.org/10.1163/9789004279445) (not read in full): *Pre-Greek*, Brill; the vowel system as summarised in Wikipedia's "Pre-Greek substrate".
 - Di Mino, *kaphtor* data repository: corpus, translations and Cretan Hieroglyphic records.
 - Linear B lexicon: Nacryos/ancient-scripts-datasets, `shannon_Linear_B_Lexicon.csv` (MIT).
+- [Ferrara, Montecchi & Valério 2021](https://doi.org/10.1017/S0068245420000155): "What is the 'Archanes formula'?", *BSA* 116, read in full from the authors' open postprint (through a summary of its full text).
