@@ -2,7 +2,7 @@
 
 *2026-12-08, with Erik, after HT 13's total came out short. All 34 Linear A tablets with ku-ro or po-to-ku-ro in the Kaphtor corpus. Sums use the published readings; the HT 13, HT 118, HT 119, HT 94a and HT 102 mismatches were also looked at on SigLA's drawings (© École française d'Athènes).*
 
-## Totals that can be checked: 18 (19 counting the *308 column separately)
+## Totals that can be checked: 18
 
 **Exact (11):** HT 104 (95), HT 117a (10), HT 11b (180), HT 123+124a olives (93½), HT 25b (52), HT 88 (6, the ki-ro section), HT 89 (87), HT 94b (5), HT 9b (24), HT 122a+b po-to-ku-ro (97 = 31 + 65 + 1), HT 127b (292, see below).
 
