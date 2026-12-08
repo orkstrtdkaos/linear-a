@@ -1,0 +1,316 @@
+tablet,scribe,n,kind,commod
+HT1,HT Scribe 21,197,unknown,
+HT1,HT Scribe 21,70,unknown,
+HT1,HT Scribe 21,52,unknown,
+HT1,HT Scribe 21,109,unknown,
+HT1,HT Scribe 21,105,unknown,
+HT100,,58,counted,VIR
+HT100,,12,counted,VIR
+HT100,,16,counted,VIR
+HT100,,97,counted,VIR
+HT101,HT Scribe 2,40,measured,GRA
+HT101,HT Scribe 2,41,measured,GRA
+HT101,HT Scribe 2,10,measured,OLE
+HT101,HT Scribe 2,20,measured,OLE
+HT102,HT Scribe 5,976,measured,GRA
+HT102,HT Scribe 5,33,measured,GRA
+HT102,HT Scribe 5,33,measured,GRA
+HT102,HT Scribe 5,10,measured,GRA
+HT102,HT Scribe 5,10,measured,GRA
+HT102,HT Scribe 5,1060,measured,GRA
+HT103,HT Scribe 3,40,measured,NI
+HT103,HT Scribe 3,13,measured,NI
+HT104,HT Scribe 5,45,unknown,
+HT104,HT Scribe 5,20,unknown,
+HT104,HT Scribe 5,29,unknown,
+HT104,HT Scribe 5,95,unknown,
+HT105,,234,counted,VIR
+HT105,,235,counted,VIR
+HT107,,86,unknown,
+HT108,HT Scribe 2,70,measured,GRA
+HT108,HT Scribe 2,10,measured,GRA
+HT109,HT Scribe 7,129,unknown,
+HT109,HT Scribe 7,123,unknown,
+HT10a,,16,unknown,
+HT10a,,14,unknown,
+HT10b,,15,unknown,
+HT110a,,20,measured,CYP
+HT110a,,100,measured,CYP
+HT110a,,15,measured,NI
+HT110a,,60,measured,NI
+HT110b,,20,measured,GRA
+HT111a,,14,unknown,
+HT111b,,18,unknown,
+HT113,,30,unknown,
+HT114a,HT Scribe 4,10,measured,GRA
+HT116a,HT Scribe 20,16,measured,GRA
+HT116a,HT Scribe 20,40,measured,GRA
+HT116a,HT Scribe 20,16,measured,GRA
+HT116a,HT Scribe 20,12,measured,GRA
+HT116a,HT Scribe 20,12,measured,GRA
+HT116a,HT Scribe 20,20,measured,GRA
+HT116b,HT Scribe 20,100,measured,GRA
+HT116b,HT Scribe 20,15,measured,GRA
+HT116b,HT Scribe 20,17,measured,OLE
+HT117a,HT Scribe 9,10,unknown,
+HT118,HT Scribe 3,15,counted,SUS
+HT118,HT Scribe 3,10,counted,SUS
+HT118,HT Scribe 3,10,counted,SUS
+HT118,HT Scribe 3,30,counted,SUS
+HT118,HT Scribe 3,15,counted,SUS
+HT119,HT Scribe 9,34,unknown,
+HT119,HT Scribe 9,68,counted,VIR
+HT119,HT Scribe 9,13,counted,VIR
+HT119,HT Scribe 9,10,counted,VIR
+HT119,HT Scribe 9,10,counted,VIR
+HT119,HT Scribe 9,160,counted,VIR
+HT11a,HT Scribe 24,10,unknown,
+HT11a,HT Scribe 24,15,counted,VIR
+HT11b,HT Scribe 24,40,counted,*86
+HT11b,HT Scribe 24,30,counted,*86
+HT11b,HT Scribe 24,50,counted,*86
+HT11b,HT Scribe 24,30,counted,*86
+HT11b,HT Scribe 24,30,counted,*86
+HT11b,HT Scribe 24,180,counted,*86
+HT12,HT Scribe 11,30,measured,OLE
+HT12,HT Scribe 11,50,measured,NI
+HT120,HT Scribe 6,74,measured,GRA
+HT120,HT Scribe 6,62,measured,GRA
+HT120,HT Scribe 6,20,measured,GRA
+HT120,HT Scribe 6,60,measured,GRA
+HT120,HT Scribe 6,48,measured,GRA
+HT121,HT Scribe 4,10,measured,OLE
+HT122a,HT Scribe 9,31,unknown,
+HT122b,HT Scribe 9,65,counted,VIR
+HT122b,HT Scribe 9,97,counted,VIR
+HT123+124a,HT Scribe 6,31,measured,OLIV
+HT123+124a,HT Scribe 6,31,measured,OLIV
+HT123+124a,HT Scribe 6,16,measured,OLIV
+HT123+124a,HT Scribe 6,15,measured,OLIV
+HT123+124a,HT Scribe 6,93,measured,OLIV
+HT123+124a,HT Scribe 6,25,measured,OLIV
+HT123+124b,HT Scribe 6,11,unknown,
+HT123+124b,HT Scribe 6,10,unknown,
+HT123+124b,HT Scribe 6,20,unknown,
+HT125b,,20,unknown,
+HT125b,,20,measured,GRA
+HT125b,,10,measured,GRA
+HT125b,,23,measured,NI
+HT126a,,62,unknown,
+HT127b,,13,unknown,
+HT127b,,156,unknown,
+HT127b,,72,unknown,
+HT127b,,24,counted,VIR
+HT127b,,15,counted,VIR
+HT127b,,11,counted,VIR
+HT127b,,14,counted,VIR
+HT127b,,292,counted,VIR
+HT128a,HT Scribe 9,10,measured,GRA
+HT128a,HT Scribe 9,12,measured,GRA
+HT129,HT Scribe 15,33,measured,GRA
+HT129,HT Scribe 15,10,measured,GRA
+HT129,HT Scribe 15,22,measured,NI
+HT129,HT Scribe 15,40,measured,GRA
+HT13,HT Scribe 8,56,measured,VIN
+HT13,HT Scribe 8,27,measured,VIN
+HT13,HT Scribe 8,18,measured,VIN
+HT13,HT Scribe 8,19,measured,VIN
+HT13,HT Scribe 8,130,measured,VIN
+HT131a,,62,measured,NI
+HT131a,,353,measured,NI
+HT131a,,58,measured,GRA
+HT131a,,12,measured,OLE
+HT131a,,12,measured,OLE
+HT131b,,30,measured,NI
+HT131b,,452,measured,VIN
+HT132,HT Scribe 9,27,unknown,
+HT133,HT Scribe 22,55,measured,GRA
+HT135a,HT Scribe 9,10,unknown,
+HT136a,,30,unknown,
+HT136a,,23,unknown,
+HT136b,,24,unknown,
+HT14,HT Scribe 14,30,measured,GRA
+HT14,HT Scribe 14,13,measured,OLIV
+HT14,HT Scribe 14,47,measured,GRA
+HT14,HT Scribe 14,14,measured,OLIV
+HT146,,30,unknown,
+HT146,,30,unknown,
+HT146,,30,unknown,
+HT146,,30,unknown,
+HT15,,684,measured,GRA
+HT15,,570,measured,GRA
+HT15,,400,measured,GRA
+HT154.,,100,unknown,
+HT154.,,40,unknown,
+HT154e,,14,measured,NI
+HT17,HT Scribe 18,38,measured,VIN
+HT17,HT Scribe 18,10,measured,VIN
+HT18,HT Scribe 20,20,measured,GRA
+HT18,HT Scribe 20,10,measured,GRA
+HT18,HT Scribe 20,10,measured,NI
+HT19,HT Scribe 18,30,measured,VIN
+HT19,HT Scribe 18,43,measured,VIN
+HT2,,20,measured,OLE
+HT2,,17,measured,OLE
+HT2,,54,measured,OLE
+HT2,,47,measured,OLE
+HT21,HT Scribe 22,161,measured,GRA
+HT21,HT Scribe 22,11,measured,OLE
+HT22,,230,measured,GRA
+HT22,,113,measured,GRA
+HT23a,,10,measured,VIN
+HT23a,,10,measured,VIN
+HT23a,,10,measured,VIN
+HT23a,,17,measured,VIN
+HT23a,,10,measured,VIN
+HT24a,,10,unknown,
+HT25b,,16,unknown,
+HT25b,,28,counted,VIR
+HT25b,,24,counted,VIR
+HT25b,,52,counted,VIR
+HT26a,HT Scribe 3,21,unknown,
+HT26a,HT Scribe 3,15,unknown,
+HT26b,HT Scribe 3,12,counted,VIR
+HT27a,HT Scribe 11,90,counted,VIR
+HT27a,HT Scribe 11,50,counted,VIR
+HT27a,HT Scribe 11,51,counted,*86
+HT27a,HT Scribe 11,20,counted,*86
+HT27a,HT Scribe 11,43,counted,*86
+HT27a,HT Scribe 11,21,counted,*86
+HT27a,HT Scribe 11,42,counted,VIR
+HT27a,HT Scribe 11,335,counted,VIR
+HT27a,HT Scribe 11,10,measured,NI
+HT27b,HT Scribe 11,14,measured,GRA
+HT27b,HT Scribe 11,70,measured,VIN
+HT27b,HT Scribe 11,40,measured,GRA
+HT28a,HT Scribe 13,10,measured,OLE
+HT28b,HT Scribe 13,20,measured,GRA
+HT30,HT Scribe 1,14,measured,CYP
+HT31,HT Scribe 12,10,unknown,
+HT31,HT Scribe 12,10,unknown,
+HT31,HT Scribe 12,10,unknown,
+HT31,HT Scribe 12,30,unknown,
+HT31,HT Scribe 12,10,unknown,
+HT31,HT Scribe 12,400,unknown,
+HT31,HT Scribe 12,300,unknown,
+HT31,HT Scribe 12,3000,unknown,
+HT32,HT Scribe 1,108,measured,OLE
+HT32,HT Scribe 1,65,measured,OLE
+HT32,HT Scribe 1,104,measured,OLE
+HT32,HT Scribe 1,53,measured,OLE
+HT33,HT Scribe 1,90,unknown,
+HT33,HT Scribe 1,100,unknown,
+HT33,HT Scribe 1,100,unknown,
+HT34,,200,measured,GRA
+HT34,,245,measured,GRA
+HT34,,100,measured,GRA
+HT34,,70,measured,GRA
+HT34,,30,measured,GRA
+HT36,,20,unknown,
+HT36,,44,unknown,
+HT37,,11,unknown,
+HT37,,15,unknown,
+HT37,,17,unknown,
+HT39,HT Scribe 12,10,unknown,
+HT39,HT Scribe 12,10,unknown,
+HT39,HT Scribe 12,100,unknown,
+HT40,HT Scribe 2,207,measured,GRA
+HT40,HT Scribe 2,134,measured,GRA
+HT41a,HT Scribe 14,10,unknown,
+HT41a,HT Scribe 14,10,unknown,
+HT41a,HT Scribe 14,10,unknown,
+HT44b,,75,measured,VIN
+HT44b,,18,measured,VIN
+HT44b,,10,measured,VIN
+HT45b,HT Scribe 14,20,unknown,
+HT46a,,43,unknown,
+HT46b,,16,unknown,
+HT47a,HT Scribe 14,20,unknown,
+HT47a,HT Scribe 14,20,unknown,
+HT47a,HT Scribe 14,10,unknown,
+HT5,HT Scribe 1,30,unknown,
+HT5,HT Scribe 1,10,unknown,
+HT51a,,64,measured,NI
+HT51b,,12,unknown,
+HT52b,HT Scribe 23,201,measured,GRA
+HT53a,,40,unknown,
+HT53a,,100,measured,OLE
+HT53b,,18,unknown,
+HT56a,,11,unknown,
+HT56b,,20,measured,OLE
+HT58,HT Scribe 8,19,measured,OLE
+HT58,HT Scribe 8,41,measured,OLIV
+HT62+73,HT Scribe 23,15,measured,GRA
+HT62+73,HT Scribe 23,18,measured,GRA
+HT62+73,HT Scribe 23,17,counted,VIR
+HT62+73,HT Scribe 23,25,counted,VIR
+HT62+73,HT Scribe 23,28,counted,VIR
+HT67,HT Scribe 23,420,unknown,
+HT67,HT Scribe 23,400,measured,NI
+HT69,,12,unknown,
+HT6a,HT Scribe 17,15,measured,NI
+HT6a,HT Scribe 17,24,measured,NI
+HT6a,HT Scribe 17,10,measured,NI
+HT6a,HT Scribe 17,22,measured,NI
+HT6a,HT Scribe 17,15,measured,NI
+HT6b,HT Scribe 17,66,unknown,
+HT6b,HT Scribe 17,35,unknown,
+HT6b,HT Scribe 17,17,unknown,
+HT70,,30,measured,NI
+HT74,HT Scribe 24,20,unknown,
+HT85a,HT Scribe 9,12,counted,VIR
+HT85a,HT Scribe 9,12,counted,VIR
+HT85a,HT Scribe 9,24,counted,VIR
+HT85a,HT Scribe 9,66,counted,VIR
+HT86a,HT Scribe 6,20,measured,GRA
+HT86a,HT Scribe 6,20,measured,GRA
+HT86a,HT Scribe 6,20,measured,GRA
+HT86a,HT Scribe 6,10,measured,GRA
+HT86a,HT Scribe 6,20,measured,GRA
+HT86a,HT Scribe 6,20,measured,GRA
+HT86b,HT Scribe 6,20,measured,GRA
+HT86b,HT Scribe 6,20,measured,GRA
+HT88,HT Scribe 7,20,counted,VIR
+HT89,HT Scribe 2,23,unknown,
+HT89,HT Scribe 2,22,unknown,
+HT89,HT Scribe 2,24,unknown,
+HT89,HT Scribe 2,13,counted,VIR
+HT89,HT Scribe 2,87,counted,VIR
+HT8a,HT Scribe 2,10,measured,OLE
+HT90,HT Scribe 2,20,measured,GRA
+HT90,HT Scribe 2,10,measured,NI
+HT92,HT Scribe 2,680,measured,GRA
+HT92,HT Scribe 2,12,measured,GRA
+HT93a,HT Scribe 5,12,measured,GRA
+HT93a,HT Scribe 5,43,measured,GRA
+HT93a,HT Scribe 5,26,measured,GRA
+HT93a,HT Scribe 5,20,measured,GRA
+HT93a,HT Scribe 5,20,counted,VIR
+HT93a,HT Scribe 5,10,counted,VIR
+HT93b,HT Scribe 5,165,unknown,
+HT94a,HT Scribe 9,62,counted,VIR
+HT94a,HT Scribe 9,20,counted,*86
+HT94a,HT Scribe 9,18,counted,VIR
+HT94a,HT Scribe 9,110,counted,VIR
+HT94a,HT Scribe 9,11,measured,NI
+HT94a,HT Scribe 9,14,measured,NI
+HT95a,,10,measured,GRA
+HT95a,,10,measured,GRA
+HT95a,,20,measured,GRA
+HT95a,,10,measured,GRA
+HT95a,,10,measured,GRA
+HT95b,,10,unknown,
+HT95b,,10,unknown,
+HT95b,,10,unknown,
+HT95b,,10,unknown,
+HT95b,,10,unknown,
+HT95b,,10,unknown,
+HT96a,HT Scribe 8,20,measured,NI
+HT96b,HT Scribe 8,40,measured,GRA
+HT97a,HT Scribe 7,82,counted,VIR
+HT97a,HT Scribe 7,33,counted,VIR
+HT97a,HT Scribe 7,25,counted,VIR
+HT97a,HT Scribe 7,15,counted,VIR
+HT9a,,10,measured,VIN
+HT9a,,31,measured,VIN
+HT9b,,24,unknown,
