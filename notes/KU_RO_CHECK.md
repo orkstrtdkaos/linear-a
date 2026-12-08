@@ -21,7 +21,7 @@
 Entries broken or lost, or the total itself is broken. Two would be exact if one lost number had a particular value: HT 100 (a missing entry of 4) and HT 27a (I-MI-SA-RA 56, where the reading breaks off after 43).
 
 ## What it says
-- **About 1 in 5 checkable totals is off**, mostly by a small amount: a half, a one, a five. Clear scribal slips: HT 13 and HT 118, likely HT 119.
-- **A ku-ro mismatch is not evidence against a reading.** Before blaming a sign value, expect the scribe to be wrong about one time in five.
+- **6 of 18 checkable totals are off.** Two of those are probably our reading, not the scribe (HT 9a's fractions, HT 102's crack). Of the other 16, 4 are off, **about 1 in 4**, mostly by a small amount: a half, a one, a five. Clear scribal slips: HT 13 and HT 118, likely HT 119.
+- **A ku-ro mismatch is not evidence against a reading.** Before blaming a sign value, expect the scribe to be wrong about one time in four.
 - **Fractions are the weak spot of modern readings,** not of the scribes: the HT 9a / HT 9b pair isolates it.
 - **HT 127b keeps an erased entry in its total.** 156 + 72 + 24 + 15 + 11 = 278; the written total of 292 needs the erased "KI+MU 14". The scribe struck the line and didn't update the sum, or added first and erased later.
