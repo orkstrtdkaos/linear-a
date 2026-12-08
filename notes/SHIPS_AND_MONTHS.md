@@ -19,6 +19,7 @@
 - **What's against it:** the counted thing on HT 11b is **KA**, and KA is counted with oil on HT 140 (KA 1, KA 3 beside OLE+U). If KA is a commodity or a vessel, then HT 11b is a goods list under a crew heading, and ru-zu-na and sa-qe-ri are suppliers.
 - **What's for it:** 30, 40 and 50 are crew-sized for oared ships, the totals are exact, and the tablet sits under the sign used for crews.
 - **Best reading for now:** HT 11b counts something per crew or per boat; two entries are named, probably by their leader or home place (Linear B's habit), possibly by boat. The test is to find KA beside the men sign anywhere. If it's there, KA is people and the crew-roster reading wins.
+- **Test run the same evening: KA does join the man sign.** VIR+KA, "men of the KA kind", appears 8 times: HT 88 (20, under a-du), HT 97a (82), HT 100 (58) and five Khania roundels. So KA can qualify people, and HT 11b's KA 30 / 40 / 50 under the crew sign reads best as **groups of men: a crew roster**. The named lines, ru-zu-na and sa-qe-ri, are then the crews' leaders, home places or boats. Linear B's habit points to home places. (The lone KA tokens elsewhere, 172 of them, are mostly syllables in broken words and say nothing.)
 
 ## Which header word is most likely a month?
 
