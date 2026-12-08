@@ -342,7 +342,7 @@ if(w===38){c.wine+=c.land*60*P.hv;c.seal+=c.land*2*P.pw;c.tabs+=1;}
 if(w===47){c.oil+=c.land*50*P.hv;c.seal+=c.land*2*P.pw;c.tabs+=1;}
 if(season(w))launch(c);}
 if(w===40)kauda();overland();
-for(const v of voy){if(v.done)continue;v.w+=1;if(v.kauda){if(v.w>=v.dur)v.done=1;continue;}const home=C.find(c=>c.id===v.home);home.grain-=20*0.058;home.rations+=20*0.058;yearLog.crewWeeks+=20;
+for(const v of voy){if(v.done)continue;if(v.fresh){v.fresh=0;continue;}v.w+=1;if(v.kauda){if(v.w>=v.dur)v.done=1;continue;}const home=C.find(c=>c.id===v.home);home.grain-=20*0.058;home.rations+=20*0.058;yearLog.crewWeeks+=20;
 if(!v.traded&&v.w>=v.dur*(LOOP[v.r]?0.35:0.5))trade(v);
 if(v.w>=v.dur){v.done=1;home.out-=1;arrive(v,home);}}
 voy=voy.filter(v=>!v.done||v.fade-->0);
@@ -356,12 +356,12 @@ const needMetal=c.copper<c.pop*0.08||c.tin<c.pop*0.008||c.bronze<c.pop*0.02;cons
 const r=c.routes.length>1?(c.tin<c.pop*0.008?c.routes[0]:c.routes[Math.random()<0.5?0:1]):c.routes[0];
 const load={};let room=150;for(const g of["cloth","oil","wine"]){const q=Math.min(surplus[g],room);load[g]=q;room-=q;c[g]-=q;}
 const dur=Math.max(2,Math.round(km(R[r])*(LOOP[r]?1:2)/700)+1);
-voy.push({home:c.id,r,w:0,dur,load,got:{},traded:0,done:0,fade:2});c.out+=1;c.voy+=1;yearLog.voyages+=1;c.seal+=Object.values(load).filter(q=>q>0).length;c.tabs+=1;}
+voy.push({home:c.id,r,w:0,dur,load,got:{},traded:0,done:0,fade:2,fresh:1});c.out+=1;c.voy+=1;yearLog.voyages+=1;c.seal+=Object.values(load).filter(q=>q>0).length;c.tabs+=1;}
 function trade(v){v.traded=1;let val=(v.load.cloth||0)*10+(v.load.oil||0)*3+(v.load.wine||0)*2;const c=C.find(x=>x.id===v.home);const s=SUP[v.r];
 const pri=["tin","copper","grain","silver","lux","obsidian"].filter(g=>s[g]);
 for(const g of pri){if(g==="grain"&&c.grain>c.pop*0.058*26)continue;const q=Math.min(s[g],val/COST[g]);if(q<=0)continue;v.got[g]=(v.got[g]||0)+q;val-=q*COST[g];}}
 function arrive(v,c){for(const[g,q]of Object.entries(v.got)){c[g]=(c[g]||0)+q;c.seal+=1;}c.tabs+=1;}
-function kauda(){const hh=P.kp/5,wineL=hh*P.kv*1000-P.kp*5,units=Math.max(0,wineL/29),cloth=P.kp*0.02;const ht=C[0];ht.wine+=units;ht.cloth+=cloth;ht.seal+=2;ht.tabs+=1;yearLog.kauda={wine:units,cloth};voy.push({home:"kauda",r:"kauda",w:0,dur:1,load:{},got:{},traded:1,done:0,fade:2,kauda:1});}
+function kauda(){const hh=P.kp/5,wineL=hh*P.kv*1000-P.kp*5,units=Math.max(0,wineL/29),cloth=P.kp*0.02;const ht=C[0];ht.wine+=units;ht.cloth+=cloth;ht.seal+=2;ht.tabs+=1;yearLog.kauda={wine:units,cloth};voy.push({home:"kauda",r:"kauda",w:0,dur:1,load:{},got:{},traded:1,done:0,fade:2,kauda:1,fresh:1});}
 function endYear(){yearLog.prev={...yearLog,C:C.map(c=>({id:c.id,seal:c.seal}))};year+=1;for(const c of C){c.seal=0;c.tabs=0;c.rations=0;c.voy=0;c.shortfall=Math.max(0,c.shortfall-10);}yearLog.voyages=0;yearLog.crewWeeks=0;}
 
 return {reset,weekTick,R,LOOP,BASE,P,get C(){return C},get voy(){return voy},get week(){return week},get year(){return year},get log(){return yearLog},km};
