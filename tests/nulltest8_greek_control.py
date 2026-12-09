@@ -1,59 +1,65 @@
-# Run 6b: score each Linear A set against same-size random samples of Linear B (known Greek).
-# Question: does Linear A match language X more than a Greek text of the same size does?
-# Run 6a (nulltest7.py) showed that the fake-language null is too easy: Greek itself "matches"
-# Semitic, Egyptian and pre-Greek at +2 to +5 sd over fakes. So Greek is the control here.
-# Linear B list: Nacryos/ancient-scripts-datasets, data/training/raw/linear_b/shannon_Linear_B_Lexicon.csv (MIT).
-import os, csv, json, collections, random, statistics as st
-import pandas as pd
-src=open('/home/claude/linear-a/tests/nulltest6.py').read().split("def fakes_for")[0]
-exec(src)  # corpus, sign_cons, skel, norm, SER, sets, F (fields), LANGS incl. Pre-Greek, key()
-SITE=collections.defaultdict(set)
+# Run 7 (2026-12-09): language tests against a Greek control. Pre-registered in notes/PREREG_GREEK_CONTROL.md.
+exec(open('/home/claude/dimino/scripts/nulltest2.py').read().split("def test(")[0])
+import csv, re, collections, json, numpy as np
+NUM=re.compile(r'^[\d¹²³⁴⁵⁶⁷⁸⁹⁰⁄₀-₉ ≈½]+$')
+COMM=re.compile(r'^(GRA|VIN|OLE|OLIV|NI|CYP|FAR|HIDE|AES|CAP|OVIS|SUS|BOS|ARB|LANA|TELA|\*30[4-9]|\*31\d|\*4\d\d|\*5\d\d|\*1\d\d)')
+SACRED_SUP=('stone vessel','stone-vessel','metal','stone object','libation','gold','silver','clay vessel','stone','ladle')
+def clean(w): return w.strip('[]? ')
+def keyA(w):
+    sg=w.split('-'); cs=[sign_cons(x) for x in sg]
+    return tuple(cs) if 2<=len(sg)<=4 and all(c is not None for c in cs) else None
+docs=collections.defaultdict(set); before_num=collections.Counter(); onsacred=collections.Counter()
+A={'All words':set(),'Names (hapax list entries)':set(),'Vocabulary (3+ documents)':set(),'Commodity words':set(),'Tablet headings':set()}
 for k,r in corpus.items():
-    for w in r.get('transliteratedWords',[]):
-        w=w.strip('[]? ')
-        kk=key(w) if '-' in w else None
-        if kk: SITE[r.get('site') or '?'].add(kk)
-lbn,lbt,lbv=set(),set(),set()
-for r in csv.DictReader(open('/home/claude/dimino/linb/shannon_Linear_B_Lexicon.csv')):
-    kk=key(r['transcription'].strip()); d=r['definition'].lower()
+    ws=[clean(w) for w in r.get('transliteratedWords',[]) if w not in ('𐄁','\n','')]
+    sup=(r.get('support') or '').lower()
+    sacred=any(s in sup for s in SACRED_SUP) and 'tablet' not in sup
+    for i,w in enumerate(ws):
+        if '-' not in w: continue
+        nxt=ws[i+1] if i+1<len(ws) else ''
+        docs[w].add(k)
+        if sacred: onsacred[w]+=1
+        if NUM.match(nxt): before_num[w]+=1
+        kk=keyA(w)
+        if not kk: continue
+        A['All words'].add(kk)
+        if 'tablet' in sup and not sacred:
+            if COMM.match(nxt): A['Commodity words'].add(kk)
+            if i==0: A['Tablet headings'].add(kk)
+for w,ds in docs.items():
+    kk=keyA(w)
     if not kk: continue
-    (lbn if 'anthroponym' in d else lbt if ('toponym' in d or 'ethnic' in d) else lbv).add(kk)
-
-def zperm(ws,rs,N=60,seed=99):
-    ws=list(ws)
-    def rate(perm=None):
-        n=h=0
-        for cs in ws:
-            sk=norm(skel(cs,perm))
-            if len(sk)<2: continue
-            n+=1; h+= sk in rs
-        return h/n if n else 0
-    t=rate(); rr=random.Random(seed); ser=sorted(SER); xs=[]
-    for i in range(N):
-        p=ser[:]; rr.shuffle(p); xs.append(rate(dict(zip(ser,p))))
-    sd=st.pstdev(xs); return (t-st.mean(xs))/sd if sd else 0.0
-
-LBall=lbn|lbt|lbv
-groups=[('field','List entries (people, places)',F['List entries (before a number: people, places)'],lbn,'LB names'),
- ('field','Commodity words',F['Commodity words (before a goods sign)'],lbv,'LB vocabulary'),
- ('field','Tablet headings',F['Tablet headings'],lbv,'LB vocabulary'),
- ('field','Ritual words',F['Ritual (libation tables, votives)'],lbv,'LB vocabulary'),
- ('field','Labels on objects',F['Labels on vessels and objects'],lbv,'LB vocabulary'),
- ('site','Hagia Triada',SITE['Haghia Triada'],LBall,'LB all'),
- ('site','Zakros',SITE['Zakros'],LBall,'LB all'),
- ('site','Khania',SITE['Khania'],LBall,'LB all'),
- ('site','Knossos + Arkhanes',SITE['Knossos']|SITE['Arkhanes'],LBall,'LB all'),
- ('site','Phaistos',SITE['Phaistos'],LBall,'LB all'),
- ('site','East Crete (Palaikastro, Petras)',SITE['Palaikastro']|SITE['Petras'],LBall,'LB all'),
- ('site','Sanctuaries (Iouktas, Syme)',SITE['Iouktas']|SITE['Syme'],LBall,'LB all')]
-rows=[]; K=25
-for kind,name,S,ctrl,cname in groups:
-    S=list(S); n=len(S); pool=sorted(ctrl)
-    subs=[random.Random(500+j).sample(pool,min(n,len(pool))) for j in range(K)]
+    if len(ds)==1 and before_num[w]>=1 and onsacred[w]==0: A['Names (hapax list entries)'].add(kk)
+    if len(ds)>=3: A['Vocabulary (3+ documents)'].add(kk)
+B={'All':set(),'Names':set(),'Vocabulary':set()}
+for r in csv.DictReader(open('/home/claude/dimino/linb/shannon_Linear_B_Lexicon.csv')):
+    kk=keyA(r['transcription'].strip().upper().strip('-'))
+    if not kk: continue
+    d=r['definition'].lower(); B['All'].add(kk)
+    if 'anthroponym' in d: B['Names'].add(kk)
+    if not any(t in d for t in ('anthroponym','toponym','theonym','ethnic')): B['Vocabulary'].add(kk)
+PAIR={'All words':'All','Names (hapax list entries)':'Names','Vocabulary (3+ documents)':'Vocabulary','Commodity words':'Vocabulary','Tablet headings':'Vocabulary'}
+LANGS={k.split(' (')[0]:v for k,v in sets.items() if not k.startswith('Random')}
+def sks(keys): return [norm(skel(k,None)) for k in keys]
+def test(ak,bk,rs,P=2000,seed=20261209):
+    a=[s for s in sks(ak) if len(s)>=2]; b=[s for s in sks(bk) if len(s)>=2]
+    strata=sorted(set(len(s) for s in a))
+    rng=np.random.default_rng(seed); obs=0.0; null=np.zeros(P); nA=len(a); rateA=np.mean([s in rs for s in a]); rateB_w=0.0
+    for L in strata:
+        ha=np.array([s in rs for s in a if len(s)==L],float); hb=np.array([s in rs for s in b if len(s)==L],float)
+        if len(hb)==0: continue
+        w=len(ha)/nA; obs+=w*(ha.mean()-hb.mean()); rateB_w+=w*hb.mean()
+        pool=np.concatenate([ha,hb])
+        for i in range(P):
+            p=rng.permutation(pool); null[i]+=w*(p[:len(ha)].mean()-p[len(ha):].mean())
+    pval=(np.sum(null>=obs)+1)/(P+1)
+    return dict(nA=nA,nB=len(b),A=rateA,B_matched=rateB_w,diff=obs,p=pval)
+rows=[]
+for g,ak in A.items():
     for lang,rs in LANGS.items():
-        za=zperm(S,rs); zb=[zperm(s,rs) for s in subs]
-        m,sd=st.mean(zb),st.pstdev(zb) or 1
-        rows.append(dict(kind=kind,set=name,n=n,control=cname,lang=lang,z_LA=round(za,2),z_Greek_mean=round(m,2),
-                         excess_over_Greek=round((za-m)/sd,2),greek_beats_or_ties=sum(q>=za for q in zb)))
-R=pd.DataFrame(rows); R.to_csv('linearA_vs_greek_control.csv',index=False)
-print(R.pivot_table(index=['kind','set','n'],columns='lang',values='excess_over_Greek',sort=False).round(2).to_string())
+        r=test(ak,B[PAIR[g]],rs); r.update(group=g,lang=lang,control=PAIR[g]); rows.append(r)
+import pandas as pd
+df=pd.DataFrame(rows)[['group','control','lang','nA','nB','A','B_matched','diff','p']]
+df['verdict']=np.where(df.p<0.002,'FINDING',np.where(df.p<0.05,'hint','none'))
+df.to_csv('greek_control_results.csv',index=False)
+pd.set_option('display.width',200); print(df.round(3).to_string(index=False))
