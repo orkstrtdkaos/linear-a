@@ -1,3 +1,5 @@
+# STALE since 2026-12-08: index.html has been edited directly (sim direction/launch fixes, Kupanu chapters).
+# Don't run this build until app.js and blocks.json are brought up to date from index.html, or it will undo those edits.
 # Rebuild index.html from template.html + app.js + the data blocks (blocks.json, extracted from the v1 page).
 import json,os
 d=os.path.dirname(os.path.abspath(__file__))
