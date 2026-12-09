@@ -54,7 +54,7 @@ Strength says how well supported a claim is. Impact says how much reading Linear
 | *ku-ro* = "total" (34 inscriptions) | 14 | 1 | 1 | 0 | 2 |
 | Montecchi: HT miscalculations (9 tablets) | 13 | 0 | 1 | 0 | 1 |
 | Fraction values, Corazza et al. 2021 (~168 inscriptions) | 11 | 1 | 1 | 0 | 2 |
-| Semitic loanwords in names and accounting words | 9 | 1 | 1 | 1 | 3 |
+| Semitic loanwords in names and accounting words | 9 → **names part killed 2026-12-09** (Linear B control) | 1 | 1 | 1 | 3 |
 | Scribe 2 underlines his headings (ours) | 6 | 0 | 1 | 0 | 1 |
 | *je-di* is a month (ours; 4 inscriptions) | 5 | 0 | 1 | 0 | 1 |
 | Minoan is a Semitic language (570 inscriptions with syllabic words) | 4 | 2 | 2 | 2 | 6 |
@@ -62,3 +62,6 @@ Strength says how well supported a claim is. Impact says how much reading Linear
 **Priority** comes from the two together. Work goes first to claims that are **high-impact and not yet strong**, where a test would move the most. The shaded corner of `figures/claims_strength_vs_impact.png` marks them. A strong, low-impact claim (the miscalculations) is settled and small. A weak, low-impact claim (*je-di*, Scribe 2) is fine for a free hour, not the main line.
 
 **What it says now:** the main line is the Semitic question, narrowed. "Minoan is Semitic" carries the biggest impact on the board, but our test already found the whole vocabulary doesn't beat chance. "Loanwords in names and accounts" is the version with signal. The next test should push that one either up to *strong* or down to *noise*: pre-register it on Hagia Triada tablets the earlier runs didn't use.
+
+
+**Update, 2026-12-09 afternoon:** the pre-registered Linear B control killed the names half of the loanword claim (`PREREG_LINB_NAMES_CONTROL.md`). What survives is the narrower anchor-word claim: *ku-ro* and *ki-ro*, *su-pu* and a few vessel and grain words whose meanings are fixed by arithmetic and ideograms, matching Akkadian. That's Gordon's, decades old (prior art), strength about 9/16, impact 2/6. It's the version to test next, beside a Linear B control: do Greek accounting words match Akkadian as well?

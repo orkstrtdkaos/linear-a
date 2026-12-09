@@ -186,3 +186,7 @@ Each Linear A set is scored against 25 random Linear B samples of the same size 
 **Erik's town-by-town idea:** the split works, and towns do differ, but not along the predicted line. Zakros, the port facing Egypt and the Levant, shows *no* Egyptian or Semitic lean; it leans pre-Greek, like Khania in the west. The only Egyptian-positive area is far-east Crete (Palaikastro and Petras, +1.69, n=39), which is small and weak. Hagia Triada, the big Mesara estate, is the *least* Egyptian-like set we have (−2.95). Samples per town are small (18–65 words outside Hagia Triada), so this rules out a strong port-merchant Egyptian layer in the vocabulary, not a weak one; loan words can be few and still real.
 
 **Method lesson:** every future test runs against a Greek-in-the-same-script control first. The fake-language null alone is not enough.
+
+
+## Run 6: the control we didn't run (2026-12-09)
+Pre-registered in `PREREG_LINB_NAMES_CONTROL.md`. The same test on Linear B personal names, which are Greek, gives Semitic z = +3.69 (0/40 fakes), above the Linear A names' +2.28, and +2.70 at equal size. **The test finds Semitic in Greek, so Runs 2–5's "beats the fake languages" results don't count as evidence for any language until each is rerun beside a Linear B control.** The anchor-word matches (meanings fixed by arithmetic) and di Mino's morphology kernel stand apart from this.

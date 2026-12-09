@@ -16,3 +16,22 @@
 **Descriptive only, not scored:** whether the method recognises four known Semitic loans in Linear B: *ku-mi-no* (cumin), *sa-sa-ma* (sesame), *ki-to* (tunic), *ku-ru-so* (gold). With only four words, this is a sanity check, not a test.
 
 Script to be written after this commit: `tests/nulltest7_linb_names.py`.
+
+
+## Result (run 2026-12-09, 17:25 UTC, after the commit above)
+
+**The kill condition fired.**
+
+| Names tested | n | Semitic z | Fakes reaching it |
+|---|---|---|---|
+| Linear A hapax list entries (Run 3) | 110 | +2.28 | 2 / 40 |
+| **Linear B personal names (Greek)** | 575 | **+3.69** | **0 / 40** |
+| Linear B names, subsampled to n ≈ 110 (post-hoc, 40 draws) | 110 | +2.70 mean | — |
+
+Greek names "match Semitic" better than the Minoan names did, even at equal size. So the test can't tell a Semitic name from a Greek one, and the Linear A names result was never evidence of Semitic names. **The names claim drops to noise.**
+
+The positive control matched all four known loans (*ku-mi-no*, *sa-sa-ma*, *ki-to*, *ku-ru-so*). With merged consonant classes and short skeletons, that says little, because almost anything matches.
+
+**Why it fails, and what that takes down with it.** The null is the problem. The 40 fake languages are random strings drawn with Semitic consonant frequencies. A real language's words have shapes that random strings don't, and so does a real root list. Any natural language therefore "beats the fakes" against any natural root list. That reaches back past this claim. Runs 2–5 in DIMINO_KEYSTONE_TEST.md all used this null, so the Semitic whole-vocabulary edge (Run 2) and the Egyptian headings and commodity edge (Run 5) are suspect in the same way until rerun with a Linear B control. Not affected: di Mino's anchor words, whose meanings are fixed by arithmetic and ideograms (Gordon's *ku-ro* = *kullu* and the rest), and his morphology kernel (I), which uses no root list.
+
+Script: `tests/nulltest7_linb_names.py`.
