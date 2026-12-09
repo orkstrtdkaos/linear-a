@@ -26,3 +26,12 @@ Entries broken or lost, or the total itself is broken. Two would be exact if one
 - **A ku-ro mismatch is not evidence against a reading.** Before blaming a sign value, expect the scribe to be wrong about one time in three or four.
 - ~~Fractions are the weak spot of modern readings: the HT 9a / HT 9b pair isolates it.~~ *Withdrawn 2026-12-08:* HT 9a uses only J and E and can't balance with any values for them. The pair shows the scribe's slip, not ours.
 - **HT 127b keeps an erased entry in its total.** 156 + 72 + 24 + 15 + 11 = 278; the written total of 292 needs the erased "KI+MU 14". The scribe struck the line and didn't update the sum, or added first and erased later.
+
+
+## Prior art (checked 2026-12-09, at Erik's request)
+
+**Not new.** Barbara Montecchi got there first, in 2010: *Le frazioni, gli errori di calcolo e le unità di misura nella documentazione in lineare A*, Annali dell'Istituto Italiano di Numismatica 55: 29–52 (no DOI; read from the abstract only, not in full). Her abstract names nine Hagia Triada tablets: miscalculations on HT 9a, 123a.b, 94a and 118; other calculation problems on HT 13, 102, 116, 119 and 127. **All seven of our "off" totals are on her list.** She also flags HT 116 and HT 127, which we didn't count as off. Her full study of the Hagia Triada accounts is *Contare a Haghia Triada* (CNR, 2019), also not read.
+
+**And a correction to what I told Erik.** I said fraction-value studies that solve totals as equations, "e.g. Corazza et al. 2021", are contaminated by scribal errors. That's wrong about Corazza et al. ([2021](https://doi.org/10.1016/j.jas.2020.105214), read from the open copy at cris.unibo.it). Their constraint model uses no totals at all. They say that no Linear A text with totals is free of reading or calculation problems, citing Montecchi, and they excluded HT 123b for its scribal errors. The field already knows. Our *308 column on HT 123+124a fits that: it's an excluded tablet, not a counterexample to their values.
+
+**What's left that's ours:** an independent replication that agrees with her list, the argument that HT 9a can't balance for *any* values of J and E, Erik's alternation rule settling HT 13's *re-za*, and the erased-entry reading of HT 127b. Whether any of those are in her full text, I can't say without reading it.
