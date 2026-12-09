@@ -9,3 +9,6 @@
 - **Next step:** measure row width, dash length and the shape of the half sign on every assigned tablet. That builds a reference per scribe, which can then be tested on the 44.
 
 No attributions are proposed from this pilot.
+
+
+**2026-12-09 update:** row width was measured on all scribe-assigned tablets (`RULING_BY_SCRIBE.md`). Scribe 9 sets his tens in threes on 2 of his 5 tablets with grids, so "Scribe 9 in twos" doesn't hold up. The pilot's reading was right for the tablets it read and wrong to generalize from them.
