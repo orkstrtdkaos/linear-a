@@ -26,3 +26,7 @@ The scripts expect them under `/home/claude/dimino/data/` and `/home/claude/dimi
 - \*301 test: inconclusive. All 861 Hagia Triada nodules come from one deposit.
 - Null test: Linear A consonant skeletons fit Proto-Semitic roots better than chance, and better than 40 frequency-matched fake languages (z +2.69, above all 40).
 - Split by use: that signal sits in the names (hapax list entries, z +2.28). The recurrent vocabulary and the words on religious objects show nothing beyond chance. That fits trade contact (Semitic-named people in the ledgers), not yet a Semitic core language.
+
+## Working rule: look before we dig (Erik, 2026-12-09)
+
+Before a new test, spend a few minutes on prior art: a web search plus a check of the usual names (Montecchi, Schoep, Younger, Salgarella, Ferrara, Valério, Corazza, Schrijver, Godart and Olivier's GORILA). Each note opens with a **Prior art:** line saying what's already published, or "none found" and where we looked. *Why:* on 2026-12-08 we re-derived Montecchi's 2010 list of Hagia Triada miscalculations without knowing it existed. Rediscovering things is fine when we know we're doing it; not knowing is the waste.
