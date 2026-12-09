@@ -22,3 +22,14 @@
 - **Any other language** that shows up at p < 0.002 counts as a new lead, to be tested next on its own, with its own pre-registration.
 
 Script, written after this commit: `tests/nulltest8_greek_control.py`.
+
+
+## Result (run 2026-12-09, 17:42 UTC, after the commit above)
+
+**No findings. 0 of 25 tests pass p < 0.002.** Full table: `tests/greek_control_results_20261209.csv`.
+
+- **Semitic:** Linear A doesn't beat Greek in any group. All words 73.0% against Greek's 74.4%; names 77.6% against 79.5%; vocabulary 79.4% against 84.0%. **The Run 2 claim is dead, as predicted.** The names result stays dead (Run 6).
+- **Egyptian, commodity words and headings (Run 5):** 74.2% against 70.7% (p = 0.21) and 66.7% against 66.5% (p = 0.48). **Doesn't survive.** The Run 5 signal was the fake-language yardstick.
+- **The only hint:** Hurrian in tablet headings, 29.5% against 19.2%, p = 0.013. One hint in 25 tests is about what chance delivers, so it isn't a lead unless a fresh test with its own pre-registration finds it again.
+
+**The bigger lesson (a post-hoc check, labelled as one).** Look at the match rates: 70–80% for Semitic, whichever script. With consonants merged into broad classes and skeletons only 2–4 consonants long, almost any word matches some root. So I ran the test backwards as a power check: against a list of Greek-attested words (the Pre-Greek list), Greek words in Linear B should beat Linear A if the method can see language at all. They don't: 41.2% against 37.6% the wrong way round (p = 0.89), and names 36.9% against 36.4%. That's an imperfect positive control, because the Pre-Greek list is Greek words of *non*-Greek origin. But it points one way. **Root-skeleton matching, as we built it, can't tell languages apart.** These results aren't evidence that Minoan isn't Semitic. The instrument is blind, and it's retired. What can still see: meaning-fixed anchors (arithmetic and ideograms), morphology (di Mino's Kernel I), and syllabotactics (Davis). Those are where future language claims should be tested.

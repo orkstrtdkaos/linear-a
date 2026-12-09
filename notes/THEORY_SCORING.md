@@ -65,3 +65,6 @@ Strength says how well supported a claim is. Impact says how much reading Linear
 
 
 **Update, 2026-12-09 afternoon:** the pre-registered Linear B control killed the names half of the loanword claim (`PREREG_LINB_NAMES_CONTROL.md`). What survives is the narrower anchor-word claim: *ku-ro* and *ki-ro*, *su-pu* and a few vessel and grain words whose meanings are fixed by arithmetic and ideograms, matching Akkadian. That's Gordon's, decades old (prior art), strength about 9/16, impact 2/6. It's the version to test next, beside a Linear B control: do Greek accounting words match Akkadian as well?
+
+
+**Update, 2026-12-09, Run 7:** with a Greek control, none of the root-skeleton language signals survive, and the method itself looks blind (`PREREG_GREEK_CONTROL.md`). Rescored: *Semitic loanwords in names*, noise. *Linear A fits Semitic better than chance* (Run 2), noise. *Egyptian in commodity words and headings* (Run 5), noise. Unchanged, because they don't rest on root-skeleton matching: the arithmetic anchor words (Gordon's, about 9/16) and di Mino's morphology kernel, which we haven't independently tested.

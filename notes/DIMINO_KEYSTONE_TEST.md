@@ -190,3 +190,7 @@ Each Linear A set is scored against 25 random Linear B samples of the same size 
 
 ## Run 6: the control we didn't run (2026-12-09)
 Pre-registered in `PREREG_LINB_NAMES_CONTROL.md`. The same test on Linear B personal names, which are Greek, gives Semitic z = +3.69 (0/40 fakes), above the Linear A names' +2.28, and +2.70 at equal size. **The test finds Semitic in Greek, so Runs 2–5's "beats the fake languages" results don't count as evidence for any language until each is rerun beside a Linear B control.** The anchor-word matches (meanings fixed by arithmetic) and di Mino's morphology kernel stand apart from this.
+
+
+## Run 7: the Greek control, and the method retired (2026-12-09)
+Pre-registered in `PREREG_GREEK_CONTROL.md`. Against Greek words written in Linear B, Linear A shows no excess for Semitic, Egyptian, Luwian, Hurrian or Hattic in any group (0 of 25 at the corrected threshold). A backwards power check suggests the method can't tell Greek from Minoan even with a Greek-derived word list. **Runs 2–5 are withdrawn as evidence for or against any language.** The tool was too loose to see anything. That's my error in building it, and it's corrected here.
