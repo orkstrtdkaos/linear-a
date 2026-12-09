@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kupanu — a man counted in clay</title>
+<title>Kupanu, counted in clay</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
 :root{
@@ -12,44 +12,66 @@
   --purple:#8a4fb0; --red:#c23b2c; --fic:#8a4fb0;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--sea);color:var(--ink);font:15px/1.5 Georgia,"Iowan Old Style","Palatino Linotype",serif;overflow:hidden}
-#app{display:grid;grid-template-columns:400px 1fr;height:100vh}
+html,body{margin:0;height:100%;background:var(--sea);color:var(--ink);font:16px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif;overflow:hidden}
+#app{display:grid;grid-template-columns:minmax(420px,500px) 1fr;height:100vh}
 #panel{background:var(--paper);display:flex;flex-direction:column;min-height:0;border-right:1px solid #d8ccb4;z-index:3}
-#head{padding:16px 20px 10px;border-bottom:1px solid #e6dcc8}
+#head{padding:14px 22px 10px;border-bottom:1px solid #e6dcc8}
 #head h1{font-size:20px;margin:0 0 2px;letter-spacing:.2px}
 #head .sub{color:var(--muted);font-size:13px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font:12px/1.3 system-ui,sans-serif;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font:12px/1.3 system-ui,sans-serif;color:var(--muted)}
 .legend b{font-weight:600;color:var(--ink)}
-.fic{color:var(--fic);text-decoration:underline dotted var(--fic);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.fic{color:#6f3f92;text-decoration:underline dotted var(--fic);text-underline-offset:3px;text-decoration-thickness:1.5px}
 .chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-#story{flex:1;overflow:auto;padding:16px 20px 8px}
+#story{flex:1;overflow:auto;padding:18px 24px 30px;scroll-behavior:smooth}
 #story .era{font:600 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-#story h2{font-size:24px;line-height:1.2;margin:6px 0 10px}
-#story p{margin:0 0 10px}
-.clay{background:#f1e7d3;border-left:3px solid var(--land-edge);padding:9px 12px;margin:12px 0 10px;font:13.5px/1.5 system-ui,sans-serif;color:#3b342b}
+#story h2{font-size:27px;line-height:1.2;margin:6px 0 14px}
+#story p{margin:0 0 14px}
+#story p:after{content:"";display:block;clear:both}
+.sn{transition:background .4s;border-radius:3px;cursor:pointer}
+.sn.cur{background:#f6e7bf;box-shadow:0 0 0 3px #f6e7bf}
+.mk{border-bottom:2.5px solid var(--gold);cursor:pointer;padding:0 1px;transition:background .3s}
+.mk:before{content:"";display:inline-block;width:9px;height:11px;margin-right:3px;border-radius:2px;background:#d8c39a;border:1px solid #a88a58;vertical-align:-1px}
+.mk.lit{background:#f2d88e}
+.mk.fic{color:#6f3f92}
+.mkfigs{clear:both}
+.mkfig{margin:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .7s ease,opacity .6s ease,margin .6s}
+.mkfig.on{max-height:240px;opacity:1;margin:0 0 12px}
+.mkfig .in{background:#fff;border:1px solid #e0d3b8;border-left:4px solid var(--gold);border-radius:6px;padding:6px 8px;display:flex;gap:10px;align-items:center}
+.mkfig svg{height:110px;width:auto;max-width:62%;flex:none;display:block;background:#fff}
+.mkfig figcaption{font:12.5px/1.4 system-ui,sans-serif;color:#4a4238}
+.mkfig figcaption b{display:block;font:700 13.5px/1.3 system-ui;color:var(--ink);margin-bottom:2px}
+figure.cast{float:right;width:46%;margin:4px 0 10px 16px;background:#fff;border:1px solid #e0d3b8;border-radius:8px;padding:6px;shape-outside:margin-box}
+figure.cast img{width:100%;display:block;border-radius:5px;aspect-ratio:3/4;object-fit:cover}
+figure.cast figcaption{font:12px/1.38 system-ui,sans-serif;color:#4a4238;margin-top:6px}
+figure.cast figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:var(--ink)}
+figure.cast figcaption em{font-style:normal;color:var(--fic)}
+figure.cast.k{border-color:#e4c57c;box-shadow:0 0 0 2px #f2d88e}
+figure.wide{float:none;width:100%;margin:6px 0 14px}
+figure.wide img{aspect-ratio:auto}
+.clay{background:#f1e7d3;border-left:3px solid var(--land-edge);padding:10px 13px;margin:16px 0 10px;font:13.5px/1.5 system-ui,sans-serif;color:#3b342b;clear:both}
 .clay .lab{font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a35;display:block;margin-bottom:5px}
-.clay .tr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#2a241c}
+.tr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;color:#2a241c}
 #controls{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #e6dcc8;font:13px system-ui,sans-serif}
-#controls button{font:600 13px system-ui,sans-serif;border:1px solid #cdbf a3;border:1px solid #cdbfa3;background:#fff;color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+#controls button{font:600 13px system-ui,sans-serif;border:1px solid #cdbfa3;background:#fff;color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
 #controls button:hover{background:#f4ecdc}
 #controls button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-#prog{flex:1;height:6px;background:#eadfca;border-radius:3px;overflow:hidden;position:relative}
-#progbar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold)}
-#count{color:var(--muted);min-width:44px;text-align:right}
-#dots{display:flex;gap:4px;padding:0 16px 10px;flex-wrap:wrap}
-#dots i{width:14px;height:5px;border-radius:2px;background:#e2d6bf;cursor:pointer}
+#controls button.on{background:#f2d88e;border-color:#c9a24a}
+#controls button:disabled{opacity:.4;cursor:default}
+#prog{flex:1;height:6px;background:#eadfca;border-radius:3px;overflow:hidden;position:relative;min-width:40px}
+#progbar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);transition:width .4s}
+#count{color:var(--muted);min-width:40px;text-align:right}
+#dots{display:flex;gap:4px;padding:8px 16px 0;flex-wrap:wrap;border-top:1px solid #e6dcc8}
+#dots i{width:16px;height:5px;border-radius:2px;background:#e2d6bf;cursor:pointer}
 #dots i.on{background:var(--gold)} #dots i.past{background:#cbb68c}
 #mapwrap{position:relative;min-width:0;overflow:hidden}
 #map{width:100%;height:100%;display:block;background:radial-gradient(ellipse at 40% 30%,var(--sea2),var(--sea))}
-.land{fill:var(--land);stroke:var(--land-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+.land{fill:var(--land);stroke:var(--land-edge);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill 2s}
+#map.night .land{fill:#b9a684}
 .grat{fill:none;stroke:#ffffff10;vector-effect:non-scaling-stroke}
 .relief{fill:#a88a58;opacity:.13}
-#map.night .land{fill:#b9a684;transition:fill 2s}
-#map .land{transition:fill 2s}
 .route{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .route.walk{stroke:#7a4b14;stroke-width:2.5;stroke-dasharray:2 5}
 .route.sail{stroke:#fff;stroke-width:2.2;opacity:.85}
-.route.ghost{stroke:#ffffff55;stroke-width:1.5;stroke-dasharray:3 4}
 #overlay{position:absolute;inset:0;pointer-events:none}
 .place{position:absolute;transform:translate(-50%,-50%);pointer-events:auto}
 .place .dot{width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid #fff;margin:auto;box-shadow:0 0 0 2px #0003}
@@ -63,32 +85,32 @@ html,body{margin:0;height:100%;background:var(--sea);color:var(--ink);font:15px/
 .lbl{position:absolute;transform:translate(-50%,-50%);font:italic 13px Georgia,serif;color:#5d4a2c99;white-space:nowrap;letter-spacing:.15em;text-transform:uppercase}
 .lbl.sea{color:#ffffff66}
 .who{position:absolute;transform:translate(-50%,-50%);transition:left 1.2s ease,top 1.2s ease,opacity .6s;pointer-events:auto}
-.who .tok{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px system-ui,sans-serif;color:#fff;border:3px solid var(--teal);box-shadow:0 1px 5px #0007;background:#fff center/cover no-repeat}
-.who .tg{top:40px!important}
-.who .tg{position:absolute;top:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px system-ui,sans-serif;background:#fffd;padding:1px 5px;border-radius:4px;color:var(--ink)}
+.who .tok{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px system-ui,sans-serif;color:#fff;border:3px solid var(--teal);box-shadow:0 1px 5px #0007;background:#fff center/cover no-repeat}
+.who .tg{position:absolute;top:42px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px system-ui,sans-serif;background:#fffd;padding:1px 5px;border-radius:4px;color:var(--ink)}
 .who .tg em{font-style:normal;color:var(--fic);font-weight:500}
-.who.k .tok{border-color:var(--gold);width:50px;height:50px}
-.who.k .tg{top:52px!important;font-weight:700}
-.who.c .tok{border-color:var(--teal)}
+.who.k .tok{border-color:var(--gold);width:54px;height:54px}
+.who.k .tg{top:56px;font-weight:700}
 .who.f .tok{background:#fff;border:2px dashed var(--fic);width:30px;height:30px;font-size:15px}
+.who.f .tg{top:32px}
 .who.q .tok{border:3px dashed #7a8a8a;filter:grayscale(.6);opacity:.85}
-.pop{position:absolute;max-width:230px;background:#fff;border-radius:8px;padding:8px 10px;font:12.5px/1.4 system-ui,sans-serif;color:var(--ink);box-shadow:0 4px 16px #0005;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .5s, transform .5s;pointer-events:auto}
+.pop{position:absolute;max-width:240px;background:#fff;border-radius:8px;padding:8px 10px;font:12.5px/1.4 system-ui,sans-serif;color:var(--ink);box-shadow:0 4px 16px #0005;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .5s, transform .5s;pointer-events:auto}
 .pop.show{opacity:1;transform:translate(-50%,calc(-100% - 24px))}
 .pop:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
 .pop.fic{border:1.5px dashed var(--fic)}
 .pop .t{display:block;font:700 10px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#8a6a35;margin-bottom:4px}
 .pop.fic .t{color:var(--fic)}
+.pop img{width:100%;border-radius:4px;margin-top:5px;display:block}
 .mover{position:absolute;transform:translate(-50%,-50%);font-size:22px;filter:drop-shadow(0 1px 2px #000a);pointer-events:none;opacity:0;transition:opacity .4s}
 .fire{position:absolute;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#fff1a8 0,#ffb02e 14%,#f2661acc 30%,#c2310e88 48%,#5a1a0a33 62%,#5a1a0a00 72%);opacity:0;transition:opacity 1.5s;animation:flick 0.9s infinite alternate;pointer-events:none}
 @keyframes flick{from{filter:brightness(.9)}to{filter:brightness(1.25)}}
-#card{position:absolute;right:16px;bottom:16px;width:min(380px,42%);max-height:calc(100% - 32px);background:var(--paper);border-radius:10px;box-shadow:0 10px 40px #000a;display:flex;flex-direction:column;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:4}
+#card{position:absolute;right:16px;bottom:16px;width:min(400px,44%);max-height:calc(100% - 32px);background:var(--paper);border-radius:10px;box-shadow:0 10px 40px #000a;display:flex;flex-direction:column;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:4}
 #card.show{opacity:1;transform:none;pointer-events:auto}
 #card .ch{padding:9px 12px 6px;border-bottom:1px solid #e6dcc8;font:12px/1.35 system-ui,sans-serif;color:var(--muted)}
 #card .ch b{display:block;font:700 15px/1.2 Georgia,serif;color:var(--ink)}
-#card .tabs{display:flex;gap:4px;margin-top:5px}
+#card .tabs{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
 #card .tabs span{font:600 11px system-ui;padding:2px 7px;border-radius:10px;background:#eee3cd;cursor:pointer}
 #card .tabs span.on{background:var(--ink);color:#fff}
-#card .cb{overflow:auto;padding:6px;min-height:0;flex:1}
+#card .cb{overflow:auto;padding:6px;min-height:0;flex:1;cursor:pointer}
 #card svg{width:100%;height:auto;display:block;background:#fff;border-radius:4px}
 #card .cf{padding:6px 12px 9px;font:11px/1.35 system-ui,sans-serif;color:var(--muted);border-top:1px solid #e6dcc8}
 #card .keys{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:4px;color:var(--ink)}
@@ -102,41 +124,42 @@ svg .hb.n{stroke:var(--red);stroke-dasharray:22 12}
 svg .ht{font:700 1px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-linejoin:round;opacity:0;transition:opacity .45s}
 svg .ht.show{opacity:1}
 svg g[data-n]{transition:opacity .6s}
-svg.spot g[data-n]:not(.kg){opacity:.22}
-svg.spot g.kg .hb.k{animation:kp 1.1s ease-in-out 4 alternate}
-@keyframes kp{from{fill:#c9931a22}to{fill:#c9931a66}}
-#card .cb{cursor:pointer}
-.spothint{font:600 10.5px system-ui;color:var(--gold)}
+svg.spot g[data-n]:not(.sel){opacity:.2}
+svg.spot g.sel .hb:not(.n){animation:kp 1.1s ease-in-out 4 alternate}
+@keyframes kp{from{fill-opacity:.15}to{fill-opacity:.5}}
 #start{position:absolute;inset:0;background:#0f2a3acc;display:grid;place-items:center;z-index:10}
-#start .box{background:var(--paper);max-width:460px;margin:16px;padding:22px 24px;border-radius:12px;box-shadow:0 20px 60px #000b}
+#start .box{background:var(--paper);max-width:480px;margin:16px;padding:22px 24px;border-radius:12px;box-shadow:0 20px 60px #000b}
 #start h2{margin:0 0 8px;font-size:24px}
 #start p{margin:0 0 10px}
-#start button{font:700 15px system-ui;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-right:8px}
+#start button{font:700 14px system-ui;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;margin:4px 6px 0 0}
 #start button.alt{background:#fff;color:var(--ink);border:1px solid #cdbfa3}
-.ledger{display:grid;grid-template-columns:1fr 1fr;gap:10px;font:13px/1.45 system-ui,sans-serif}
+#start .note{font:12px/1.4 system-ui;color:var(--muted);margin-top:10px}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:12px;font:13px/1.45 system-ui,sans-serif;clear:both}
 .ledger h3{font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
 .ledger ul{margin:0;padding-left:16px}
 .ledger .f h3{color:#8a6a35} .ledger .i h3{color:var(--fic)}
-.names{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
 .names figure{margin:0;background:#fff;border:1px solid #e0d3b8;border-radius:6px;padding:3px;width:calc(50% - 3px)}
-.names figure svg{width:100%;height:56px;display:block}
+.names figure svg{width:100%;height:60px;display:block}
 .names figcaption{font:600 10.5px system-ui;color:var(--muted);text-align:center}
-.cast{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
-.cast .cm{display:flex;gap:8px;align-items:center;width:100%;font:12px/1.35 system-ui,sans-serif;color:#4a4238}
-.cast img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);flex:none}
-.cast .cm.k img{border-color:var(--gold)}
-.cast b{color:var(--ink)}
-.castlab{font:700 10.5px/1 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--fic);margin:14px 0 6px}
-.pop img{width:100%;border-radius:4px;margin-top:5px;display:block}
-.credit{font:11px/1.4 system-ui,sans-serif;color:var(--muted);margin-top:12px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.gallery figure{margin:0;background:#fff;border:1px solid #e0d3b8;border-radius:8px;padding:6px}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:5px;display:block}
+.gallery figcaption{font:11.5px/1.35 system-ui;color:#4a4238;margin-top:5px}
+.gallery figcaption b{display:block;font:700 13.5px Georgia,serif;color:var(--ink)}
+h3.sec{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;clear:both}
+.credit{font:11px/1.45 system-ui,sans-serif;color:var(--muted);margin-top:12px}
+.credit a{color:inherit}
 @media (max-width:760px){
-  #app{grid-template-columns:1fr;grid-template-rows:46vh 1fr}
+  #app{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
   #mapwrap{grid-row:1} #panel{grid-row:2;border-right:0;border-top:1px solid #d8ccb4;min-height:0}
   #head{display:none}
-  #card{position:static;width:auto;max-height:none;box-shadow:none;border:1px solid #e0d3b8;margin:10px 0;transform:none;opacity:1;display:none}
+  #story{padding:14px 16px 24px}
+  #card{position:static;width:auto;max-height:none;box-shadow:none;border:1px solid #e0d3b8;margin:10px 0;transform:none;opacity:1;display:none;clear:both}
   #card.show{display:flex}
-  #card .cb{max-height:none}
+  figure.cast{width:48%}
   .place .nm{font-size:11px}
+  #controls{gap:5px;padding:8px 10px} #controls button{padding:6px 8px}
 }
 </style>
 </head>
@@ -149,14 +172,16 @@ svg.spot g.kg .hb.k{animation:kp 1.1s ease-in-out 4 alternate}
       <div class="legend">
         <span>Plain text: <b>on the tablets or from the dig</b></span>
         <span><span class="fic">Dotted purple: invented by us</span></span>
+        <span><span class="mk" style="cursor:default">underlined</span>: a mark on a tablet</span>
       </div>
     </div>
     <div id="story"></div>
     <div id="dots"></div>
     <div id="controls">
-      <button id="back" title="Back (←)">◀</button>
-      <button id="play" class="primary" title="Play / pause (space)">❚❚</button>
-      <button id="next" title="Next (→)">▶</button>
+      <button id="back" title="Previous scene (←)">◀</button>
+      <button id="play" class="primary" title="Play / pause (space)">▶ Play</button>
+      <button id="next" title="Next scene (→)">▶</button>
+      <button id="voice" title="Read aloud on or off">🔊 Read aloud</button>
       <div id="prog"><div id="progbar"></div></div>
       <span id="count"></span>
     </div>
@@ -167,15 +192,14 @@ svg.spot g.kg .hb.k{animation:kp 1.1s ease-in-out 4 alternate}
     <div id="card"><div class="ch"></div><div class="cb"></div><div class="cf"></div></div>
     <div id="start"><div class="box">
       <h2>Kupanu, counted in clay</h2>
-      <p>About 3,500 years ago, scribes on Crete wrote a man named <b>KU-PA₃-NU</b> into their lists. We can't read their language, but we can read his name, his numbers and the people listed beside him.</p>
-      <p>This is his story: the tablets are real, and the life around them is <span class="fic">our invention</span>. Every scene tells you which is which.</p>
-      <button id="go">Play the story</button><button id="manual" class="alt">Step through it myself</button>
+      <p>About 3,500 years ago, scribes on Crete wrote a man named <b>KU-PA₃-NU</b> into their accounts. We can't read their language, but we can read his name, his numbers and the names written beside his.</p>
+      <p>This is his story. The tablets are real; the life around them is <span class="fic">our invention</span>, and the text always shows which is which.</p>
+      <button id="go-voice">▶ Play, read aloud</button><button id="go" class="alt">▶ Play silently</button><button id="manual" class="alt">Read at my own pace</button>
+      <div class="note">Read-aloud uses your browser's built-in voice. Pause any time with the button or the space bar.</div>
     </div></div>
   </div>
 </div>
-
 <script>
-// ---------- data ----------
 const PLACES = {
   ht:   {n:"Hagia Triada", s:"villa & town", ll:[24.7929,35.0588]},
   ph:   {n:"Phaistos", s:"palace", ll:[24.8137,35.0513]},
@@ -252,134 +276,169 @@ const LAB = {
 };
 
 // {{...}} marks invented text
+
+// Prose syntax: paragraphs separated by blank lines; {{…}} invented; [[m:TABLET#i|text]] a mark on a tablet
+// (i = index in boxes.json); [[c:id]] a portrait at the start of a paragraph.
 const SCENES = [
-{ id:"seven", era:"c. 1500–1450 BC · southern Crete", t:"Seven times in clay",
-  view:"crete", people:{}, pulse:["ht","ph"],
-  card:{name:true},
-  body:`Thirty-five centuries ago, on the south coast of Crete, a man called <b>Kupanu</b> kept getting written down.`+
-  `<p>Not in a poem or on a monument, but on <b>accounting tablets</b>: small slabs of clay where scribes kept track of who had what, and who owed what.</p>`+
-  `<p>{{He would not have thought of it as fame. A list was just how the big house remembered its people.}}</p>`,
-  clay:`The name <span class="tr">KU-PA₃-NU</span> appears on <b>seven</b> Linear A tablets, eight times in all: six tablets from Hagia Triada and one from Phaistos. Few names in the script turn up more often. The three signs on the right are his name, as a scribe drew it.`,
+{ id:"seven", era:"Around 1500–1450 BC · southern Crete", t:"Seven times in clay",
+  view:"crete", people:{}, pulse:["ht","ph"], card:{name:true},
+  prose:`Some thirty-five centuries ago, on the southern edge of Crete, a man named Kupanu was written down again and again. [[m:HT 117a#1|His name]] survives as three small signs pressed into clay, which we read as KU, PA₃ and NU.
+
+The people who wrote it were not poets or historians. They were scribes keeping accounts for the great houses of the Mesara plain: who had brought in what, who had been given what, and who still owed. Their script is the one we now call Linear A. We can sound out most of its signs, because a later script, Linear B, borrowed them for writing Greek. The language behind Linear A, though, nobody can yet understand.
+
+So everything we know about Kupanu comes from lists. There are seven of them: six from the villa and town of Hagia Triada, and one from the palace at Phaistos, a short walk along the ridge. Few people in the whole script turn up more often.
+
+{{He would not have thought of it as fame. To him a list was simply how the big house remembered its people.}} What follows is our attempt to imagine the life around those lists. Where the story rests on the clay, the text is plain. Where we have filled the gaps, it is marked.`,
+  clay:`<span class="tr">KU-PA₃-NU</span> appears on seven Linear A tablets, eight times in all: six tablets from Hagia Triada and one from Phaistos. The sound values come from the matching Linear B signs; what the name meant is unknown.`,
   pops:[{at:"ht",d:900,t:"Found here",h:"6 tablets naming Kupanu"},{at:"ph",d:1700,t:"Found here",h:"1 tablet naming Kupanu"}]},
 
 { id:"counted", era:"Hagia Triada", t:"Counted",
-  view:"close", people:{kupanu:"house"}, pulse:["ht"],
-  card:{tabs:["HT 117a","HT 49a"]},
-  body:`{{Kupanu lives in a small house below the villa, near enough to hear the storerooms being opened in the morning.}}`+
-  `<p>One day a scribe (modern scholars call him <b>Scribe 9</b>) writes a list of ten names. Each name gets a single stroke. Kupanu gets his.</p>`+
-  `<p>{{One stroke isn't much. It turned out to be enough to be remembered by.}}</p>`,
-  clay:`<b>HT 117a</b>, Scribe 9. A heading with <span class="tr">KI-RO</span>, then ten names at one unit each, and a total, <span class="tr">KU-RO 10</span>. KI-RO is usually read as "owed" or "short", so this may be ten people who each still owed one of something. On <b>HT 49a</b> he gets one unit again.`,
+  view:"close", people:{kupanu:"house"}, pulse:["ht"], card:{tabs:["HT 117a","HT 49a"]},
+  prose:`[[c:kupanu]]{{Kupanu lived in a small house below the villa at Hagia Triada, close enough to hear the storerooms being unbarred each morning and the scrape of heavy jars across stone floors. He had a hearth, a bench, a few good pots, and the modest standing of a man the record-keepers knew by name.}}
+
+One day a scribe sat down with a fresh slab of clay. Modern scholars call him Scribe 9, because his handwriting can be recognised across many tablets. At the top he wrote [[m:HT 117a#0|KI-RO]], a word that heads lists of shortfalls and is usually taken to mean "owed". Beneath it he wrote ten names, and beside each name a single upright stroke.
+
+[[m:HT 117a#1|Kupanu's name was one of the ten, with its single stroke]]. At the bottom the scribe added them up: [[m:HT 117a#2|KU-RO, "total", 10]]. Ten people, each of whom owed one of something.
+
+{{What the something was, the tablet does not say, and nobody in the room would have needed it to. It might have been a jar of oil, a measure of grain, or a day's work in the villa's fields. For a man in Kupanu's position, owing one of anything was an ordinary part of life.}}
+
+It was not the only time. On another tablet, [[m:HT 49a#0|HT 49a, his name appears again with a single unit]], the last part of it running onto the next line where the scribe ran out of room.`,
+  clay:`<b>HT 117a</b>, Scribe 9: <span class="tr">KI-RO</span>, ten names at 1 each, <span class="tr">KU-RO 10</span>. <b>HT 49a</b>: <span class="tr">KU-PA₃-NU 1</span>.`,
   pops:[{at:"house",d:1200,fic:1,t:"Invented",h:"His house. Nobody knows where Kupanu lived."}]},
 
 { id:"twice", era:"Hagia Triada", t:"Kupanu, twice",
-  view:"close", people:{kupanu:"ht",teki:"vines",dasi:"vines"}, pulse:["ht"],
-  card:{tabs:["HT 122a"]},
-  body:`Same scribe, a different list, and Kupanu appears <b>twice</b>.`+
-  `<p>{{Perhaps two men shared the name. Perhaps one man came back for a second share. The scribe didn't think it needed explaining.}}</p>`+
-  `<p>Also on the list: <b>Te-ki</b> and <b>Da-si-*118</b>, two units each. {{In our telling they keep vines on the slope above the villa, and Kupanu works their harvest.}}</p>`,
-  clay:`<b>HT 122a</b>, Scribe 9, from the Casa del Lebete. <span class="tr">KU-PA₃-NU 1</span> appears in two places; <span class="tr">TE-KI 2</span> and <span class="tr">DA-SI-*118 2</span> are on the same tablet. Te-ki and Da-si-*118 turn up together again on a wine tablet (HT 13). Whether the two Kupanus are one man is unknown.`,
+  view:"close", people:{kupanu:"ht",teki:"vines",dasi:"vines"}, pulse:["ht"], card:{tabs:["HT 122a"]},
+  prose:`Scribe 9 wrote another list, a long one, about thirty units in all. Partway down, [[m:HT 122a#2|Kupanu appears with one unit]]. Further on, [[m:HT 122a#3|he appears again, with one more]].
+
+{{Perhaps there were two men called Kupanu in a town that small; names repeat. Perhaps one man owed on two separate accounts. The scribe saw no need to explain. Whatever told the two entries apart was obvious to everyone in the room that day, and has been lost to everyone since.}}
+
+[[c:teki]]Two other names on the same list are worth remembering: [[m:HT 122a#1|Te-ki]] and [[m:HT 122a#0|Da-si-*118]], with two units each. The last sign of Da-si's name is one no one today knows how to pronounce, so scholars give it a number instead.
+
+[[c:dasi]]{{In our telling, Te-ki and Da-si kept vines on the slope above the villa, and Kupanu worked their harvest each autumn, carrying baskets down to the treading floor.}} We give them that trade for a reason: the two of them turn up again later, side by side, on a list of wine.`,
+  clay:`<b>HT 122a</b>, Scribe 9, from the Casa del Lebete: <span class="tr">KU-PA₃-NU 1</span> twice, <span class="tr">TE-KI 2</span>, <span class="tr">DA-SI-*118 2</span>, total 31. Whether the two Kupanus are one man is unknown.`,
   pops:[{at:"vines",d:1300,fic:1,t:"Invented",h:"Their vines. The wine tablet is real; where they grew it isn't recorded."}]},
 
 { id:"pig", era:"Hagia Triada → Phaistos", t:"A pig and a ram",
-  view:"mesara", people:{kupanu:"ph",pig:"ph",madi:"ph"}, pulse:["ph"],
-  walk:[["house","ph"]], movers:["🐖"],
+  view:"mesara", people:{kupanu:"ph",pig:"ph",madi:"ph"}, pulse:["ph"], walk:[["house","ph"]], movers:["🐖"],
   card:{tabs:["PH 31a","HT 3"]},
-  body:`{{Kupanu raises a single pig. When it's due, he walks it up the ridge to the palace at Phaistos, alongside Ma-di, who keeps animals across the plain and has brought a ram.}}`+
-  `<p>At Phaistos a scribe writes them down, one after the other: <b>Ma-di</b>, a ram, 1. <b>Kupanu</b>, a pig, 1.</p>`+
-  `<p>{{It's the only time we know of that Kupanu's name was written in the palace itself.}}</p>`,
-  clay:`<b>PH 31a</b>: <span class="tr">MA-DI</span> beside a sheep sign marked male (a ram), 1; <span class="tr">KU-PA₃-NU</span> beside a pig sign with extra marks, 1. These animal readings come from Linear B, where the same pictures mean ram and pig. On <b>HT 3</b> they're listed together again: Kupanu 3, Ma-di 2.`,
+  prose:`[[c:madi]]{{Across the plain lived Ma-di, who raised animals for the great houses. When the season came for deliveries to the palace, Kupanu and Ma-di walked up the ridge to Phaistos together: he leading a single pig on a rope, she driving a ram.}}
+
+Phaistos was the grandest building in the south of the island, a palace of courtyards and broad stairways looking out over the whole Mesara plain. A scribe there wrote the two deliveries down, one after the other: first [[m:PH 31a#0|Ma-di, beside the sign for a ram, one]]; then [[m:PH 31a#1|Kupanu]], beside [[m:PH 31a#2|the sign for a pig]], one.
+
+We can name the animals because Linear B uses the same pictures for sheep and pigs, with small extra strokes to mark a male.
+
+{{It is the only time we know of that Kupanu's name was written in the palace itself rather than at home. We like to think he walked back a little taller.}}
+
+The two of them appear together on one more tablet, HT 3, from the villa at Hagia Triada, where [[m:HT 3#1|Kupanu has three units]] and [[m:HT 3#0|Ma-di is listed near him]].`,
+  clay:`<b>PH 31a</b>: <span class="tr">MA-DI</span> with a ram, 1; <span class="tr">KU-PA₃-NU</span> with a pig, 1. <b>HT 3</b>: <span class="tr">KU-PA₃-NU 3</span>, <span class="tr">MA-DI 2</span>. Animal readings follow Linear B.`,
   pops:[{at:"ph",d:4200,t:"PH 31a",h:"Ma-di: ram 1 · Kupanu: pig 1"}]},
 
 { id:"madi", era:"The Mesara plain", t:"Ma-di's missing pigs",
-  view:"mesara", people:{madi:"yard",kupanu:"house",pig:"house"}, pulse:[],
-  card:{tabs:["HT 118"]},
-  body:`{{Ma-di keeps the animals that feed the villa's feasts, and she keeps count better than most scribes.}}`+
-  `<p>A different scribe, <b>Scribe 3</b>, writes her account: <b>15</b>, with <b>10</b> marked KI. The whole tablet adds up to 30, with 15 KI.</p>`+
-  `<p>{{Ten animals she should have, and doesn't. In a place this small, everyone knows who was near the pens, and Kupanu, with his one pig, is asked more than once.}}</p>`,
-  clay:`<b>HT 118</b>, Scribe 3: <span class="tr">MA-DI 15</span>, with <span class="tr">KI 10</span>; the total line reads <span class="tr">KU-RO 30, KI 15</span>. KI is usually taken as short for KI-RO, "owed". Ma-di appears on six documents, more than any other name near Kupanu's. Ma-di's sex isn't known; making her a woman is our choice.`,
-  pops:[{at:"yard",d:1000,fic:1,t:"Invented",h:"Ma-di's yard. Her animals are on the clay, but her address isn't."}]},
+  view:"mesara", people:{madi:"yard",kupanu:"house",pig:"house"}, pulse:[], card:{tabs:["HT 118"]},
+  prose:`Ma-di appears on six documents, more than anyone else who shares a tablet with Kupanu. {{The scribes seem to have dealt with her often, and in our story she kept count of her own animals more carefully than most scribes kept count of anything.}}
+
+One account, in a different hand that scholars call Scribe 3, deals with [[m:HT 118#2|pigs]]. Beside [[m:HT 118#0|Ma-di's name it records 15, and next to that, 10 marked KI]]. KI is usually taken as a short form of KI-RO, so the 10 is read as the part still owed. At the bottom, [[m:HT 118#1|the total reads 30, with 15 KI]].
+
+{{Ten pigs she had owed and could not supply. In a place that small, people talked. Kupanu, the one man on the plain known to have walked a pig to the palace that season, was asked about it more than once. He had nothing to do with it. Ma-di knew that, and said so, and that ended the matter.}}
+
+The tablet does not tell us why Ma-di fell short. Pigs sicken, litters fail, and in a hard winter animals are eaten. All the clay keeps is the gap.`,
+  clay:`<b>HT 118</b>, Scribe 3: <span class="tr">MA-DI 15</span>, <span class="tr">KI 10</span>; total <span class="tr">KU-RO 30</span>, <span class="tr">KI 15</span>. Ma-di's sex isn't known; making her a woman is our choice.`,
+  pops:[{at:"yard",d:1000,fic:1,t:"Invented",h:"Ma-di's yard. Her pigs are on the clay; her address isn't."}]},
 
 { id:"big", era:"Hagia Triada", t:"The big number",
-  view:"close", people:{kupanu:"ht"}, pulse:["ht"],
-  card:{tabs:["HT 1"]},
-  body:`Then something large. On <b>HT 1</b>, after a heading that includes KI-RO, another scribe (<b>Scribe 21</b>) writes four names with big numbers beside them.`+
-  `<p>Kupanu's is <b>109</b>: a circle for a hundred, then nine strokes running onto the next line.</p>`+
-  `<p>{{109 of what? Grain, oil, figs, days of work: the tablet doesn't say. Whatever it was, it was more than one man could easily repay.}}</p>`,
-  clay:`<b>HT 1</b>, Scribe 21: after a heading with <span class="tr">KI-RO</span>, the names <span class="tr">ZU-SU 70, DI-DI-ZA-KE 52, KU-PA₃-NU 109, A-RA-NA-RE 105</span>. No commodity sign survives for these entries, so we don't know what was counted. If KI-RO means "owed", Kupanu owed a great deal.`,
+  view:"close", people:{kupanu:"ht"}, pulse:["ht"], card:{tabs:["HT 1"]},
+  prose:`Then came a much larger figure. On the tablet now numbered HT 1, a scribe known as Scribe 21 wrote a heading that included [[m:HT 1#0|KI-RO]], and under it four names, each with a big number beside it.
+
+The others were Zu-su with 70, Di-di-za-ke with 52 and A-ra-na-re with 105. [[m:HT 1#1|Kupanu's entry was 109]]: a small circle, which stands for a hundred, and then nine short strokes spilling onto the line below.
+
+No sign for a commodity survives beside these names, so we do not know what was being counted. If KI-RO means what it usually seems to, Kupanu owed a hundred and nine of something.
+
+{{Grain, perhaps, or figs, or days of labour. Whatever it was, it was a great deal more than one stroke, and more than a man with a small house and one pig could easily repay. In our story, this is the tablet that sent him looking for work.}}`,
+  clay:`<b>HT 1</b>, Scribe 21: heading with <span class="tr">KI-RO</span>; <span class="tr">ZU-SU 70</span>, <span class="tr">DI-DI-ZA-KE 52</span>, <span class="tr">KU-PA₃-NU 109</span>, <span class="tr">A-RA-NA-RE 105</span>. No commodity sign survives for these entries.`,
   pops:[{at:"ht",d:1400,t:"HT 1",h:"Kupanu 109 · A-ra-na-re 105 · Zu-su 70 · Di-di-za-ke 52"}]},
 
 { id:"crew", era:"Hagia Triada → Kommos", t:"Six men who owed one each",
   view:"mesara", people:{kupanu:"ko",kupapa:"ko",kaju:"ko",pajare:"ko",samaro:"ko",datare:"ko"}, pulse:["ko"],
-  walk:[["house","ko"]], movers:["🚶"],
-  card:{tabs:["HT 88"]},
-  body:`{{A man who owes 109 of something looks for work. Kupanu walks down to the harbour at Kommos and joins a crew.}}`+
-  `<p>On <b>HT 88</b> (<b>Scribe 7</b>) a man-sign is listed with <b>20</b>. Then, under KI-RO, six men owe one each: <b>Ku-pa₃-pa₃, Ka-ju, Kupanu, Pa-ja-re, Sa-ma-ro, Da-ta-re</b>. Total, six.</p>`+
-  `<p>{{Ku-pa₃-pa₃ and Kupanu, near-namesakes, end up on the same bench.}}</p>`,
-  clay:`<b>HT 88</b>: <span class="tr">A-DU</span>, a man-sign ligature with 20, <span class="tr">RE-ZA 6</span>, <span class="tr">KI-KI-NA 7</span>; then <span class="tr">KI-RO</span> and six names at 1 each, <span class="tr">KU-RO 6</span>. What the twenty men were for isn't known. Nothing on the tablet mentions ships or crews: that part is ours.`,
+  walk:[["house","ko"]], movers:["🚶"], card:{tabs:["HT 88"]},
+  prose:`{{A man who owed a hundred and nine of anything could not afford to stay at home. So Kupanu walked down from Hagia Triada to the harbour at Kommos, where the boats of the south coast were drawn up on the sand, and asked for a place on a crew.}}
+
+The tablet behind this part of the story is HT 88, written by Scribe 7. It opens with the word [[m:HT 88#0|A-DU]], followed by [[m:HT 88#9|a sign for a man, with the number 20]]: twenty men, or twenty workers of some kind. Two more entries follow, and then [[m:HT 88#1|KI-RO]] once more, with six names under it, each of whom owed one.
+
+They were [[m:HT 88#2|Ku-pa₃-pa₃]], [[m:HT 88#3|Ka-ju]], [[m:HT 88#4|Kupanu]], [[m:HT 88#5|Pa-ja-re]], [[m:HT 88#6|Sa-ma-ro]] and [[m:HT 88#7|Da-ta-re]]. At the bottom, [[m:HT 88#8|the total: six]].
+
+[[c:crew]]Nothing on the tablet mentions boats or the sea. {{That part is ours. In our telling the six owed their single units together because they worked together, pulling oars on the same boat. Ku-pa₃-pa₃ and Kupanu, whose names differ by a single sign, were forever being called by each other's.}}`,
+  clay:`<b>HT 88</b>, Scribe 7: <span class="tr">A-DU</span>, man-sign 20, <span class="tr">RE-ZA 6</span>, <span class="tr">KI-KI-NA 7</span>; <span class="tr">KI-RO</span>, six names at 1 each, <span class="tr">KU-RO 6</span>. What the twenty men were for is unknown.`,
   pops:[{at:"ko",d:3800,fic:1,t:"Invented",h:"The crew at Kommos. The six names are real; the boat is ours."}]},
 
 { id:"voyage", era:"Kommos → Kaudos", t:"Wine from Kaudos",
-  view:"south", people:{kupanu:"ga",teki:"ga",dasi:"ga"}, pulse:["ga"],
-  sail:SEA_ROUTE, movers:["⛵"], storm:[24.5,34.9], shipPop:true,
+  view:"south", people:{kupanu:"ga",teki:"ga",dasi:"ga"}, pulse:["ga"], sail:SEA_ROUTE, movers:["⛵"], storm:1, shipPop:1,
   card:{tabs:["HT 13"]},
-  body:`{{The crew sails south across the Libyan Sea to the small island of Kaudos. A squall catches them halfway; they bail, hold their course, and reach the beach by evening. Kupanu has never been this far from home.}}`+
-  `<p>{{Te-ki and Da-si are there to meet them, with jars.}}</p>`+
-  `<p>Back home a wine list is written: <b>Re-za</b> 5½, <b>Te-tu</b> 56, <b>Te-ki</b> 27½, <b>Ku-zu-ni</b> 18, <b>Da-si-*118</b> 19, <b>I-du-ne-si</b> 5.</p>`,
-  clay:`<b>HT 13</b>, Scribe 8, found in a villa storeroom: a heading <span class="tr">KA-U-DE-TA</span>, the wine sign, and six names with amounts. Te-ki and Da-si-*118 are two of Kupanu's neighbours from HT 122a. Reading KA-U-DE-TA as "of Kaudos" is <b>our own tentative guess, not an accepted reading</b>, and the voyage is invented.`,
+  prose:`{{The crew's first long run took them south, out of sight of Crete, across the Libyan Sea toward the small island of Kaudos. With a steady wind it was a long day's sailing and rowing. Halfway across, a squall came up out of the west. They took in the sail, bailed, and held their course, and by evening they could see the island's low cliffs.}}
+
+{{Kupanu had never been so far from home. Te-ki and Da-si, who had gone ahead to trade, were waiting on the beach with jars.}}
+
+The list that follows is real. It is HT 13, written by Scribe 8 and found in a storeroom of the villa. It begins with the word [[m:HT 13#0|KA-U-DE-TA]] and [[m:HT 13#4|the sign for wine]], then names six people with amounts: Re-za 5½, Te-tu 56, [[m:HT 13#1|Te-ki 27½]], Ku-zu-ni 18, [[m:HT 13#2|Da-si-*118 19]] and I-du-ne-si 5.
+
+Te-ki and Da-si-*118 are the same two names that stood beside Kupanu on HT 122a. We cannot prove they are the same people, but the pairing is hard to ignore.
+
+Reading KA-U-DE-TA as "of Kaudos" is our own guess, not an accepted reading. The voyage is invented to carry it.`,
+  clay:`<b>HT 13</b>, Scribe 8, villa storeroom: <span class="tr">KA-U-DE-TA</span>, wine; <span class="tr">RE-ZA 5½, TE-TU 56, TE-KI 27½, KU-ZU-NI 18, DA-SI-*118 19, I-DU-NE-SI 5</span>.`,
   pops:[{at:"ga",d:7200,fic:1,t:"Our guess",h:"Kaudos (Gavdos), about 65 km from Kommos. Linking it to KA-U-DE-TA is unproven."}]},
 
-{ id:"half", era:"Kaudos → Kommos", t:"The missing half",
-  view:"south", people:{kupanu:"ko",teki:"vines",dasi:"vines"}, pulse:["ko"],
-  sail:SEA_BACK, movers:["⛵"],
-  card:{tabs:["HT 13"],focus:3},
-  body:`The scribe adds up the wine and writes the total: <b>130½</b>.`+
-  `<p>The real sum is <b>131</b>.</p>`+
-  `<p>{{Half a measure lost between the beach at Kaudos and the storeroom. Jars leak, crews get thirsty, scribes get tired. The tablet only records what someone believed had arrived.}}</p>`,
-  clay:`5½ + 56 + 27½ + 18 + 19 + 5 = 131, but the tablet's <span class="tr">KU-RO</span> reads 130½. Small slips like this in Linear A totals have been catalogued by other researchers (Montecchi 2010). Whether a half really went missing or the scribe slipped, the tablet can't tell us.`,
+{ id:"half", era:"Kaudos → Hagia Triada", t:"The missing half",
+  view:"south", people:{kupanu:"ko",teki:"vines",dasi:"vines"}, pulse:["ko"], sail:SEA_BACK, movers:["⛵"],
+  card:{tabs:["HT 13"]},
+  prose:`{{The jars came back across the sea and up the track to the villa's storerooms, where a scribe checked them in.}} At the bottom of the wine list he wrote [[m:HT 13#3|the total: 130½]].
+
+But the six entries add up to 131. Five and a half, fifty-six, twenty-seven and a half, eighteen, nineteen and five make 131.
+
+Slips like this turn up now and then in Linear A totals, and other researchers have catalogued them. Usually the error is in the scribe's arithmetic, not in the world.
+
+{{Still, it is pleasant to imagine the other explanation: half a measure of wine lost somewhere between a beach on Kaudos and a storeroom at Hagia Triada. A jar that seeped, a thirsty crew, a long evening at Kommos after a hard crossing.}} The tablet cannot say which. It records only what someone believed had arrived.`,
+  clay:`5½ + 56 + 27½ + 18 + 19 + 5 = 131; the tablet's <span class="tr">KU-RO</span> reads 130½. Errors in Linear A totals are catalogued by Montecchi (2010).`,
   pops:[{at:"ht",d:3800,t:"HT 13",h:"Sum of entries 131 · total written 130½"}]},
 
 { id:"patane", era:"Hagia Triada", t:"A friend who may not exist",
-  view:"close", people:{kupanu:"house",patane:"house"}, pulse:[],
-  card:{tabs:["HT 94b"]},
-  body:`{{Back home there's a new face by the fire: Pa-ta-ne, a sailor from the crew.}}`+
-  `<p>On <b>HT 94b</b> (Scribe 9 again), under KI-RO, five names owe one each. <b>Pa-ta-ne</b> is one of them.</p>`+
-  `<p>We once thought Pa-ta-ne also stood beside Kupanu on HT 122a. Then we checked the drawing: the SigLA edition reads that name <b>pa-ri-ne</b>. {{So Pa-ta-ne may belong to a different story. We've left him at the edge of this one.}}</p>`,
-  clay:`<b>HT 94b</b>: <span class="tr">KI-RO TU-MA</span>, then <span class="tr">PA-TA-NE, DE-DI, KE-KI-RU, SA-RU</span> at 1 each, <span class="tr">KU-RO 5</span>. Kupanu isn't on this tablet. Pa-ta-ne's link to him depends on one disputed sign on HT 122a, so he stands on the map with a dashed outline.`,
+  view:"close", people:{kupanu:"house",patane:"house"}, pulse:[], card:{tabs:["HT 94b"]},
+  prose:`[[c:patane]]{{Back home there was a new face by Kupanu's fire in the evenings: Pa-ta-ne, a sailor from the crew, with a good store of stories and some debts of his own.}}
+
+Pa-ta-ne is real, in the sense that his name is on the clay. On HT 94b, Scribe 9 once again wrote [[m:HT 94b#0|KI-RO]], and under it five names, each of whom owed one. [[m:HT 94b#1|Pa-ta-ne is one of them]]. [[m:HT 94b#2|The total is five]].
+
+For a while we believed Pa-ta-ne also appeared beside Kupanu on HT 122a, which would have tied the two men together. Then we checked that tablet against the careful modern drawings of the SigLA project, which read the name there as pa-ri-ne. One sign makes the difference.
+
+{{So Pa-ta-ne may belong to another story altogether. We have left him at the edge of this one with a dashed outline, the way a restorer marks the parts of a painting they have had to guess.}}`,
+  clay:`<b>HT 94b</b>, Scribe 9: <span class="tr">KI-RO TU-MA</span>; <span class="tr">PA-TA-NE, DE-DI, KE-KI-RU, SA-RU</span> at 1 each; <span class="tr">KU-RO 5</span>. Kupanu isn't on this tablet.`,
   pops:[{at:"house",d:1500,t:"Disputed",h:"PA-TA-NE (one reading) or PA-RI-NE (SigLA) on HT 122a"}]},
 
-{ id:"fire", era:"c. 1450 BC", t:"The fire",
-  view:"close", people:{}, pulse:[], fire:"ht",
-  card:null,
-  body:`Around 1450 BC, Hagia Triada burns. The villa and the houses go up together.`+
-  `<p>The clay lists were never meant to last. They were sun-dried, written to be used for a season and then thrown away. The fire baked them as hard as pots, and that is the only reason we have them.</p>`+
-  `<p>{{We don't know whether Kupanu got out. We like to think he was down at the harbour that night, still owing somebody something.}}</p>`,
-  clay:`Hagia Triada was destroyed by fire at the end of the Late Minoan IB period, around 1450 BC. Linear A tablets were not fired on purpose; the destruction fired them. Roughly 150 survive from this one site, the largest Linear A archive anywhere.`,
-  pops:[{at:"ht",d:1500,t:"c. 1450 BC",h:"Fire. The tablets survive because they burned."}]},
+{ id:"fire", era:"Around 1450 BC", t:"The fire",
+  view:"close", people:{}, pulse:[], fire:"ht", card:null,
+  prose:`Around 1450 BC, Hagia Triada burned. It was not alone: many sites across Crete were destroyed at about the same time, at the end of the period archaeologists call Late Minoan IB.
+
+The fire went through the villa and the houses of the town. Roofs fell in, and storerooms collapsed onto their jars.
+
+Linear A tablets were never meant to last. They were made of unbaked clay, dried in the sun, written for a season's accounts and then smoothed over or thrown away. The fire baked them as hard as pottery, and that is the only reason they survive. About 150 came from Hagia Triada, more than from any other site.
+
+{{We do not know whether Kupanu got out, or whether he was even alive by then. We like to think he was down at the harbour that night, still owing somebody something, watching the glow on the hills and not knowing that it was the thing that would keep his name.}}`,
+  clay:`Hagia Triada was destroyed by fire at the end of Late Minoan IB, around 1450 BC. The destruction fired the sun-dried tablets, which is why roughly 150 survive there.`,
+  pops:[{at:"ht",d:1500,t:"Around 1450 BC",h:"Fire. The tablets survive because they burned."}]},
 
 { id:"ledger", era:"What's real", t:"The ledger",
-  view:"mesara", people:{kupanu:"house",madi:"yard",teki:"vines",dasi:"vines"}, pulse:["ht","ph"],
-  card:null, ledger:true,
-  body:`Every Kupanu the scribes drew, one per tablet:`,
+  view:"mesara", people:{kupanu:"house",madi:"yard",teki:"vines",dasi:"vines"}, pulse:["ht","ph"], card:null, ledger:true,
+  prose:`That is all the clay holds of Kupanu: a name in three signs, written eight times, and a handful of numbers. Here is every time a scribe drew him.`,
   clay:null, pops:[]},
 ];
-</script>
-<script>
+const CASTNAME={kupanu:"Kupanu",teki:"Te-ki",dasi:"Da-si-*118",madi:"Ma-di",crew:"The crew",patane:"Pa-ta-ne"};
+
 // ---------- engine ----------
 const svg=d3.select("#map"), overlay=document.getElementById("overlay"), wrap=document.getElementById("mapwrap");
 const gRoot=svg.append("g"), gLand=gRoot.append("g"), gRoute=gRoot.append("g");
 const card=document.getElementById("card"), story=document.getElementById("story");
-card.querySelector('.cb').addEventListener('click',()=>{const sv=card.querySelector('.cb svg');if(sv&&sv.querySelector('g.kg'))sv.classList.toggle('spot');});
 const isMobile=()=>window.innerWidth<=760;
-let proj, path, land, boxes, cur=-1, playing=false, timers=[], tStart=0, tDur=1, raf=null, curT=d3.zoomIdentity;
-const fic=s=>s.replace(/\{\{([\s\S]*?)\}\}/g,'<span class="fic">$1</span>');
+let proj, path, land, boxes, cur=-1, playing=false, timers=[], curT=d3.zoomIdentity, sceneT0=0, animEnd=0;
+const COL={k:"var(--gold)",c:"var(--teal)",term:"var(--blue)",item:"var(--purple)"};
 
-function rewind(f){ // ensure rings wind so d3 treats them as small polygons
-  const g=f.geometry; if(d3.geoArea(f)>2*Math.PI){ g.coordinates.forEach(p=>p.forEach(r=>r.reverse())); }
-  return f;
-}
-Promise.all([d3.json("crete-10m.json"),d3.json("boxes.json")]).then(([l,b])=>{
-  land=rewind(l); boxes=b; setup(); buildDots();
-});
+function rewind(f){ if(d3.geoArea(f)>2*Math.PI){ f.geometry.coordinates.forEach(p=>p.forEach(r=>r.reverse())); } return f; }
+Promise.all([d3.json("crete-10m.json"),d3.json("boxes.json")]).then(([l,b])=>{ land=rewind(l); boxes=b; setup(); buildDots(); });
 
 function setup(){
   const W=wrap.clientWidth,H=wrap.clientHeight;
@@ -388,7 +447,6 @@ function setup(){
   gLand.selectAll("*").remove();
   gLand.append("path").attr("class","grat").attr("d",path(d3.geoGraticule().step([0.5,0.5])()));
   gLand.append("path").datum(land).attr("class","land").attr("d",path);
-  // soft relief hints for the two ranges named on the map
   const cp=gLand.append("clipPath").attr("id","landclip"); cp.append("path").datum(land).attr("d",path);
   const rg=gLand.append("g").attr("clip-path","url(#landclip)");
   [[24.76,35.21,0.15,0.07],[24.62,35.27,0.08,0.04],[25.05,34.985,0.13,0.025]].forEach(([lo,la,rx,ry])=>{
@@ -396,31 +454,28 @@ function setup(){
   });
   drawOverlay();
 }
-window.addEventListener("resize",()=>{ if(!land)return; setup(); if(cur>=0){ applyView(SCENES[cur],0); redrawRoutes(); } });
+window.addEventListener("resize",()=>{ if(!land)return; setup(); if(cur>=0){ applyView(SCENES[cur],0); gRoute.selectAll("path").each(function(){d3.select(this).attr("d",line(d3.select(this).datum()));}); } });
 
+function cardW(){ const W=wrap.clientWidth; return (!isMobile()&&card.classList.contains("show"))?Math.min(400,W*.44)+24:0; }
 function viewTransform(v){
-  const W=wrap.clientWidth,H=wrap.clientHeight;
-  const cardW=(!isMobile()&&card.classList.contains("show"))?Math.min(380,W*.42)+24:0;
+  const W=wrap.clientWidth,H=wrap.clientHeight, cw=cardW();
   const a=proj(VIEWS[v][0]),b=proj(VIEWS[v][1]);
   const dx=Math.abs(b[0]-a[0]),dy=Math.abs(b[1]-a[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
-  const aw=W-cardW, k=Math.min(aw/dx,H/dy)*0.92;
+  const aw=W-cw, k=Math.min(aw/dx,H/dy)*0.92;
   return d3.zoomIdentity.translate(aw/2-k*cx,H/2-k*cy).scale(k);
 }
 function applyView(s,ms){
-  const t=viewTransform(s.view);
-  const from=curT;
+  const t=viewTransform(s.view), from=curT, W=wrap.clientWidth, H=wrap.clientHeight;
   if(!ms){curT=t;gRoot.attr("transform",t);positionOverlay();return;}
-  const interp=d3.interpolateZoom([ (wrap.clientWidth/2-from.x)/from.k,(wrap.clientHeight/2-from.y)/from.k, wrap.clientWidth/from.k ],
-                                  [ (wrap.clientWidth/2-t.x)/t.k,(wrap.clientHeight/2-t.y)/t.k, wrap.clientWidth/t.k ]);
+  const interp=d3.interpolateZoom([(W/2-from.x)/from.k,(H/2-from.y)/from.k,W/from.k],[(W/2-t.x)/t.k,(H/2-t.y)/t.k,W/t.k]);
   d3.select(gRoot.node()).transition().duration(ms).ease(d3.easeCubicInOut).tween("z",()=>u=>{
-    const [x,y,w]=interp(u),k=wrap.clientWidth/w;
-    curT=d3.zoomIdentity.translate(wrap.clientWidth/2-k*x,wrap.clientHeight/2-k*y).scale(k);
+    const [x,y,w]=interp(u),k=W/w; curT=d3.zoomIdentity.translate(W/2-k*x,H/2-k*y).scale(k);
     gRoot.attr("transform",curT); positionOverlay();
   });
 }
-const P=ll=>{const p=proj(ll);return curT.apply(p);};
+const P=ll=>curT.apply(proj(ll));
 
-// overlay: places, labels, people, pops
+// ---- overlay
 const els={places:{},labels:[],people:{},pops:[],movers:[],fire:null};
 let REL=new Set(['ht']);
 function drawOverlay(){
@@ -442,41 +497,47 @@ function drawOverlay(){
 function setPos(el,ll,ox=0,oy=0){const p=P(ll);el.style.left=(p[0]+ox)+"px";el.style.top=(p[1]+oy)+"px";}
 function positionOverlay(){
   if(!proj)return;
-  const k=curT.k;
-  els.labels.forEach(([d,ll])=>{setPos(d,ll);});
-  const shown=[];
-  const rl=[...REL]; const rank=k=>{const i=rl.indexOf(k);return i<0?99:i;}; const order=Object.keys(els.places).sort((a,b)=>rank(a)-rank(b));
-  for(const key of order){ const d=els.places[key], pl=PLACES[key];
-    setPos(d,pl.ll);
+  els.labels.forEach(([d,ll])=>setPos(d,ll));
+  const shown=[], rl=[...REL], rank=k=>{const i=rl.indexOf(k);return i<0?99:i;};
+  for(const key of Object.keys(els.places).sort((a,b)=>rank(a)-rank(b))){
+    const d=els.places[key], pl=PLACES[key]; setPos(d,pl.ll);
     const vis=!pl.fic||REL.has(key); d.style.display=vis?"":"none"; if(!vis) continue;
-    const p=P(pl.ll); const clash=shown.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<62);
-    d.querySelector(".nm").style.visibility=clash?"hidden":"visible"; if(!clash) shown.push(p); }
-  // cluster people at the same place in a small ring
+    const p=P(pl.ll), clash=shown.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<62);
+    d.querySelector(".nm").style.visibility=clash?"hidden":"visible"; if(!clash) shown.push(p);
+  }
   const groups={};
-  for(const [key,o] of Object.entries(els.people)) if(o.at){(groups[o.at]=groups[o.at]||[]).push(key);}
+  for(const [key,o] of Object.entries(els.people)) if(o.at)(groups[o.at]=groups[o.at]||[]).push(key);
+  const W=wrap.clientWidth, cw=cardW(), mob=isMobile();
   for(const [at,keys] of Object.entries(groups)){
     keys.forEach((key,i)=>{
-      const mob=isMobile(), n=keys.length, cols=Math.min(n,mob?3:4), row=Math.floor(i/cols), col=i%cols, inRow=Math.min(cols,n-row*cols), sp=mob?58:70;
-      const p=P(PLACES[at].ll), W=wrap.clientWidth, cw=(!mob&&card.classList.contains("show"))?Math.min(380,W*.42)+24:0;
-      const cx=Math.max(40+(inRow-1)/2*sp, Math.min(W-cw-40-(inRow-1)/2*sp, p[0]));
-      const el=els.people[key].el; el.style.left=(cx+(col-(inRow-1)/2)*sp)+"px"; el.style.top=(p[1]+34+row*52)+"px";
+      const n=keys.length, cols=Math.min(n,mob?3:4), row=Math.floor(i/cols), col=i%cols, inRow=Math.min(cols,n-row*cols), sp=mob?60:74;
+      const p=P(PLACES[at].ll), cx=Math.max(44+(inRow-1)/2*sp, Math.min(W-cw-44-(inRow-1)/2*sp, p[0]));
+      const el=els.people[key].el; el.style.left=(cx+(col-(inRow-1)/2)*sp)+"px"; el.style.top=(p[1]+38+row*60)+"px";
     });
   }
   els.pops.forEach(o=>placePop(o));
-  if(els.fire && els.fire.dataset.at) setPos(els.fire,PLACES[els.fire.dataset.at].ll);
-  els.movers.forEach(m=>{ if(m.pt) {const p=curT.apply(m.pt);m.el.style.left=p[0]+"px";m.el.style.top=p[1]+"px";} });
+  if(els.fire&&els.fire.dataset.at) setPos(els.fire,PLACES[els.fire.dataset.at].ll);
+  els.movers.forEach(m=>{ if(m.pt){const p=curT.apply(m.pt);m.el.style.left=p[0]+"px";m.el.style.top=p[1]+"px";} });
 }
+function placePop(o){
+  const p=P(PLACES[o.at].ll), W=wrap.clientWidth, cw=cardW();
+  o.el.style.left=Math.max(130,Math.min(W-cw-130,p[0]))+"px"; o.el.style.top=Math.max(160,p[1])+"px";
+}
+function pop(p){
+  const d=document.createElement("div");d.className="pop"+(p.fic?" fic":"");
+  d.innerHTML=`<span class="t">${p.t}</span>${p.h}`;overlay.appendChild(d);
+  const o={el:d,at:p.at};els.pops.push(o);placePop(o);
+  requestAnimationFrame(()=>d.classList.add("show"));
+  timers.push(setTimeout(()=>d.classList.remove("show"),p.life||9000));
+}
+function setPeople(map){ for(const [k,o] of Object.entries(els.people)){ const at=map[k]; o.at=at||null; o.el.style.opacity=at?1:0; } positionOverlay(); }
 
-// routes
-let routes=[];
-function redrawRoutes(){ gRoute.selectAll("path").each(function(){ const r=d3.select(this); r.attr("d",line(r.datum())); }); }
+// ---- routes
 const line=pts=>d3.line().curve(d3.curveCatmullRom.alpha(.5))(pts.map(ll=>proj(ll)));
 function animateRoute(pts,cls,dur,emoji){
   const p=gRoute.append("path").datum(pts).attr("class","route "+cls).attr("d",line(pts));
-  const node=p.node(),L=node.getTotalLength();
-  const dashed=cls==="walk";
-  if(!dashed){ p.attr("stroke-dasharray",L+" "+L).attr("stroke-dashoffset",L); }
-  else { p.style("opacity",0); }
+  const node=p.node(),L=node.getTotalLength(), dashed=cls==="walk";
+  if(!dashed) p.attr("stroke-dasharray",L+" "+L).attr("stroke-dashoffset",L); else p.style("opacity",0);
   const m=document.createElement("div");m.className="mover";m.textContent=emoji||"";overlay.appendChild(m);
   const mo={el:m,pt:null};els.movers.push(mo);
   const t0=performance.now();m.style.opacity=1;
@@ -490,32 +551,42 @@ function animateRoute(pts,cls,dur,emoji){
   mo.raf=requestAnimationFrame(step);
 }
 
-// tablet card
-function tabletSVG(key,focus){
+// ---- tablet drawings
+function itemRegion(key,i){
+  const x=boxes[key].boxes[i], all=[...x.boxes]; if(x.count) all.push(x.count); if(x.count2) all.push(x.count2);
+  return [Math.min(...all.map(b=>b[0])),Math.min(...all.map(b=>b[1])),Math.max(...all.map(b=>b[2])),Math.max(...all.map(b=>b[3]))];
+}
+function itemShapes(key,i,sw){
+  const x=boxes[key].boxes[i]; let s="";
+  x.boxes.forEach(bb=>s+=`<rect class="hb show ${x.role}" x="${bb[0]}" y="${bb[1]}" width="${bb[2]-bb[0]}" height="${bb[3]-bb[1]}" rx="12" style="stroke-width:${sw}px"/>`);
+  ["count","count2"].forEach(ck=>{ if(x[ck]){const c=x[ck]; s+=`<rect class="hb show n" x="${c[0]}" y="${c[1]}" width="${c[2]-c[0]}" height="${c[3]-c[1]}" rx="10" style="stroke-width:${sw*.8}px"/>`;} });
+  return s;
+}
+function markCropSVG(key,i){
+  const b=boxes[key], r=itemRegion(key,i), pad=50;
+  const vx=Math.max(0,r[0]-pad), vy=Math.max(0,r[1]-pad), vw=Math.min(b.W,r[2]+pad)-vx, vh=Math.min(b.H,r[3]+pad)-vy;
+  return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet"><image href="${b.file}" width="${b.W}" height="${b.H}"/>${itemShapes(key,i,Math.max(6,vh/22))}</svg>`;
+}
+function tabletSVG(key){
   const b=boxes[key], labs=LAB[key]||[], fs=Math.round(b.W/24);
   let s=`<svg viewBox="0 0 ${b.W} ${b.H}" xmlns="http://www.w3.org/2000/svg"><image href="${b.file}" x="0" y="0" width="${b.W}" height="${b.H}"/>`;
-  const items=[];
-  b.boxes.forEach((x,i)=>{
-    const lab=labs[i]||{t:x.text};
-    const parts=[];
+  const items=b.boxes.map((x,i)=>{
+    const lab=labs[i]||{t:x.text}, parts=[];
     x.boxes.forEach(bb=>parts.push(`<rect class="hb ${x.role}" x="${bb[0]}" y="${bb[1]}" width="${bb[2]-bb[0]}" height="${bb[3]-bb[1]}" rx="14"/>`));
-    const bb=x.boxes[0], ty=Math.max(fs, bb[1]-fs*.35), endA=bb[0]>b.W*.5;
-    const color={k:"var(--gold)",c:"var(--teal)",term:"var(--blue)",item:"var(--purple)"}[x.role];
-    parts.push(`<text class="ht" x="${endA?bb[2]:bb[0]}" y="${ty}" text-anchor="${endA?'end':'start'}" style="font-size:${x.role==='k'?fs*1.25:fs*.82}px;fill:${color};stroke-width:${fs/4}px">${lab.t}</text>`);
+    const bb=x.boxes[0], ty=Math.max(fs,bb[1]-fs*.35), endA=bb[0]>b.W*.5;
+    parts.push(`<text class="ht" x="${endA?bb[2]:bb[0]}" y="${ty}" text-anchor="${endA?'end':'start'}" style="font-size:${x.role==='k'?fs*1.25:fs*.82}px;fill:${COL[x.role]};stroke-width:${fs/4}px">${lab.t}</text>`);
     ["count","count2"].forEach((ck,j)=>{ if(x[ck]){ const c=x[ck], nl=j?lab.n2:lab.n;
       parts.push(`<rect class="hb n" x="${c[0]}" y="${c[1]}" width="${c[2]-c[0]}" height="${c[3]-c[1]}" rx="10"/>`);
-      if(nl) parts.push(`<text class="ht" x="${(c[0]+c[2])/2}" y="${c[3]+fs*1.05}" text-anchor="middle" style="font-size:${fs}px;fill:var(--red);stroke-width:${fs/4}px">${nl}</text>`);
+      const nr=c[2]>b.W*.82;
+      if(nl) parts.push(`<text class="ht" x="${nr?c[2]:(c[0]+c[2])/2}" y="${c[3]+fs*1.05}" text-anchor="${nr?'end':'middle'}" style="font-size:${fs}px;fill:var(--red);stroke-width:${fs/4}px">${nl}</text>`);
     }});
-    items.push({i,html:parts.join(""),k:x.role==='k'});
+    return {i,html:parts.join(""),k:x.role==='k'};
   });
-  // reveal order: terms/items first, companions, then Kupanu last for emphasis; focus item last
-  const order=items.slice().sort((a,b)=>(a.k-b.k)||(a.i-b.i));
-  if(focus!=null){ const f=order.findIndex(o=>o.i===focus); if(f>=0) order.push(order.splice(f,1)[0]); }
-  order.forEach((o,n)=>{ s+=`<g data-n="${n}" class="${o.k?'kg':''}">${o.html}</g>`; });
+  items.slice().sort((a,c)=>(a.k-c.k)||(a.i-c.i)).forEach((o,n)=>{ s+=`<g data-n="${n}" data-i="${o.i}" class="${o.k?'kg':''}">${o.html}</g>`; });
   return s+"</svg>";
 }
 function nameCropSVG(key,idx,signs){
-  const b=boxes[key], x=b.boxes[idx], bb=x.boxes[0], pad=40;
+  const b=boxes[key], bb=b.boxes[idx].boxes[0], pad=40;
   const vx=bb[0]-pad,vy=bb[1]-pad,vw=bb[2]-bb[0]+2*pad,vh=bb[3]-bb[1]+2*pad+(signs?(bb[3]-bb[1])*.45:0);
   let s=`<svg viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet"><image href="${b.file}" width="${b.W}" height="${b.H}"/>`;
   if(signs){ const w=(bb[2]-bb[0])/3, fs=(bb[3]-bb[1])/4.2; signs.forEach((g,i)=>{
@@ -523,149 +594,231 @@ function nameCropSVG(key,idx,signs){
          `<text class="ht" x="${bb[0]+i*w+w/2}" y="${bb[3]+fs*1.25}" text-anchor="middle" style="font-size:${fs}px;fill:var(--gold);stroke-width:${fs/5}px">${g}</text></g>`; }); }
   return s+"</svg>";
 }
-function revealIn(container,step=650,delay=500){
+function revealIn(container,step,delay){
   const gs=[...container.querySelectorAll("g[data-n]")].sort((a,b)=>a.dataset.n-b.dataset.n);
   gs.forEach((g,i)=>timers.push(setTimeout(()=>g.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show")),delay+i*step)));
   const end=delay+gs.length*step, sv=container.querySelector("svg");
-  if(sv && sv.querySelector("g.kg") && gs.length>2) timers.push(setTimeout(()=>sv.classList.add("spot"),end+1400));
+  if(sv&&sv.querySelector("g.kg")) timers.push(setTimeout(()=>{ if(!sv.querySelector("g.sel")){ sv.querySelectorAll("g.kg").forEach(g=>g.classList.add("sel")); sv.classList.add("spot"); } },end+1200));
   return end;
 }
 const KEYS=`<div class="keys"><span><i class="chip" style="background:var(--gold)"></i>Kupanu</span><span><i class="chip" style="background:var(--teal)"></i>people with him</span><span><i class="chip" style="background:var(--blue)"></i>list words</span><span><i class="chip" style="background:var(--purple)"></i>goods</span><span><i class="chip" style="border:2px dashed var(--red)"></i>numbers</span></div>`;
-const CREDIT=`Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA. Boxes placed from SigLA's sign positions.`;
+const CREDIT=`Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA. Tap the drawing to switch between the highlighted mark and everything.`;
+let cardKey=null, cardTabs=[];
+function openTab(key,stagger){
+  const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf"), info=TAB[key]||{};
+  if(!cardTabs.includes(key)) cardTabs.push(key);
+  cardKey=key;
+  ch.innerHTML=`<b>${key}</b>${info.s} · ${info.f}`+(cardTabs.length>1?`<div class="tabs">${cardTabs.map(t=>`<span data-k="${t}" class="${t===key?'on':''}">${t}</span>`).join("")}</div>`:"");
+  ch.querySelectorAll(".tabs span").forEach(sp=>sp.onclick=()=>openTab(sp.dataset.k,true));
+  cb.innerHTML=tabletSVG(key); cf.innerHTML=KEYS+CREDIT;
+  card.classList.add("show");
+  if(stagger) return revealIn(cb,400,stagger===true?150:stagger);
+  cb.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show")); return 0;
+}
 function showCard(s,delay){
-  const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf");
+  cardKey=null; cardTabs=[];
   if(!s.card){card.classList.remove("show");return;}
   if(s.card.name){
+    const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf");
     ch.innerHTML=`<b>His name, as a scribe drew it</b>HT 117a · read left to right: KU · PA₃ · NU`;
     cb.innerHTML=nameCropSVG("HT 117a",1,["ku","pa₃","nu"]);
-    cf.innerHTML=`The signs are read using their Linear B look-alikes. The sound values are good; the meaning is unknown.<br>${CREDIT}`;
-    card.classList.add("show"); revealIn(cb,700,delay);
-    return;
+    cf.innerHTML=`The signs are read using their Linear B look-alikes. The sound values are good; the meaning is unknown.<br>Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA.`;
+    card.classList.add("show"); revealIn(cb,700,delay); return;
   }
-  const tabs=s.card.tabs;
-  const open=(i)=>{
-    const key=tabs[i], info=TAB[key]||{};
-    ch.innerHTML=`<b>${key}</b>${info.s} · ${info.f}`+(tabs.length>1?`<div class="tabs">${tabs.map((t,j)=>`<span data-j="${j}" class="${j===i?'on':''}">${t}</span>`).join("")}</div>`:"");
-    ch.querySelectorAll(".tabs span").forEach(sp=>sp.onclick=()=>open(+sp.dataset.j));
-    cb.innerHTML=tabletSVG(key,i===0?s.card.focus:null);
-    cf.innerHTML=KEYS+`<span class="spothint">Tap the tablet to switch between Kupanu alone and everyone.</span><br>`+CREDIT;
-    return revealIn(cb,420,i===0?delay:150);
-  };
-  card.classList.add("show");
-  const end=open(0);
-  if(tabs.length>1) timers.push(setTimeout(()=>{ if(SCENES[cur]===s) open(1); }, end+5500));
+  cardTabs=[...s.card.tabs]; openTab(cardTabs[0],delay);
+}
+card.querySelector(".cb").addEventListener("click",()=>{const sv=card.querySelector(".cb svg");if(sv&&sv.querySelector("g.sel"))sv.classList.toggle("spot");});
+
+// ---- marks in the prose
+function activateMark(key,i,scroll){
+  if(!boxes||!boxes[key]) return;
+  if(cardKey!==key) openTab(key,false);
+  const sv=card.querySelector(".cb svg");
+  sv.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show"));
+  sv.querySelectorAll("g[data-n]").forEach(g=>g.classList.toggle("sel",g.dataset.i==i));
+  sv.classList.add("spot");
+  story.querySelectorAll(".mk.lit").forEach(m=>m.classList.remove("lit"));
+  story.querySelectorAll(`.mk[data-k="${key}"][data-i="${i}"]`).forEach(m=>m.classList.add("lit"));
+  story.querySelectorAll(`.mkfig[data-k="${key}"][data-i="${i}"]`).forEach(f=>{ f.classList.add("on"); if(scroll) setTimeout(()=>f.scrollIntoView({block:"nearest",behavior:"smooth"}),350); });
 }
 
-// scenes
+// ---- prose → sentences
+function renderMark(t,fic){
+  const m=t.match(/^\[\[m:([^#]+)#(\d+)\|([^\]]+)\]\]$/); if(!m) return "";
+  return `<span class="mk${fic?' fic':''}" data-k="${m[1]}" data-i="${m[2]}">${m[3]}</span>`;
+}
+function toSentences(par){
+  const toks=par.match(/\{\{|\}\}|\[\[[^\]]+\]\]|<[^>]+>|[^{}\[<]+|[{}\[<]/g)||[];
+  const out=[]; let buf="", fic=false, pend=false;
+  const push=()=>{ if(buf.replace(/<[^>]+>/g,"").trim()) out.push(buf.trim()); buf=""; pend=false; };
+  const wrapT=(t)=>fic&&t.trim()?`<span class="fic">${t}</span>`:t;
+  for(const t of toks){
+    if(t==="{{"){fic=true;continue;} if(t==="}}"){fic=false;continue;}
+    if(t.startsWith("[[")){ if(pend) push(); buf+=renderMark(t,fic); continue; }
+    if(t.startsWith("<")){ buf+=t; continue; }
+    let text=t;
+    if(pend){ if(/^\s/.test(text)) push(); else pend=false; }
+    const re=/[.!?][”"’)]?(\s+|$)/g; let last=0,m;
+    while((m=re.exec(text))){
+      const end=m.index+m[0].length; buf+=wrapT(text.slice(last,end)); last=end;
+      if(m[1].length) push(); else pend=true;
+      if(end>=text.length) break;
+    }
+    if(last<text.length) buf+=wrapT(text.slice(last));
+  }
+  push(); return out;
+}
+function castFig(id){
+  const c=CAST[id], nm=CASTNAME[id];
+  return `<figure class="cast${id==='kupanu'?' k':''}"><img src="cast/big/${id}.jpg" alt="${c.w}"><figcaption><b>${nm}</b>${id==='crew'?'are':'is'} shown here as ${c.w}, ${c.src}. <em>The painting is real; the casting is ours.</em></figcaption></figure>`;
+}
+let SENTS=[];
+function renderScene(s){
+  let n=0, html=`<div class="era">${s.era}</div><h2><span class="sn" data-s="${n++}">${s.t}.</span></h2>`;
+  html=html.replace(`${s.t}.</span>`,`${s.t}</span>`);
+  s.prose.split(/\n\s*\n/).forEach(par=>{
+    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).trim();
+    const sents=toSentences(par), marks=[];
+    const body=sents.map(x=>`<span class="sn" data-s="${n++}">${x}</span>`).join(" ");
+    (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
+    html+=`<p>${figs}${body}</p>`;
+    if(marks.length) html+=`<div class="mkfigs">${marks.map(([k,i])=>{ const lab=(LAB[k]&&LAB[k][i])||{t:boxes[k].boxes[i].text};
+      return `<figure class="mkfig" data-k="${k}" data-i="${i}"><div class="in">${markCropSVG(k,+i)}<figcaption><b>${lab.t.replace("← him again","").replace("← him","")}</b>${k}${lab.n?` · ${lab.n}`:""}<br>as drawn on the tablet</figcaption></div></figure>`;}).join("")}</div>`;
+  });
+  if(s.clay) html+=`<div class="clay"><span class="lab">On the clay</span>${s.clay}</div>`;
+  if(s.ledger) html+=ledgerHTML();
+  story.innerHTML=html;
+  SENTS=[...story.querySelectorAll(".sn")];
+  story.querySelectorAll(".mk").forEach(m=>{
+    m.addEventListener("mouseenter",()=>activateMark(m.dataset.k,m.dataset.i,false));
+    m.addEventListener("click",e=>{e.stopPropagation();activateMark(m.dataset.k,m.dataset.i,true);});
+  });
+  SENTS.forEach((el,j)=>el.addEventListener("click",()=>{ if(playing) narrateFrom(j); }));
+  if(!playing) story.querySelectorAll(".mkfig").forEach(f=>f.classList.add("on"));
+}
+
+// ---- narration (voice or silent timing)
+const synth=window.speechSynthesis; let voiceOn=false, voice=null, narrId=0, si=-1, narrTimer=null, advTimer=null;
+function pickVoice(){
+  if(!synth) return; const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const pref=[/Natural/i,/Google UK English Male/i,/Daniel/i,/Google US English/i,/Samantha/i,/Aria/i,/Guy/i,/Serena/i];
+  for(const p of pref){const v=vs.find(v=>p.test(v.name)); if(v){voice=v;return;}} voice=vs[0]||null;
+}
+if(synth){ pickVoice(); synth.onvoiceschanged=pickVoice; }
+const V={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo"};
+function syl(word){ return word.replace(/[₂₃]/g,"").replace(/-\*\d+/g,"").toLowerCase().split("-").map(sy=>{
+  const m=sy.match(/^([^aeiou]*)([aeiou])$/); return m?(m[1]==="j"?"y":m[1])+V[m[2]]:sy; }).join("-"); }
+function speechText(el){
+  let t=el.textContent;
+  t=t.replace(/\bKupanu's\b/g,"Koo-pah-noo's").replace(/\bKupanus\b/g,"Koo-pah-noos").replace(/\bKupanu\b/g,"Koo-pah-noo");
+  t=t.replace(/\bHT (\d+)([ab])?\b/g,(_,n,l)=>`H T ${n}${l?" "+l.toUpperCase():""}`).replace(/\bPH (\d+)a\b/g,"P H $1 A");
+  t=t.replace(/(\d+)½/g,"$1 and a half");
+  t=t.replace(/\b[A-Za-z]{1,2}[₂₃]?(?:-[A-Za-z]{1,2}[₂₃]?)+(?:-\*\d+)?/g,w=>syl(w)).replace(/\bKI\b/g,"kee");
+  t=t.replace(/Hagia Triada/g,"Ah-ya Tree-ah-da").replace(/Phaistos/g,"Fy-stoss").replace(/Kaudos/g,"Kow-doss").replace(/Kommos/g,"Koh-moss").replace(/Mesara/g,"Meh-sah-rah").replace(/\bPA₃\b|PA₃/g,"pah").replace(/\bKU, /g,"koo, ").replace(/ and NU\b/,"and noo").replace(/BC/g,"B C").replace(/→/g,"to").replace(/\*\d+/g,"");
+  return t;
+}
+function setProg(){ document.getElementById("progbar").style.width=(SENTS.length?Math.max(0,(si+1)/SENTS.length*100):0)+"%"; }
+function stopNarr(){ narrId++; clearTimeout(narrTimer); if(synth) synth.cancel(); }
+function narrateFrom(i){
+  stopNarr(); clearTimeout(advTimer);
+  if(i>=SENTS.length){ si=SENTS.length-1; setProg(); sceneDone(); return; }
+  si=i; setProg();
+  SENTS.forEach(e=>e.classList.remove("cur")); const el=SENTS[i]; el.classList.add("cur");
+  el.scrollIntoView({block:"center",behavior:"smooth"});
+  const mks=[...el.querySelectorAll(".mk")];
+  mks.forEach((m,j)=>timers.push(setTimeout(()=>{ if(si===i) activateMark(m.dataset.k,m.dataset.i,false); }, 400+j*1600)));
+  const my=++narrId;
+  const words=el.textContent.split(/\s+/).length;
+  if(voiceOn&&synth&&voice!==undefined){
+    const u=new SpeechSynthesisUtterance(speechText(el)); if(voice) u.voice=voice; u.rate=.95; u.pitch=1;
+    let done=false; const fin=()=>{ if(done||my!==narrId) return; done=true; if(playing) narrTimer=setTimeout(()=>narrateFrom(i+1),350); };
+    u.onend=fin; u.onerror=fin;
+    window._utt=u; synth.speak(u);
+    narrTimer=setTimeout(()=>{ if(!synth.speaking&&!synth.pending) fin(); }, 4000+words*900); // safety if no end event
+  } else {
+    narrTimer=setTimeout(()=>{ if(my===narrId&&playing) narrateFrom(i+1); }, 900+words*300 + mks.length*700);
+  }
+}
+function sceneDone(){
+  if(!playing||cur>=SCENES.length-1) { if(cur>=SCENES.length-1) setPlaying(false); return; }
+  const wait=Math.max(2200, sceneT0+animEnd+1500-performance.now());
+  advTimer=setTimeout(()=>{ if(playing) go(cur+1); }, wait);
+}
+
+// ---- scenes
 function clearScene(){
-  timers.forEach(clearTimeout);timers=[];
+  timers.forEach(clearTimeout);timers=[]; stopNarr(); clearTimeout(advTimer);
   gRoute.selectAll("*").remove();
   els.movers.forEach(m=>{cancelAnimationFrame(m.raf);m.el.remove();});els.movers=[];
   els.pops.forEach(o=>o.el.remove());els.pops=[];
   Object.values(els.places).forEach(d=>d.classList.remove("pulse"));
-  els.fire.style.opacity=0; document.getElementById('map').classList.remove('night');
-}
-function setPeople(map){
-  for(const [k,o] of Object.entries(els.people)){
-    const at=map[k]; o.at=at||null; o.el.style.opacity=at?1:0;
-  }
-  positionOverlay();
-}
-function placePop(o){
-  const p=P(PLACES[o.at].ll), W=wrap.clientWidth;
-  const cardW=(!isMobile()&&card.classList.contains("show"))?Math.min(380,W*.42)+24:0;
-  o.el.style.left=Math.max(125,Math.min(W-cardW-125,p[0]))+"px"; o.el.style.top=Math.max(150,p[1])+"px";
-}
-function pop(p){
-  const d=document.createElement("div");d.className="pop"+(p.fic?" fic":"");
-  d.innerHTML=`<span class="t">${p.t}</span>${p.h}`;overlay.appendChild(d);
-  const o={el:d,at:p.at};els.pops.push(o);placePop(o);
-  requestAnimationFrame(()=>d.classList.add("show"));
-  timers.push(setTimeout(()=>d.classList.remove("show"),p.life||9000));
+  els.fire.style.opacity=0; document.getElementById("map").classList.remove("night");
 }
 function go(i){
-  if(i<0||i>=SCENES.length)return;
-  clearScene(); cur=i; const s=SCENES[i];
-  // text
-  story.innerHTML=`<div class="era">${s.era}</div><h2>${s.t}</h2><p>${fic(s.body)}</p>`+(s.clay?`<div class="clay"><span class="lab">On the clay</span>${s.clay}</div>`:"");
-  if(s.ledger) story.insertAdjacentHTML("beforeend",ledgerHTML()); else story.insertAdjacentHTML("beforeend",castHTML(s));
-  story.scrollTop=0;
+  if(i<0||i>=SCENES.length||!boxes)return;
+  clearScene(); cur=i; const s=SCENES[i]; sceneT0=performance.now(); si=-1;
+  renderScene(s); story.scrollTop=0;
   if(isMobile()) story.appendChild(card); else wrap.appendChild(card);
-  // card first so camera can leave room for it
   if(s.card) card.classList.add("show"); else card.classList.remove("show");
   applyView(s,1600);
-  s.pulse.forEach(k=>timers.push(setTimeout(()=>els.places[k].classList.add("pulse"),1500)));
-  // people: start Kupanu at the walk origin when walking
   REL=new Set(['ht',...s.pulse,...Object.values(s.people),...(s.pops||[]).map(p=>p.at),...(s.walk||[]).flat(),...(s.fire?[s.fire]:[])]);
   if(s.sail){ REL=new Set(['ko','ga',...REL]); if(s.storm) REL.add('squall'); }
+  s.pulse.forEach(k=>timers.push(setTimeout(()=>els.places[k].classList.add("pulse"),1500)));
   const ppl=Object.assign({},s.people);
-  if(s.walk){ ppl.kupanu=s.walk[0][0]; if(ppl.pig) ppl.pig=s.walk[0][0]; if(ppl.madi&&s.id==="pig") ppl.madi="yard"; }
-  if(s.sail){ for(const k of Object.keys(ppl)) if(["kupanu"].includes(k)) ppl[k]=null; }
+  if(s.walk){ ppl.kupanu=s.walk[0][0]; if(ppl.pig) ppl.pig=s.walk[0][0]; if(s.id==="pig") ppl.madi="yard"; }
+  if(s.sail) ppl.kupanu=null;
   setPeople(ppl);
-  let animEnd=1700;
-  if(s.walk){ s.walk.forEach(([a,b],j)=>{
-      const pts=[PLACES[a].ll,PLACES[b].ll];
-      const mid=[(pts[0][0]+pts[1][0])/2+.004,(pts[0][1]+pts[1][1])/2+.006];
+  animEnd=1700;
+  if(s.walk){ s.walk.forEach(([a,b])=>{
+      const pts=[PLACES[a].ll,PLACES[b].ll], mid=[(pts[0][0]+pts[1][0])/2+.004,(pts[0][1]+pts[1][1])/2+.006];
       timers.push(setTimeout(()=>{ animateRoute([pts[0],mid,pts[1]],"walk",2600,s.movers[0]); setPeople(Object.assign({},ppl,{kupanu:null,pig:null,madi:s.id==="pig"?null:ppl.madi})); },1800));
-      timers.push(setTimeout(()=>setPeople(s.people),4500));
-      animEnd=4600; }); }
+      timers.push(setTimeout(()=>setPeople(s.people),4500)); animEnd=4600; }); }
   if(s.sail){
     timers.push(setTimeout(()=>animateRoute(s.sail,"sail",5200,s.movers[0]),1800));
-    if(s.shipPop) timers.push(setTimeout(()=>pop({at:"ko",life:4200,t:"A Minoan ship",h:`From the Flotilla fresco on Thera. Kupanu's boat would have been smaller.<img src=\"cast/ship.jpg\" alt=\"\">`}),900));
-    if(s.storm) timers.push(setTimeout(()=>{ pop({at:"squall",fic:1,life:3200,t:"Invented",h:"A squall mid-crossing. Kupanu learns about seasickness."}); },3600));
-    timers.push(setTimeout(()=>setPeople(s.people),7000));
-    animEnd=7100;
+    if(s.shipPop) timers.push(setTimeout(()=>pop({at:"ko",life:4200,t:"A Minoan ship",h:`From the Flotilla fresco on Thera. Kupanu's boat would have been smaller.<img src="cast/ship.jpg" alt="">`}),900));
+    if(s.storm) timers.push(setTimeout(()=>pop({at:"squall",fic:1,life:3200,t:"Invented",h:"A squall halfway across."}),3600));
+    timers.push(setTimeout(()=>setPeople(s.people),7000)); animEnd=7100;
   }
-  if(s.fire){ els.fire.dataset.at=s.fire; setPos(els.fire,PLACES[s.fire].ll); timers.push(setTimeout(()=>{els.fire.style.opacity=1;document.getElementById('map').classList.add('night');},1400)); }
+  if(s.fire){ els.fire.dataset.at=s.fire; setPos(els.fire,PLACES[s.fire].ll); timers.push(setTimeout(()=>{els.fire.style.opacity=1;document.getElementById("map").classList.add("night");},1400)); }
   (s.pops||[]).forEach(p=>timers.push(setTimeout(()=>pop(p),p.d)));
-  showCard(s, s.sail?4000:1700);
-  // timing
-  const words=story.textContent.split(/\s+/).length;
-  tDur=Math.max(animEnd+9000, words*290 + 4000, 16000);
-  if(s.ledger) tDur=1e9;
-  tStart=performance.now();
-  updateDots();
-}
-function castHTML(s){
-  const ks=Object.keys(s.people).filter(k=>PEOPLE[k].img);
-  if(!ks.length) return "";
-  const seen=new Set(); const rows=[];
-  ks.forEach(k=>{ const c=PEOPLE[k].img; const cc=CAST[c]; if(c==="crew"){ if(seen.has("crew"))return; seen.add("crew");
-      rows.push(`<div class="cm"><img src="cast/crew.jpg" alt=""><span><b>The crew</b> are shown as ${cc.w}, ${cc.src}.</span></div>`); return; }
-    rows.push(`<div class="cm ${k==='kupanu'?'k':''}"><img src="cast/${c}.jpg" alt=""><span><b>${PEOPLE[k].n}</b> is shown as ${cc.w}, ${cc.src}.</span></div>`); });
-  return `<div class="castlab">Faces: real paintings, our casting</div><div class="cast">${rows.join("")}</div>`;
+  showCard(s,1700);
+  updateDots(); setProg();
+  if(playing) timers.push(setTimeout(()=>{ if(playing&&cur===i&&si<0) narrateFrom(0); },1400));
 }
 function ledgerHTML(){
   const list=[["HT 117a",1],["HT 122a",2],["HT 122a",3],["PH 31a",1],["HT 3",1],["HT 49a",0],["HT 1",1],["HT 88",4]];
-  const figs=list.map(([k,i])=>`<figure>${nameCropSVG(k,i,null)}<figcaption>${k}${k==="HT 49a"?" (name runs on to the next line)":""}</figcaption></figure>`).join("");
+  const figs=list.map(([k,i])=>`<figure>${nameCropSVG(k,i,null)}<figcaption>${k}${k==="HT 49a"?" (runs on to the next line)":""}</figcaption></figure>`).join("");
+  const gal=Object.keys(CASTNAME).map(id=>{const c=CAST[id];return `<figure><img src="cast/big/${id}.jpg" alt=""><figcaption><b>${CASTNAME[id]}</b>${c.w}, ${c.src}</figcaption></figure>`;}).join("");
   return `<div class="names">${figs}</div>
   <div class="ledger">
    <div class="f"><h3>On the clay</h3><ul>
     <li>KU-PA₃-NU on 7 tablets, 8 mentions (6 Hagia Triada, 1 Phaistos)</li>
-    <li>Ten names at 1 each, KI-RO heading (HT 117a)</li>
+    <li>Ten names at 1 each under KI-RO, "owed" (HT 117a)</li>
     <li>Listed twice, with Te-ki and Da-si-*118 (HT 122a)</li>
     <li>Kupanu with a pig, Ma-di with a ram (PH 31a); together again on HT 3</li>
-    <li>Ma-di 15 with KI 10 (HT 118)</li>
-    <li>Kupanu 109, after KI-RO (HT 1)</li>
-    <li>Six men owe 1 each, Kupanu among them (HT 88)</li>
-    <li>Te-ki and Da-si-*118 on a wine list; total off by ½ (HT 13)</li>
-    <li>Hagia Triada burned c. 1450 BC; the fire preserved the tablets</li>
+    <li>Ma-di 15, with KI 10 (HT 118)</li>
+    <li>Kupanu 109, under KI-RO (HT 1)</li>
+    <li>Six men who owed 1 each, Kupanu among them (HT 88)</li>
+    <li>Te-ki and Da-si-*118 on a wine list whose total is off by ½ (HT 13)</li>
+    <li>Hagia Triada burned around 1450 BC; the fire preserved the tablets</li>
    </ul></div>
    <div class="i"><h3>Invented by us</h3><ul>
     <li>Where anyone lived: house, pig yard, vines</li>
     <li>Every personality, motive and scene; Ma-di as a woman</li>
-    <li>Which faces stand for whom: the paintings are real Minoan art, the casting is ours</li>
     <li>That he raised the pig himself; the crew, the boat, the voyage, the squall</li>
     <li>That KA-U-DE-TA means Kaudos (our guess)</li>
     <li>Where the missing half went</li>
+    <li>Which painting stands for whom</li>
     <li>Kupanu's fate</li>
    </ul></div>
   </div>
-  <p class="credit">Readings follow the standard Linear A sign values (GORILA, via the SigLA and Kaphtor editions). KI-RO "owed" and KU-RO "total" are the usual readings, inferred from how the words sit in lists. Drawings: SigLA, E. Salgarella &amp; S. Castellan, after GORILA. Coastline: Natural Earth.</p>
-  <p class="credit"><b>Portraits.</b> ${Object.values(CAST).map(c=>`${c.w}, ${c.src} (photo${c.ph?" "+c.ph:""}, ${c.lic}, <a href="${c.url}" target="_blank" rel="noopener">source</a>)`).join("; ")}. Cropped for this page. None of these paintings depicts the people named here.</p>`;
+  <h3 class="sec">The faces we borrowed</h3>
+  <div class="gallery">${gal}</div>
+  <p class="credit">None of these paintings shows the people named here; the casting is ours. The Hagia Triada sarcophagus was painted around 1400 BC, a few generations after Kupanu's time. Photos: ${Object.values(CAST).map(c=>`${c.w} (${c.ph?c.ph+", ":""}${c.lic}, <a href="${c.url}" target="_blank" rel="noopener">source</a>)`).join("; ")}.</p>
+  <p class="credit">Readings follow the standard Linear A sign values (GORILA, via the SigLA and Kaphtor editions). KI-RO "owed" and KU-RO "total" are the usual readings, inferred from how the words sit in lists. Tablet drawings: SigLA, E. Salgarella &amp; S. Castellan, after GORILA. Coastline: Natural Earth.</p>`;
 }
 
-// controls
+// ---- controls
 function buildDots(){
   const d=document.getElementById("dots");
   d.innerHTML=SCENES.map((s,i)=>`<i title="${s.t}" data-i="${i}"></i>`).join("");
@@ -675,28 +828,35 @@ function updateDots(){
   document.querySelectorAll("#dots i").forEach((x,i)=>x.className=i===cur?"on":(i<cur?"past":""));
   document.getElementById("count").textContent=`${cur+1} / ${SCENES.length}`;
 }
-function setPlaying(p){ playing=p; document.getElementById("play").textContent=p?"❚❚":"▶ Play"; if(p) tStart=performance.now()-pausedAt; }
-let pausedAt=0;
-function tick(now){
-  const bar=document.getElementById("progbar");
-  if(cur>=0){
-    if(playing){ const u=(now-tStart)/tDur; bar.style.width=Math.min(100,u*100)+"%"; pausedAt=now-tStart;
-      if(u>=1 && cur<SCENES.length-1){ pausedAt=0; go(cur+1); } }
-  }
-  requestAnimationFrame(tick);
+function setPlaying(p){
+  playing=p; document.getElementById("play").textContent=p?"❚❚ Pause":"▶ Play";
+  if(p){ story.querySelectorAll(".mkfig").forEach(f=>{ if(!f.classList.contains("on")) return; });
+    if(cur>=0){ clearTimeout(advTimer); narrateFrom(Math.max(0,si)); } }
+  else { stopNarr(); clearTimeout(advTimer); }
 }
-requestAnimationFrame(tick);
-document.getElementById("next").onclick=()=>{pausedAt=0;go(cur+1);};
-document.getElementById("back").onclick=()=>{pausedAt=0;go(cur-1);};
-document.getElementById("play").onclick=()=>{ if(playing){setPlaying(false);} else { setPlaying(true);} };
+function setVoice(on){
+  voiceOn=on&&!!synth; const b=document.getElementById("voice"); b.classList.toggle("on",voiceOn);
+  b.textContent=voiceOn?"🔊 Reading aloud":"🔈 Read aloud";
+  if(playing&&si>=0) narrateFrom(si);
+}
+if(!synth){ const b=document.getElementById("voice"); b.disabled=true; b.title="This browser has no speech voice"; }
+document.getElementById("next").onclick=()=>go(cur+1);
+document.getElementById("back").onclick=()=>go(cur-1);
+document.getElementById("play").onclick=()=>setPlaying(!playing);
+document.getElementById("voice").onclick=()=>setVoice(!voiceOn);
 document.addEventListener("keydown",e=>{
   if(document.getElementById("start").style.display!=="none")return;
-  if(e.key==="ArrowRight"){pausedAt=0;go(cur+1);} else if(e.key==="ArrowLeft"){pausedAt=0;go(cur-1);}
+  if(e.key==="ArrowRight") go(cur+1); else if(e.key==="ArrowLeft") go(cur-1);
   else if(e.key===" "){e.preventDefault();setPlaying(!playing);}
 });
-function begin(auto){ document.getElementById("start").style.display="none"; pausedAt=0; go(0); setPlaying(auto); }
-document.getElementById("go").onclick=()=>begin(true);
-document.getElementById("manual").onclick=()=>begin(false);
+function begin(auto,voiceOnStart){
+  document.getElementById("start").style.display="none";
+  setVoice(voiceOnStart); playing=auto; document.getElementById("play").textContent=auto?"❚❚ Pause":"▶ Play";
+  go(0);
+}
+document.getElementById("go-voice").onclick=()=>begin(true,true);
+document.getElementById("go").onclick=()=>begin(true,false);
+document.getElementById("manual").onclick=()=>begin(false,false);
 </script>
 </body>
 </html>
