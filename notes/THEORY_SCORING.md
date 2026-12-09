@@ -38,3 +38,27 @@ What the calibration shows:
 
 ## How to use it
 Every note that makes a claim gets a score line under its Prior art line: `Score: 6/16 (live hypothesis). Weakest: 2, 5, 7.` The weakest questions are the to-do list.
+
+
+## Impact: how much it matters if true (Erik, 2026-12-09)
+
+Strength says how well supported a claim is. Impact says how much reading Linear A would change if it were true. Three questions, 0–2 each, 6 maximum:
+
+1. **Reach.** How much of the corpus does it touch? 0 = under 1% of the 1,719 inscriptions; 1 = 1–10%; 2 = more than 10%.
+2. **Leverage.** What does settling it unlock? 0 = nothing beyond itself; 1 = a whole class of questions (all the metrology, all the attributions); 2 = readings across the corpus.
+3. **Language.** Does it bear on what language Minoan is, or on sound values? 0 = no; 1 = indirectly; 2 = directly.
+
+| Claim | Strength /16 | Reach | Leverage | Language | Impact /6 |
+|---|---|---|---|---|---|
+| Ventris: Linear B is Greek | 16 | 2 | 2 | 2 | 6 |
+| *ku-ro* = "total" (34 inscriptions) | 14 | 1 | 1 | 0 | 2 |
+| Montecchi: HT miscalculations (9 tablets) | 13 | 0 | 1 | 0 | 1 |
+| Fraction values, Corazza et al. 2021 (~168 inscriptions) | 11 | 1 | 1 | 0 | 2 |
+| Semitic loanwords in names and accounting words | 9 | 1 | 1 | 1 | 3 |
+| Scribe 2 underlines his headings (ours) | 6 | 0 | 1 | 0 | 1 |
+| *je-di* is a month (ours; 4 inscriptions) | 5 | 0 | 1 | 0 | 1 |
+| Minoan is a Semitic language (570 inscriptions with syllabic words) | 4 | 2 | 2 | 2 | 6 |
+
+**Priority** comes from the two together. Work goes first to claims that are **high-impact and not yet strong**, where a test would move the most. The shaded corner of `figures/claims_strength_vs_impact.png` marks them. A strong, low-impact claim (the miscalculations) is settled and small. A weak, low-impact claim (*je-di*, Scribe 2) is fine for a free hour, not the main line.
+
+**What it says now:** the main line is the Semitic question, narrowed. "Minoan is Semitic" carries the biggest impact on the board, but our test already found the whole vocabulary doesn't beat chance. "Loanwords in names and accounts" is the version with signal. The next test should push that one either up to *strong* or down to *noise*: pre-register it on Hagia Triada tablets the earlier runs didn't use.
