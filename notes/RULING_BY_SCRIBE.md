@@ -1,5 +1,7 @@
 # Ruled lines by scribe: a school, or one man's habit?
 
+**Prior art (Klee, 2026-12-09):** scribal styles in Linear A are studied (H. Tomas, "Linear A Scribes and Their Writing Styles", *Pasiphae* 5, 2011), and the SigLA team is already using machine learning on SigLA's data to propose which inscriptions share a scribe (IWCP 2021 paper). What hasn't turned up yet: numeral layout and ruling as measured features. So the tools aren't new; these particular habits may be. **Score:** Scribe 2 underlines headings, 6/16 (live hypothesis). Weakest: prediction, independent lines, outside checking.
+
 *2026-12-09, with Erik. His observation: some scribes separate lines with a horizontal rule. The question it fed: do the "dash" scribes (2, 9, 11, 24, from TENS_DOTS_DASHES.md) share other habits, as a group trained by one teacher might?*
 
 **Method.** The 103 Hagia Triada tablets that the corpus assigns to a scribe and that have a SigLA drawing. A machine pass found long horizontal strokes covering at least 40% of the tablet's width, ignoring the outline. I checked every hit by eye. One was false (HT 16, the tablet's top edge) and was removed. One known rule was missed (HT 130, which slopes too steeply) and was added by hand. On the three tablets known to be ruled, the detector found 2 of 3. Counts are lower bounds. Data: `tests/ht_scribe_ruling_20261209.csv`. Figure: `figures/ruling_by_scribe.png`.

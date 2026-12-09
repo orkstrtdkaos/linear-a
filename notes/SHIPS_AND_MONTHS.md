@@ -1,5 +1,7 @@
 # Ship names and a month word? (2026-12-08, with Erik)
 
+**Prior art (Klee, 2026-12-09):** reading *86 as crews or sailors isn't ours. Uchitel lists "sailors on HT 27a and HT 94" under *86 and connects HT 45, 89, 94 and 100 (Kadmos/Minos-era papers in *Minos*; see his "HT 94", *Minos* 37/38, 2002/03, 81–88). For **je-di as a month**, a web search found nothing, which means either open ground or a search too thin to tell; check GORILA's commentary and Younger's word lists before building on it. **Score:** *je-di* as a month, 5/16 (speculation); *86 as crews, now credit Uchitel.
+
 ## The ship sign *86, every attestation
 
 | Tablet | Scribe | How *86 is used |
