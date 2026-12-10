@@ -39,3 +39,8 @@ The scripts expect them under `/home/claude/dimino/data/` and `/home/claude/dimi
 ## Working rule: look before we dig (Erik, 2026-12-09)
 
 Before a new test, spend a few minutes on prior art: a web search plus a check of the usual names (Montecchi, Schoep, Younger, Salgarella, Ferrara, Valério, Corazza, Schrijver, Godart and Olivier's GORILA). Each note opens with a **Prior art:** line saying what's already published, or "none found" and where we looked. *Why:* on 2026-12-08 we re-derived Montecchi's 2010 list of Hagia Triada miscalculations without knowing it existed. Rediscovering things is fine when we know we're doing it; not knowing is the waste.
+
+
+## Public site
+
+The story maps, the sea chart and the field notes live in `docs/`, served by GitHub Pages as the Linear A atlas. `map/` holds the sea chart's working source.

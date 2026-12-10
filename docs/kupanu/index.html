@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The rod and the mountain</title>
-<meta name="claude:search" content="A narrated story map built from two real Linear A finds: the ivory sceptre from the Knossos cult centre, with the longest Linear A inscription, and the libation formula carved on stone vessels at the Iouktas peak sanctuary. Real and invented parts are marked.">
+<title>Kupanu, counted in clay</title>
+<meta name="claude:search" content="A narrated story map about Kupanu, a man named on seven Linear A tablets from Bronze Age Crete. The story plays over a satellite map of southern Crete, with the real tablet drawings, highlighted names and numbers, fresco faces and photos of the ruins today. Fact and invention are marked throughout.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
 :root{
@@ -93,9 +93,6 @@ figure.wide img{aspect-ratio:auto}
 .who.k .tg{top:56px;font-weight:700}
 .who.f .tok{background:#fff;border:2px dashed var(--fic);width:30px;height:30px;font-size:15px}
 .who.f .tg{top:32px}
-.who .tok:not([style]){background:var(--teal)}
-.who.k .tok:not([style]){background:var(--gold)}
-.who.f .tok:not([style]){background:#fff;color:var(--fic)}
 .who.q .tok{border:3px dashed #7a8a8a;filter:grayscale(.6);opacity:.85}
 .pop{position:absolute;max-width:240px;background:#fff;border-radius:8px;padding:8px 10px;font:12.5px/1.4 system-ui,sans-serif;color:var(--ink);box-shadow:0 4px 16px #0005;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .5s, transform .5s;pointer-events:auto}
 .pop.show{opacity:1;transform:translate(-50%,calc(-100% - 24px))}
@@ -156,13 +153,6 @@ svg.spot g.sel .hb:not(.n){animation:kp 1.1s ease-in-out 4 alternate}
 .kiro button{font:600 12.5px system-ui,sans-serif;border:1px solid #cdbfa3;background:#fff;color:var(--ink);border-radius:14px;padding:4px 10px;cursor:pointer;min-height:30px}
 .kiro button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 h3.sec{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;clear:both}
-#card.wide{width:auto;left:16px;right:16px;max-height:46%}
-#card.wide .cb svg{max-height:calc(46vh - 120px);width:auto;max-width:100%;margin:auto}
-.plume{position:absolute;transform:translate(-50%,-100%);border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 35%,#8f877fdd 0,#6d655ecc 38%,#433d3888 60%,#433d3800 74%);opacity:0;transition:opacity 2s,width 6s,height 6s;pointer-events:none}
-#mapwrap.shake{animation:shake .12s linear 14}
-@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}100%{transform:translate(0,0)}}
-.route.guess{stroke:#fff;stroke-width:1.8;stroke-dasharray:5 6;opacity:.75;fill:none;vector-effect:non-scaling-stroke}
-.wave{fill:none;stroke:#cfe8ff;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.8}
 .credit{font:11px/1.45 system-ui,sans-serif;color:var(--muted);margin-top:12px}
 .credit a{color:inherit}
 .satimg{opacity:0;transition:opacity .8s}
@@ -201,12 +191,13 @@ figure.photo figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:va
 <div id="app">
   <div id="panel">
     <div id="head">
-      <h1>The rod and the mountain</h1>
-      <div class="sub">An ivory sceptre from Knossos, the words carved on Mount Iouktas, and a festival we imagined between them.</div>
+      <a class="atlaslink" href="../" style="font:500 13px system-ui,sans-serif;color:var(--muted,#6b6258);text-decoration:none;display:inline-block;margin-bottom:6px">← Linear A atlas</a>
+      <h1>Kupanu, counted in clay</h1>
+      <div class="sub">A Bronze Age man from southern Crete, told from the tablets that name him.</div>
       <div class="legend">
-        <span>Plain text: <b>from the record</b></span>
+        <span>Plain text: <b>on the tablets or from the dig</b></span>
         <span><span class="fic">Dotted purple: invented by us</span></span>
-        <span><span class="mk" style="cursor:default">underlined</span>: a detail on the rod or the stone</span>
+        <span><span class="mk" style="cursor:default">underlined</span>: a mark on a tablet</span>
       </div>
     </div>
     <div id="story"></div>
@@ -227,9 +218,9 @@ figure.photo figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:va
     <div id="overlay"></div>
     <div id="card"><div class="ch"></div><div class="cb"></div><div class="cf"></div></div>
     <div id="start"><div class="box">
-      <h2>The rod and the mountain</h2>
-      <p>About 3,600 years ago, in a shrine room at Knossos on Crete, someone kept an ivory rod covered in writing. On the mountain south of the town, people carved the same few words again and again on stones for pouring offerings.</p>
-      <p>Nobody can read Linear A, but we can read what it lists. This is a festival told from those two finds. The rod, the stones and the words are real; the people and the festival are <span class="fic">our invention</span>, and the text always shows which is which.</p>
+      <h2>Kupanu, counted in clay</h2>
+      <p>About 3,500 years ago, scribes on Crete wrote a man named <b>KU-PA₃-NU</b> into their accounts. We can't read their language, but we can read his name, his numbers and the names written beside his.</p>
+      <p>This is his story. The tablets are real; the life around them is <span class="fic">our invention</span>, and the text always shows which is which.</p>
       <button id="go-voice">▶ Play, read aloud</button><button id="go" class="alt">▶ Play silently</button><button id="manual" class="alt">Read at my own pace</button>
       <div class="note">Read-aloud uses your browser's built-in voice. Pause any time with the button or the space bar.</div>
     </div></div>
@@ -237,128 +228,254 @@ figure.photo figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:va
 </div>
 <script>
 const PLACES = {
-  kn:   {n:"Knossos", s:"the palace and its town", ll:[25.1630,35.2980]},
-  an:   {n:"The cult centre", s:"Anetaki plot; position approximate", ll:[25.1598,35.3003]},
-  io:   {n:"Iouktas peak sanctuary", s:"about 800 m up", ll:[25.1442,35.2400]},
-  ar:   {n:"Archanes", s:"at the mountain's foot", ll:[25.1617,35.2366]},
-  her:  {n:"Heraklion", s:"today's city", ll:[25.135,35.338]},
-  ida:  {n:"Mount Ida", s:"Psiloritis, 2,456 m", ll:[24.769,35.227]},
-  ht:   {n:"Hagia Triada", s:"Kupanu's town", ll:[24.7915,35.0587]},
+  ht:   {n:"Hagia Triada", s:"villa & town", ll:[24.7929,35.0588]},
+  ph:   {n:"Phaistos", s:"palace", ll:[24.8137,35.0513]},
+  ko:   {n:"Kommos", s:"harbour", ll:[24.7603,35.0133]},
+  ga:   {n:"Kaudos", s:"today Gavdos", ll:[24.085,34.84], sea:1},
+  house:{n:"Kupanu's house", ll:[24.7835,35.0525], fic:1},
+  yard: {n:"Ma-di's pig yard", ll:[24.835,35.036], fic:1},
+  vines:{n:"Te-ki & Da-si's vines", ll:[24.805,35.075], fic:1},
+  squall:{n:"the squall", ll:[24.42,34.885], fic:1, sea:1},
 };
 const LABELS = [
-  {t:"Cretan Sea", ll:[25.2,35.62], sea:1}, {t:"Libyan Sea", ll:[24.9,34.75], sea:1}
+  {t:"Mt Ida", ll:[24.77,35.2]}, {t:"Mesara plain", ll:[24.9,35.04]},
+  {t:"Asterousia hills", ll:[25.02,34.985]}, {t:"Libyan Sea", ll:[24.45,34.93], sea:1},
+  {t:"Crete", ll:[25.2,35.32]}
 ];
 const PEOPLE = {
-  keeper:{n:"The Keeper", i:"K", cls:"k", tip:"invented: keeper of the rod", fic:1},
-  cup:{n:"The Cupbearer", i:"C", cls:"c", tip:"invented: carries the pouring vessel", fic:1},
-  steward:{n:"The Steward", i:"S", cls:"f", tip:"invented: keeps the accounts", fic:1},
+  kupanu:{n:"Kupanu", img:"kupanu", cls:"k", tip:"KU-PA₃-NU: 7 tablets, 8 mentions"},
+  madi:{n:"Ma-di", img:"madi", cls:"c", tip:"MA-DI: 6 documents"},
+  teki:{n:"Te-ki", img:"teki", cls:"c", tip:"TE-KI: HT 122a, HT 13"},
+  dasi:{n:"Da-si-*118", img:"dasi", cls:"c", tip:"DA-SI-*118: HT 122a, HT 13 and more"},
+  kupapa:{n:"Ku-pa₃-pa₃", img:"crew", cls:"c", tip:"on HT 88"},
+  kaju:{n:"Ka-ju", img:"crew", cls:"c", tip:"on HT 88"},
+  pajare:{n:"Pa-ja-re", img:"crew", cls:"c", tip:"on HT 88"},
+  samaro:{n:"Sa-ma-ro", img:"crew", cls:"c", tip:"on HT 88"},
+  datare:{n:"Da-ta-re", img:"crew", cls:"c", tip:"on HT 88"},
+  patane:{n:"Pa-ta-ne?", img:"patane", cls:"q", tip:"link to Kupanu rests on a disputed reading"},
+  pig:{n:"his pig", i:"🐖", cls:"f", tip:"invented", fic:1},
 };
-const CAST = {};
-const CASTNAME = {};
+// who "plays" each person: real paintings, invented casting
+const CAST = {
+  kupanu:{w:"a man carrying a model boat", src:"painted sarcophagus from Hagia Triada, c. 1400 BC", ph:"ArchaiOptix", lic:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Painting_on_limestone_sarcophagus_of_religious_rituals_from_Hagia_Triada_-_Heraklion_AM_-_03.jpg"},
+  teki:{w:"a man carrying a calf", src:"the same Hagia Triada sarcophagus", ph:"ArchaiOptix", lic:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Painting_on_limestone_sarcophagus_of_religious_rituals_from_Hagia_Triada_-_Heraklion_AM_-_03.jpg"},
+  dasi:{w:"another calf-bearer", src:"the same Hagia Triada sarcophagus", ph:"ArchaiOptix", lic:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Painting_on_limestone_sarcophagus_of_religious_rituals_from_Hagia_Triada_-_Heraklion_AM_-_03.jpg"},
+  madi:{w:"the woman called “La Parisienne”", src:"fresco from Knossos, c. 1450–1300 BC", ph:"Zde", lic:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:La_Parisienne,_small_fresco_from_Knossos,_1450-1300_BC.,_AMH,_145370.jpg"},
+  crew:{w:"the Fisherman", src:"fresco from Akrotiri, Thera, 17th c. BC", ph:"Zde", lic:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Fisherman_Fresco_from_Akrotiri,_17th_c_BC,_PMTh,_226353.jpg"},
+  patane:{w:"the “Prince of the Lilies”", src:"Knossos; a figure itself mostly rebuilt by modern restorers", ph:"Zde", lic:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Prince_of_the_Lilies,_Minoan_fresco_from_Knossos,_1550_BC,_AMH,_145372.jpg"},
+  ship:{w:"a ship", src:"Flotilla fresco, Akrotiri, Thera", ph:"", lic:"public domain", url:"https://commons.wikimedia.org/wiki/File:Museum_of_Prehistoric_Thera_big_ship_detail.jpg"},
+};
+
 const VIEWS = {
-  crete:[[23.4,34.75],[26.4,35.75]],
-  central:[[24.6,35.0],[25.45,35.42]],
-  knio:[[25.08,35.215],[25.22,35.32]],
-  kn_site:[[25.150,35.291],[25.175,35.306]],
-  io_site:[[25.136,35.234],[25.152,35.246]],
+  crete:[[23.5,34.72],[26.35,35.72]],
+  south:[[23.82,34.74],[25.05,35.24]],
+  mesara:[[24.715,34.985],[24.905,35.105]],
+  close:[[24.725,34.995],[24.875,35.095]],
+  ht_site:[[24.7835,35.0540],[24.8025,35.0640]],
+  ph_site:[[24.8040,35.0465],[24.8230,35.0565]],
+  ko_site:[[24.7505,35.0080],[24.7705,35.0185]],
+  ga_island:[[24.03,34.81],[24.15,34.885]],
 };
-const ROUTE=[[25.1630,35.2980],[25.1610,35.2850],[25.1585,35.2680],[25.1617,35.2480],[25.1560,35.2410],[25.1442,35.2400]];
+const SEA_ROUTE=[[24.7603,35.0133],[24.735,34.99],[24.62,34.93],[24.40,34.885],[24.20,34.868],[24.118,34.861]];
+const SEA_BACK=[[24.118,34.861],[24.26,34.89],[24.48,34.925],[24.66,34.965],[24.745,35.0],[24.7603,35.0133]];
+
+// tablet info; boxes come from boxes.json (SigLA coordinates)
 const TAB = {
-  sceptre:{n:"The ivory sceptre", s:"Knossos, the Ivory Repository", f:"a ring about 14 cm across on a handle about 13 cm long, written on every surface"},
-  IOZA2:{n:"IO Za 2", s:"Iouktas peak sanctuary", f:"a stone offering vessel; shown here in a standard font, not as a drawing of the stone"},
-  KNZA10:{n:"KN Za 10", s:"Knossos", f:"a stone vessel; shown here in a standard font, not as a drawing of the stone"},
+  "HT 117a":{s:"Scribe 9", f:"found in a house at Hagia Triada (Casa, room 9)"},
+  "HT 122a":{s:"Scribe 9", f:"found in the Casa del Lebete, Hagia Triada"},
+  "PH 31a":{s:"Phaistos (?)", f:"the only Kupanu tablet outside Hagia Triada; catalogued PH(?) 31, so even where it was found is uncertain"},
+  "HT 3":{s:"scribe unassigned", f:"found in the villa (Portico 11 / Room 13)"},
+  "HT 49a":{s:"scribe unassigned", f:"found in a villa magazine"},
+  "HT 118":{s:"Scribe 3", f:"found in a house at Hagia Triada (Casa, room 9)"},
+  "HT 1":{s:"Scribe 21", f:"found in the villa (Portico 11 / Room 13)"},
+  "HT 88":{s:"Scribe 7", f:"found in a house at Hagia Triada"},
+  "HT 13":{s:"Scribe 8", f:"found in a villa magazine"},
+  "HT 94b":{s:"Scribe 9", f:"found at Hagia Triada"},
 };
-const LAB = {};
+// labels for highlight boxes, per tablet, in boxes.json order. n = count label(s)
+const LAB = {
+  "HT 117a":[{t:"KI-RO · owed?"},{t:"KU-PA₃-NU ← him",n:"1"},{t:"KU-RO · total",n:"10"}],
+  "HT 122a":[{t:"DA-SI-*118",n:"2"},{t:"TE-KI",n:"2"},{t:"KU-PA₃-NU ← him",n:"1"},{t:"KU-PA₃-NU ← him again",n:"1"},{t:"KU-RO · total",n:"31"}],
+  "PH 31a":[{t:"MA-DI · 1"},{t:"KU-PA₃-NU ← him · 1"},{t:"pig sign"}],
+  "HT 118":[{t:"MA-DI",n:"15, KI 10"},{t:"KU-RO · total",n:"30, KI 15"},{t:"pig sign"}],
+  "HT 1":[{t:"KI-RO · owed?"},{t:"KU-PA₃-NU ← him",n:"○ = 100",n2:"+ 9"}],
+  "HT 88":[{t:"A-DU"},{t:"KI-RO · owed?"},{t:"KU-PA₃-PA₃",n:"1"},{t:"KA-JU",n:"1"},{t:"KU-PA₃-NU ← him",n:"1"},{t:"PA-JA-RE",n:"1"},{t:"SA-MA-RO",n:"1"},{t:"DA-TA-RE",n:"1"},{t:"KU-RO · total",n:"6"},{t:"man-sign · 20"}],
+  "HT 13":[{t:"KA-U-DE-TA"},{t:"TE-KI",n:"27½"},{t:"DA-SI-*118",n:"19"},{t:"KU-RO · total",n:"130½"},{t:"wine sign"}],
+  "HT 94b":[{t:"KI-RO · owed?"},{t:"PA-TA-NE",n:"1"},{t:"KU-RO · total",n:"5"}],
+  "HT 3":[{t:"MA-DI"},{t:"KU-PA₃-NU ← him",n:"3"},{t:"MA-DI"}],
+  "HT 49a":[{t:"KU-PA₃-NU ← him",n:"1"}],
+};
+
+// {{...}} marks invented text
+
+// Prose syntax: paragraphs separated by blank lines; {{…}} invented; [[m:TABLET#i|text]] a mark on a tablet
+// (i = index in boxes.json); [[c:id]] a portrait at the start of a paragraph.
 const SCENES = [
-{ id:"town", era:"Around 1600 BC · Knossos, Crete", t:"The town and the mountain",
-  view:"crete", zooms:[["knio",4200]], people:{}, pulse:["kn","io"], card:null,
-  prose:`Knossos was the greatest town on Bronze Age Crete, built around a palace a few miles in from the north coast. To its south stands a mountain, Iouktas, and on its summit the Minoans kept a sanctuary: one of the most important on the island, and probably the first of its kind. From the town you can see it every day. People still say its outline looks like the face of a god lying on his back.
+{ id:"seven", era:"Around 1500–1450 BC · southern Crete", t:"Seven times in clay",
+  view:"crete", people:{}, pulse:["ht","ph"], card:{name:true},
+  prose:`Some thirty-five centuries ago, on the southern edge of Crete, a man named Kupanu was written down again and again. [[m:HT 117a#1|His name]] survives as three small signs pressed into clay, which we read as KU, PA₃ and NU.
 
-This is the story of a festival. It is told from two real things: a list carved on an ivory rod, kept in a shrine room in the town, and words carved on stone at the top of the mountain. Nothing in the record says the two were ever used on the same day. That part is ours.
+The people who wrote it were not poets or historians. They were scribes keeping accounts for the great houses of the Mesara plain: who had brought in what, who had been given what, and what was still owed, and to whom. Their script is the one we now call Linear A. We can sound out most of its signs, because a later script, Linear B, borrowed them for writing Greek. The language behind Linear A, though, nobody can yet understand.
 
-{{We follow three people we have imagined: the woman who kept the rod, the young man who carried the pouring vessel, and the steward who paid for it all.}}`,
-  pops:[{at:"io",d:5200,t:"Iouktas",h:"The peak sanctuary, on the summit ridge south of Knossos."}]},
+[[p:ht_ruins]]So everything we know about Kupanu comes from lists. There are seven of them: six from the villa and town of Hagia Triada, and one from the palace at Phaistos, a short walk along the ridge. Few people in the whole script turn up more often.
 
-{ id:"room", era:"Knossos · the city's cult centre", t:"The pit in the corner",
-  view:"kn_site", people:{keeper:"an"}, pulse:["an"], card:{tabs:["sceptre"]},
-  prose:`Under the modern village beside the palace, a rescue excavation on a plot called Anetaki found what the excavators describe as the religious centre of the city of Knossos, a place of worship from the time of the first palaces until long after the Romans came.
+[[p:ph_palace]]{{He would not have thought of it as fame. To him a list was simply how the big house remembered its people.}} What follows is our attempt to imagine the life around those lists. Where the story rests on the clay, the text is plain. Where we have filled the gaps, it is marked.`,
+  clay:`<span class="tr">KU-PA₃-NU</span> appears on seven Linear A tablets, eight times in all: six tablets from Hagia Triada and one from Phaistos. The sound values come from the matching Linear B signs; what the name meant is unknown.`,
+  pops:[{at:"ht",d:900,t:"Found here",h:"6 tablets naming Kupanu"},{at:"ph",d:1700,t:"Found here",h:"1 tablet naming Kupanu"}]},
 
-In one room of a building from the palace period, someone had cut a pit into the soft rock in the corner and built it up with thin walls. In it were pottery, a banded marble bowl in two pieces, six bronze hinges, a bronze blade made as an offering, and, broken into fragments, [[m:sceptre#0|a ring of ivory]] and [[m:sceptre#1|its handle]].
+{ id:"counted", era:"Hagia Triada", t:"Counted",
+  view:"close", zooms:[["ht_site",3200]], people:{kupanu:"house"}, pulse:["ht"], card:{tabs:["HT 117a","HT 49a"]},
+  prose:`[[c:kupanu]]{{Kupanu lived in a small house below the villa at Hagia Triada, close enough to hear the storerooms being unbarred each morning and the scrape of heavy jars across stone floors. He had a hearth, a bench, a few good pots, and the modest standing of a man the record-keepers knew by name.}}
 
-Mended, the ring is about fourteen centimetres across, cut from a slice of elephant tusk, and the handle is about thirteen centimetres long. No elephants lived on Bronze Age Crete; the ivory came from across the sea. Every surface is written on, about 119 signs in all, the longest Linear A inscription ever found. The excavators call it a sceptre.
+One day a scribe sat down with a fresh slab of clay. Modern scholars call him Scribe 9, because his handwriting can be recognised across many tablets. At the top he wrote [[m:HT 117a#0|KI-RO]], a word that heads short lists of what was still outstanding. Scholars read it as "owed", but nothing on the tablets says which way the debt ran: whether these people owed the house, or the house owed them. This story takes one side, and the switch above lets you hear the other. Beneath the heading he wrote ten names, and beside each name a single upright stroke.
 
-{{In our telling it belongs to the Keeper. She takes it out of the pit once a year, for the festival, and she is the only one who knows the whole of it.}}`,
-  clay:`An ivory ring (outer diameter about 13.5 to 14 cm) and handle (about 13 cm), from the "Ivory Repository", a pit in the northwest corner of Room 1 of a Neopalatial building on the Anetaki plot. About 119 signs on the ring, about 84 of them preserved. Published by A. Kanta, D. Nakassis, T. Palaima and M. Perna (2024).`,
-  pops:[{at:"an",d:2400,t:"The Ivory Repository",h:"A pit cut into the rock in the corner of Room 1."}]},
+[[m:HT 117a#1|Kupanu's name was one of the ten, with its single stroke]]. At the bottom the scribe added them up: [[m:HT 117a#2|KU-RO, "total", 10]]. <<Ten people, each of whom the house still owed one of something.||Ten people, each of whom owed one of something.>>
 
-{ id:"ring", era:"The festival · the shrine room", t:"Reading the ring",
-  view:"kn_site", people:{keeper:"an",cup:"an",steward:"an"}, pulse:["an"], card:{tabs:["sceptre"]},
-  prose:`The ring is divided into small framed panels, and its signs run on without the little marks Linear A scribes usually put between words. On one face are twelve four-legged animals, each in its own panel, all facing the same way, with about eighteen signs and at least ten vessels among them, including a rhyton, a vessel for pouring, and a tripod.
+<<{{What the something was, the tablet does not say, and nobody in the room would have needed it to. It might have been a jar of oil, a measure of grain, or a day's wages for work in the villa's fields. One unit owed to a man is easy for a big house to forget, which is exactly why someone wrote it down.}}||{{What the something was, the tablet does not say, and nobody in the room would have needed it to. It might have been a jar of oil, a measure of grain, or a day's work in the villa's fields. For a man in Kupanu's position, owing one of anything was an ordinary part of life.}}>>
 
-On the next face come six groups of signs and then the signs for grain and for olives. On the third, five signs for cloth, told apart by how many fringes each one has. On the fourth, the sign for hides. The ring has no numbers at all.
+It was not the only time. On another tablet, [[m:HT 49a#0|HT 49a, his name appears again with a single unit]], the last part of it running onto the next line where the scribe ran out of room.`,
+  clay:`<b>HT 117a</b>, Scribe 9: <span class="tr">KI-RO</span>, ten names at 1 each, <span class="tr">KU-RO 10</span>. <b>HT 49a</b>: <span class="tr">KU-PA₃-NU 1</span>.`,
+  pops:[{at:"house",d:1200,fic:1,t:"Invented",h:"His house. Nobody knows where Kupanu lived."}]},
 
-Nobody can read the words. But [[m:sceptre#0|the things on the ring]] are clear: twelve animals, the vessels to pour with, grain, olives, cloth and hides. The excavators suggest it lists what a ceremony needed, perhaps a feast, and was meant to help someone remember it, the way some Hittite ritual texts did.
+{ id:"twice", era:"Hagia Triada", t:"Kupanu, twice",
+  view:"close", people:{kupanu:"ht",teki:"vines",dasi:"vines"}, pulse:["ht"], card:{tabs:["HT 122a"]},
+  prose:`Scribe 9 wrote another list, a long one, about thirty units in all. Partway down, [[m:HT 122a#2|Kupanu appears with one unit]]. Further on, [[m:HT 122a#3|he appears again, with one more]].
 
-{{The Keeper does not need to read it. She knows it by heart: twelve animals, ten vessels, the grain, the oil, five cloths, the hides. She runs her thumb around the ring the way you check a shopping list you have already memorised.}}`,
-  clay:`Ring, face A: 12 quadrupeds facing left, each in its own panel, about 18 signs and at least ten vessels, a rhyton and a tripod among them. Face B: six sign groups, then the signs for grain and olives. Face C: at least nine sign groups and five cloth signs, distinguished by their fringes. Face D: about nine signs, with the sign for hides. No numerals on the ring.`},
+[[p:ht_view]]{{Perhaps there were two men called Kupanu in a town that small; names repeat. <<Perhaps one man was owed on two separate accounts.||Perhaps one man owed on two separate accounts.>> The scribe saw no need to explain. Whatever told the two entries apart was obvious to everyone in the room that day, and has been lost to everyone since.}}
 
-{ id:"handle", era:"The festival · the shrine room", t:"What it cost",
-  view:"kn_site", people:{steward:"an"}, pulse:["an"], card:{tabs:["sceptre"]},
-  prose:`[[m:sceptre#1|The handle]] is different. Its signs are smaller, and it is an account: numbers and fractions, vessels, a hide, and the signs for a boar and probably a pig. Where the ring seems to say what the ceremony needs, the handle seems to say how much of it there was.
+[[c:teki]]Two other names on the same list are worth remembering: [[m:HT 122a#1|Te-ki]] and [[m:HT 122a#0|Da-si-*118]], with two units each. The last sign of Da-si's name is one no one today knows how to pronounce, so scholars give it a number instead.
 
-That makes the rod an odd and lovely object: a sacred thing, held up in a shrine, with its bill written on the handle.
+[[c:dasi]]{{In our telling, Te-ki and Da-si kept vines on the slope above the villa, and Kupanu worked their harvest each autumn, carrying baskets down to the treading floor.}} We give them that trade for a reason: the two of them turn up again later, side by side, on a list of wine.`,
+  clay:`<b>HT 122a</b>, Scribe 9, from the Casa del Lebete: <span class="tr">KU-PA₃-NU 1</span> twice, <span class="tr">TE-KI 2</span>, <span class="tr">DA-SI-*118 2</span>, total 31. Whether the two Kupanus are one man is unknown.`,
+  pops:[{at:"vines",d:1300,fic:1,t:"Invented",h:"Their vines. The wine tablet is real; where they grew it isn't recorded."}]},
 
-{{The Steward reads the handle and frowns, as stewards do. Twelve animals is a great many animals. The boar alone took three men and two days to bring down from the hills, and he has written that down too, somewhere, in a hand nobody else can read.}}`,
-  clay:`Handle: an accounting text with numerals and fractions. One face has two vessel signs and the signs numbered *180 and *181; another the sign for hides; another the signs for a boar and probably a pig; the last two vessels, units and six different fraction signs.`},
+{ id:"pig", era:"Hagia Triada → Phaistos", t:"A pig and a ram",
+  view:"mesara", people:{kupanu:"ph",pig:"ph",madi:"ph"}, pulse:["ph"], walk:[["house","ph"]], movers:["🐖"], zooms:[["ph_site",5000]],
+  card:{tabs:["PH 31a","HT 3"]},
+  prose:`[[c:madi]]<<{{Across the plain lived Ma-di, who raised animals for the great houses. When the palace at Phaistos settled part of what it owed in livestock, Kupanu and Ma-di walked up the ridge together to collect. Kupanu had no animals of his own, and a man with no pig has a long winter ahead of him. They came back down, she driving a ram, he leading a single pig on a rope and talking to it the whole way.}}||{{Across the plain lived Ma-di, who raised animals for the great houses. When the season came for deliveries to the palace, Kupanu and Ma-di walked up the ridge to Phaistos together: he leading a single pig on a rope, she driving a ram.}}>>
 
-{ id:"climb", era:"The festival · before dawn", t:"Up the mountain",
-  view:"knio", people:{keeper:"kn",cup:"kn",steward:"kn"}, route:true, pulse:["kn","io"], card:null,
-  prose:`From Knossos the mountain is a walk of a few hours: south up the valley, past the town at Archanes at its foot, then up to the summit ridge, about eight hundred metres above the sea.
+[[p:ph_courts]]Phaistos was the grandest building in the south of the island, a palace of courtyards and broad stairways looking out over the whole Mesara plain. A scribe there wrote the two animals down, one after the other: first [[m:PH 31a#0|Ma-di, beside the sign for a ram, one]]; then [[m:PH 31a#1|Kupanu]], beside [[m:PH 31a#2|the sign for a pig]], one.
 
-Mountaintop sanctuaries like this one are found all over Crete. People climbed to them with offerings. At Iouktas the finds include clay figures of people and animals, stone horns, stone altars and bronze double axes.
+We can name the animals because Linear B uses the same pictures for sheep and pigs, with small extra strokes to mark a male. The tablet does not say whether the animals were coming in or going out. Linear B has lists of people bringing pigs to palace feasts, which would point to delivery; a gift or a payment fits the clay just as well.
 
-{{The procession leaves before dawn. The animals go first. The Cupbearer carries the rhyton in both hands and does not look anywhere but at his feet. The Keeper walks with the rod wrapped in cloth: it is too precious to carry bare, and she will not lift it until the top.}}`,
-  pops:[{at:"ar",d:3600,t:"Archanes",h:"A Minoan town at the foot of Iouktas."},{at:"io",d:6800,t:"The summit",h:"The sanctuary sits on the highest point of the ridge."}]},
+{{It is the only time we know of that Kupanu's name was written in the palace itself rather than at home. We like to think he walked <<home with his pig||back>> a little taller.}}
 
-{ id:"summit", era:"Iouktas · the summit", t:"The words on the stone",
-  view:"io_site", people:{keeper:"io",cup:"io",steward:"io"}, pulse:["io"], card:{tabs:["IOZA2"]},
-  prose:`Among the offerings left on Iouktas were stone vessels and offering tables, and on some of them people carved words in Linear A. Sixteen inscriptions are known from the mountain. Most are broken. Put together, they keep returning to the same run of words, which scholars call the libation formula, because it turns up on vessels used for pouring.
+The two of them appear together on one more tablet, HT 3, from the villa at Hagia Triada, where [[m:HT 3#1|Kupanu has three units]] and [[m:HT 3#0|Ma-di is listed near him]].`,
+  clay:`<b>PH 31a</b>: <span class="tr">MA-DI</span> with a ram, 1; <span class="tr">KU-PA₃-NU</span> with a pig, 1. <b>HT 3</b>: <span class="tr">KU-PA₃-NU 3</span>, <span class="tr">MA-DI 2</span>. Animal readings follow Linear B.`,
+  pops:[{at:"ph",d:4200,t:"PH 31a",h:"Ma-di: ram 1 · Kupanu: pig 1"}]},
 
-The fullest is IO Za 2: [[m:IOZA2#0|a-ta-i-*301-wa-ja]], [[m:IOZA2#1|ja-di-ki-tu]], [[m:IOZA2#2|ja-sa-sa-ra-me]], [[m:IOZA2#3|u-na-ka-na-si]], [[m:IOZA2#4|i-pi-na-ma]], [[m:IOZA2#5|si-ru-te]], and then [[m:IOZA2#6|ta-na-ra-te-u-ti-nu]] and [[m:IOZA2#7|i-da]], where the stone breaks off.
+{ id:"madi", era:"The Mesara plain", t:"<<Ma-di's unpaid pigs||Ma-di's missing pigs>>",
+  view:"mesara", people:{madi:"yard",kupanu:"house",pig:"house"}, pulse:[], card:{tabs:["HT 118"]},
+  prose:`Ma-di appears on six documents, more than anyone else who shares a tablet with Kupanu. {{The scribes seem to have dealt with her often, and in our story she kept count of her own animals more carefully than most scribes kept count of anything.}}
 
-No one can translate it. But it is plainly a formula: the same words, in the same order, carved by different hands at different shrines, the way the opening words of a prayer stay the same in every church. The word ja-sa-sa-ra-me, with small differences of spelling, is on 13 objects from seven different places. Many scholars take it for the name of a goddess, though nobody knows which. And some have heard in that last word, i-da, the name of Ida, the great mountain on the western skyline.
+One account, in a different hand that scholars call Scribe 3, deals with [[m:HT 118#2|pigs]]. Beside [[m:HT 118#0|Ma-di's name it records 15, and next to that, 10 marked KI]]. KI is usually taken as a short form of KI-RO, so the 10 is the part still owed. <<In our telling, the house had taken fifteen pigs from her and still owed her for ten.||In this telling, she owed fifteen and ten were still to come.>> At the bottom, [[m:HT 118#1|the total reads 30, with 15 KI]].
 
-{{The Keeper lifts the rod at last. The Cupbearer pours. Someone says the words aloud, the way they have been said on this mountain for longer than anyone can remember, and nobody there thinks of them as a puzzle. They are simply the right words.}}`,
-  clay:`IO Za 2, a stone vessel from the Iouktas peak sanctuary: A-TA-I-*301-WA-JA · JA-DI-KI-TU · JA-SA-SA-RA-[ME] · [U-NA-KA-NA]-SI · I-PI-NA-MA · SI-RU-TE · TA-NA-RA-TE-U-TI-NU · I-DA-[ . Square brackets are signs restored by editors. Counts here (16 Iouktas inscriptions; the name on 13 objects at 7 sites) are ours, from a digital compilation of the Linear A corpus.`,
-  pops:[{at:"ida",d:5600,t:"Mount Ida",h:"Crete's highest mountain, on the western skyline."}]},
+<<{{Ten pigs delivered and not yet paid for. Ma-di kept count better than the scribes did, and she went up to the villa more than once to say so. The second time Kupanu went with her, mostly to stand behind her and look reasonable. It did not get her paid any sooner, but it got her written down, and the record is how we know.}}||{{Ten pigs she had owed and could not supply. In a place that small, people talked. Kupanu, the one man on the plain known to have walked a pig to the palace that season, was asked about it more than once. He had nothing to do with it. Ma-di knew that, and said so, and that ended the matter.}}>>
 
-{ id:"town2", era:"Knossos · after the festival", t:"The same name in the town",
-  view:"knio", zooms:[["kn_site",3000]], people:{keeper:"an"}, pulse:["kn"], card:{tabs:["KNZA10"]},
-  prose:`The same name turns up in Knossos itself. A stone vessel from the town, KN Za 10, carries [[m:KNZA10#1|ja-sa-sa-ra-ma]], ending in -ma instead of -me. Whoever was named on the mountain was named in the town as well.
+[[p:ph_plain]]<<The tablet does not tell us whether Ma-di was ever paid. All the clay keeps is the gap.||The tablet does not tell us why Ma-di fell short. Pigs sicken, litters fail, and in a hard winter animals are eaten. All the clay keeps is the gap.>>`,
+  clay:`<b>HT 118</b>, Scribe 3: <span class="tr">MA-DI 15</span>, <span class="tr">KI 10</span>; total <span class="tr">KU-RO 30</span>, <span class="tr">KI 15</span>. Ma-di's sex isn't known; making her a woman is our choice.`,
+  pops:[{at:"yard",d:1000,fic:1,t:"Invented",h:"Ma-di's yard. Her pigs are on the clay; her address isn't."}]},
 
-That is as close as the record comes to joining the rod and the mountain: the same name, perhaps the same goddess, in both places. It is not the same object, or the same day, or the same people. Nothing on the rod has been read as her name.
+{ id:"big", era:"Hagia Triada", t:"The big number",
+  view:"ht_site", people:{kupanu:"ht"}, pulse:["ht"], card:{tabs:["HT 1"]},
+  prose:`Then came a much larger figure. On the tablet now numbered HT 1, a scribe known as Scribe 21 wrote a heading that included [[m:HT 1#0|KI-RO]], and under it four names, each with a big number beside it.
 
-{{Back in the shrine room, the Keeper wraps the rod and lays it in the pit. Next year she will run her thumb around it again: twelve animals, ten vessels, the grain, the oil, five cloths, the hides.}}`,
-  clay:`KN Za 10, a stone vessel from Knossos (LM IA): ]TA-NU-MU-TI · JA-SA-SA-RA-MA · NA · DA-WA-[?]-DU-WA-TO · I-JA[ .`},
+The others were Zu-su with 70, Di-di-za-ke with 52 and A-ra-na-re with 105. [[m:HT 1#1|Kupanu's entry was 109]]: a small circle, which stands for a hundred, and then nine short strokes spilling onto the line below.
 
-{ id:"found", era:"Today", t:"What was left",
-  view:"central", people:{}, pulse:["kn","io","ht"], card:null,
-  prose:`The rod was found in pieces, and put back together by conservators. The excavators published it in 2024. It may change how Linear A is read: almost everything else in the script is accounts on clay, and this is something else, written slowly and carefully on a precious object for a ceremony.
+No sign for a commodity survives beside these names, so we do not know what was being counted. <<In our reading, the house owed Kupanu a hundred and nine of something, the biggest of the four debts on the tablet.||If KI-RO means what it usually seems to, Kupanu owed a hundred and nine of something.>>
 
-On the mountain, the sanctuary's remains are still on the highest point of the ridge, inside a fence. Across the island at Hagia Triada, some generations later, Kupanu's tablets would be written in the same script, by scribes who may never have climbed Iouktas. Two worlds on one island: one counting, one praying, and both in Linear A.
+<<{{Grain, perhaps, or oil, or days of work not yet paid for. Whatever it was, it was a great deal of trust for a house to run up with one man, and a sign that he had done a great deal for it. But a debt is a fine thing to be owed and a poor thing to eat. In our story, this is the tablet that sent him looking for work that paid on the day.}}||{{Grain, perhaps, or figs, or days of labour. Whatever it was, it was a great deal more than one stroke, and more than a man with a small house and one pig could easily repay. In our story, this is the tablet that sent him looking for work.}}>>`,
+  clay:`<b>HT 1</b>, Scribe 21: heading with <span class="tr">KI-RO</span>; <span class="tr">ZU-SU 70</span>, <span class="tr">DI-DI-ZA-KE 52</span>, <span class="tr">KU-PA₃-NU 109</span>, <span class="tr">A-RA-NA-RE 105</span>. No commodity sign survives for these entries.`,
+  pops:[{at:"ht",d:1400,t:"HT 1",h:"Kupanu 109 · A-ra-na-re 105 · Zu-su 70 · Di-di-za-ke 52"}]},
 
-{{The Keeper's name is not on the rod, as far as anyone can tell. But somebody's thumb wore the ivory smooth.}}`,
-  pops:[{at:"ht",d:3000,t:"Hagia Triada",h:"Kupanu's town, on the other side of Crete's mountains."}]},
+{ id:"crew", era:"Hagia Triada → Kommos", t:"<<Six men owed one share each||Six men who owed one each>>",
+  view:"mesara", people:{kupanu:"ko",kupapa:"ko",kaju:"ko",pajare:"ko",samaro:"ko",datare:"ko"}, pulse:["ko"],
+  walk:[["house","ko"]], movers:["🚶"], zooms:[["ko_site",5000]], card:{tabs:["HT 88"]},
+  prose:`[[p:ko_above]]<<{{Being owed a hundred and nine of something does not fill a pot. So Kupanu walked down from Hagia Triada to the harbour at Kommos, where the boats of the south coast were drawn up on the sand, and signed on with a crew for a share of whatever the voyage brought home.}}||{{A man who owed a hundred and nine of anything could not afford to stay at home. So Kupanu walked down from Hagia Triada to the harbour at Kommos, where the boats of the south coast were drawn up on the sand, and asked for a place on a crew.}}>>
 
-{ id:"ledger", era:"How this was put together", t:"What's real, what's ours",
-  view:"knio", people:{}, pulse:["kn","io"], card:null, ledger:true,
-  prose:`Everything in plain text comes from the excavation reports and the published readings. Everything in dotted purple is ours. Below is the full account, and what the story quietly assumes.`},
+The tablet behind this part of the story is HT 88, written by Scribe 7. It opens with the word [[m:HT 88#0|A-DU]], followed by [[m:HT 88#9|a sign for a man, with the number 20]]: twenty men, or twenty workers of some kind. Two more entries follow, and then [[m:HT 88#1|KI-RO]] once more, with six names under it, <<each owed one||each of whom owed one>>.
+
+They were [[m:HT 88#2|Ku-pa₃-pa₃]], [[m:HT 88#3|Ka-ju]], [[m:HT 88#4|Kupanu]], [[m:HT 88#5|Pa-ja-re]], [[m:HT 88#6|Sa-ma-ro]] and [[m:HT 88#7|Da-ta-re]]. At the bottom, [[m:HT 88#8|the total: six]].
+
+[[c:crew]]Nothing on the tablet mentions boats or the sea. {{That part is ours. In our telling <<the six were owed one share each for the same voyage, because they had pulled oars on the same boat.||the six owed their single units together because they worked together, pulling oars on the same boat.>> Ku-pa₃-pa₃ and Kupanu, whose names differ by a single sign, were forever being called by each other's.}}`,
+  clay:`<b>HT 88</b>, Scribe 7: <span class="tr">A-DU</span>, man-sign 20, <span class="tr">RE-ZA 6</span>, <span class="tr">KI-KI-NA 7</span>; <span class="tr">KI-RO</span>, six names at 1 each, <span class="tr">KU-RO 6</span>. What the twenty men were for is unknown.`,
+  pops:[{at:"ko",d:3800,fic:1,t:"Invented",h:"The crew at Kommos. The six names are real; the boat is ours."},{at:"ko",d:8200,life:8000,t:"Kommos from above, today",h:`The harbour buildings behind the beach.<img src="sites/ko_above2.jpg" alt="">`}]},
+
+{ id:"voyage", era:"Kommos → Kaudos", t:"Wine from Kaudos",
+  view:"south", people:{kupanu:"ga",teki:"ga",dasi:"ga"}, pulse:["ga"], sail:SEA_ROUTE, movers:["⛵"], storm:1, shipPop:1, zooms:[["ga_island",7400]],
+  card:{tabs:["HT 13"]},
+  prose:`{{The crew's first long run took them south, out of sight of Crete, across the Libyan Sea toward the small island of Kaudos. With a steady wind it was a long day's sailing and rowing. Halfway across, a squall came up out of the west. They took in the sail, bailed, and held their course, and by evening they could see the island's low cliffs.}}
+
+[[p:ga_sarakiniko]]{{Kupanu had never been so far from home. Te-ki and Da-si, who had gone ahead to trade, were waiting on the beach with jars.}}
+
+The list that follows is real. It is HT 13, written by Scribe 8 and found in a storeroom of the villa. It begins with the word [[m:HT 13#0|KA-U-DE-TA]] and [[m:HT 13#4|the sign for wine]], then names six people with amounts: Re-za 5½, Te-tu 56, [[m:HT 13#1|Te-ki 27½]], Ku-zu-ni 18, [[m:HT 13#2|Da-si-*118 19]] and I-du-ne-si 5.
+
+Te-ki and Da-si-*118 are the same two names that stood beside Kupanu on HT 122a. We cannot prove they are the same people, but the pairing is hard to ignore.
+
+Reading KA-U-DE-TA as "of Kaudos" is our own guess, not an accepted reading. The voyage is invented to carry it.`,
+  clay:`<b>HT 13</b>, Scribe 8, villa storeroom: <span class="tr">KA-U-DE-TA</span>, wine; <span class="tr">RE-ZA 5½, TE-TU 56, TE-KI 27½, KU-ZU-NI 18, DA-SI-*118 19, I-DU-NE-SI 5</span>.`,
+  pops:[{at:"ga",d:9600,fic:1,t:"Our guess",h:"Kaudos (Gavdos), about 65 km from Kommos. Linking it to KA-U-DE-TA is unproven."}]},
+
+{ id:"half", era:"Kaudos → Hagia Triada", t:"The missing half",
+  view:"south", people:{kupanu:"ko",teki:"vines",dasi:"vines"}, pulse:["ko"], sail:SEA_BACK, movers:["⛵"], zooms:[["ko_site",7400]],
+  card:{tabs:["HT 13"]},
+  prose:`{{The jars came back across the sea and up the track to the villa's storerooms, where a scribe checked them in.}} At the bottom of the wine list he wrote [[m:HT 13#3|the total: 130½]].
+
+[[p:ko_ruins]]But the six entries add up to 131. Five and a half, fifty-six, twenty-seven and a half, eighteen, nineteen and five make 131.
+
+Slips like this turn up now and then in Linear A totals, and other researchers have catalogued them. Usually the error is in the scribe's arithmetic, not in the world.
+
+{{Still, it is pleasant to imagine the other explanation: half a measure of wine lost somewhere between a beach on Kaudos and a storeroom at Hagia Triada. A jar that seeped, a thirsty crew, a long evening at Kommos after a hard crossing.}} The tablet cannot say which. It records only what someone believed had arrived.`,
+  clay:`5½ + 56 + 27½ + 18 + 19 + 5 = 131; the tablet's <span class="tr">KU-RO</span> reads 130½. Errors in Linear A totals are catalogued by Montecchi (2010).`,
+  pops:[{at:"ht",d:3800,t:"HT 13",h:"Sum of entries 131 · total written 130½"}]},
+
+{ id:"patane", era:"Hagia Triada", t:"A friend who may not exist",
+  view:"close", people:{kupanu:"house",patane:"house"}, pulse:[], card:{tabs:["HT 94b"]},
+  prose:`[[c:patane]]{{Back home there was a new face by Kupanu's fire in the evenings: Pa-ta-ne, a sailor from the crew, with a good store of stories and <<a share of his own still owed to him||some debts of his own>>.}}
+
+Pa-ta-ne is real, in the sense that his name is on the clay. On HT 94b, Scribe 9 once again wrote [[m:HT 94b#0|KI-RO]], and under it five names, <<each owed one||each of whom owed one>>. [[m:HT 94b#1|Pa-ta-ne is one of them]]. [[m:HT 94b#2|The total is five]].
+
+For a while we believed Pa-ta-ne also appeared beside Kupanu on HT 122a, which would have tied the two men together. Then we checked that tablet against the careful modern drawings of the SigLA project, which read the name there as pa-ri-ne. One sign makes the difference.
+
+{{So Pa-ta-ne may belong to another story altogether. We have left him at the edge of this one with a dashed outline, the way a restorer marks the parts of a painting they have had to guess.}}`,
+  clay:`<b>HT 94b</b>, Scribe 9: <span class="tr">KI-RO TU-MA</span>; <span class="tr">PA-TA-NE, DE-DI, KE-KI-RU, SA-RU</span> at 1 each; <span class="tr">KU-RO 5</span>. Kupanu isn't on this tablet.`,
+  pops:[{at:"house",d:1500,t:"Disputed",h:"PA-TA-NE (one reading) or PA-RI-NE (SigLA) on HT 122a"}]},
+
+{ id:"fire", era:"Around 1450 BC", t:"The fire",
+  view:"ht_site", people:{}, pulse:[], fire:"ht", card:null,
+  prose:`Around 1450 BC, Hagia Triada burned. It was not alone: many sites across Crete were destroyed at about the same time, at the end of the period archaeologists call Late Minoan IB.
+
+[[p:ht_houses]]The fire went through the villa and the houses of the town. Roofs fell in, and storerooms collapsed onto their jars.
+
+Linear A tablets were never meant to last. They were made of unbaked clay, dried in the sun, written for a season's accounts and then smoothed over or thrown away. The fire baked them as hard as pottery, and that is the only reason they survive. About 150 came from Hagia Triada, more than from any other site.
+
+<<{{The fire also burned whatever the house still owed, along with the house. We do not know whether Kupanu got out, or whether he was ever paid. We like to think he was down at the harbour that night, still owed something by somebody, watching the glow on the hills and not knowing that it was the thing that would keep his name, in the only form the palace ever needed: what it owed him.}}||{{We do not know whether Kupanu got out, or whether he was even alive by then. We like to think he was down at the harbour that night, still owing somebody something, watching the glow on the hills and not knowing that it was the thing that would keep his name, in the only form the palace ever needed: what he owed.}}>>`,
+  clay:`Hagia Triada was destroyed by fire at the end of Late Minoan IB, around 1450 BC. The destruction fired the sun-dried tablets, which is why roughly 150 survive there.`,
+  pops:[{at:"ht",d:1500,t:"Around 1450 BC",h:"Fire. The tablets survive because they burned."}]},
+
+{ id:"ledger", era:"What's real", t:"The ledger",
+  view:"mesara", people:{kupanu:"house",madi:"yard",teki:"vines",dasi:"vines"}, pulse:["ht","ph"], card:null, ledger:true,
+  prose:`That is all the clay holds of Kupanu: a name in three signs, written eight times, and a handful of numbers. Here is every time a scribe drew him.`,
+  clay:null, pops:[]},
 ];
-const SAT=[["sat/sat_z9.jpg",21.0,33.2,29.0,37.2],["sat/sat_z12.jpg",24.95,35.15,25.35,35.40],["sat/sat_z14.jpg",25.10,35.22,25.20,35.315],["sat/sat_z15_kn.jpg",25.150,35.289,25.176,35.307],["sat/sat_z16_io.jpg",25.135,35.233,25.153,35.247]];
-const PHOTO={};
-const PHOTOCREDIT="";
-const PLACEPHOTO={};
+const CASTNAME={kupanu:"Kupanu",teki:"Te-ki",dasi:"Da-si-*118",madi:"Ma-di",crew:"The crew",patane:"Pa-ta-ne"};
 
+const SAT=[["sat/sat_z9.jpg",21.0,33.2,29.0,37.2],["sat/sat_z11.jpg",23.7,34.7,25.2,35.35],["sat/sat_z14.jpg",24.69,34.975,24.93,35.115],["sat/sat_z15_ga.jpg",24.02,34.80,24.16,34.89],["sat/sat_z16_ht.jpg",24.770,35.040,24.830,35.072],["sat/sat_z16_ko.jpg",24.745,35.000,24.775,35.025]];
+const PHOTO={
+  ht_ruins:{t:"Hagia Triada today",c:"Excavated walls of the villa and town where six of Kupanu's tablets were found."},
+  ht_houses:{t:"Hagia Triada today",c:"Big cut-stone blocks, with modern roofs sheltering the excavated rooms."},
+  ht_view:{t:"From Hagia Triada",c:"Looking out from the site toward the Libyan Sea."},
+  ph_palace:{t:"Phaistos today",c:"The palace's great stairway and courts, with the Mesara plain spread out below."},
+  ph_courts:{t:"Phaistos today",c:"The palace ruins on their ridge above the plain."},
+  ph_plain:{t:"The Mesara plain",c:"Seen from the hill of Phaistos: the farmland the palace and villa lived on."},
+  ko_above:{t:"Kommos today",c:"The harbour town from the hill above: excavated buildings just behind the beach.",cr:"Photo: Jebulon, CC0, Wikimedia Commons"},
+  ko_above2:{t:"Kommos today",c:"The excavated harbour buildings between the scrub and the sea.",cr:"Photo: C messier, CC BY-SA 4.0, Wikimedia Commons"},
+  ko_ruins:{t:"Kommos today",c:"Big cut-stone walls of the harbour buildings, with the sea behind.",cr:"Photo: Zde, CC BY-SA 4.0, Wikimedia Commons"},
+  ga_beach:{t:"Gavdos today",c:"One of the island's sandy beaches, facing the open sea.",cr:"Photo: Artemis Katsadoura, CC BY-SA 4.0, Wikimedia Commons"},
+  ga_sarakiniko:{t:"Gavdos today",c:"Sarakiniko beach at dusk, on the island's north-east side.",cr:"Photo: Varvac, CC BY-SA 4.0, Wikimedia Commons"},
+};
+const PHOTOCREDIT="Photo: Jonashtand, CC BY-SA 4.0, Wikimedia Commons";
+const PLACEPHOTO={ht:"ht_ruins",ph:"ph_palace",ko:"ko_above",ga:"ga_beach"};
 // ---------- engine ----------
 const svg=d3.select("#map"), overlay=document.getElementById("overlay"), wrap=document.getElementById("mapwrap");
 const gRoot=svg.append("g"), gLand=gRoot.append("g"), gRoute=gRoot.append("g");
@@ -395,10 +512,9 @@ function setup(){
 }
 window.addEventListener("resize",()=>{ if(!land)return; setup(); if(cur>=0){ applyView(SCENES[cur],0); gRoute.selectAll("path").each(function(){d3.select(this).attr("d",line(d3.select(this).datum()));}); } });
 
-function cardW(){ const W=wrap.clientWidth; return (!isMobile()&&card.classList.contains("show")&&!card.classList.contains("wide"))?Math.min(400,W*.44)+24:0; }
-function cardH(){ return (!isMobile()&&card.classList.contains("show")&&card.classList.contains("wide"))?wrap.clientHeight*.46+24:0; }
+function cardW(){ const W=wrap.clientWidth; return (!isMobile()&&card.classList.contains("show"))?Math.min(400,W*.44)+24:0; }
 function viewTransform(v){
-  const W=wrap.clientWidth,H=wrap.clientHeight-cardH(), cw=cardW();
+  const W=wrap.clientWidth,H=wrap.clientHeight, cw=cardW();
   const a=proj(VIEWS[v][0]),b=proj(VIEWS[v][1]);
   const dx=Math.abs(b[0]-a[0]),dy=Math.abs(b[1]-a[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
   const aw=W-cw, k=Math.min(aw/dx,H/dy)*0.92;
@@ -417,7 +533,7 @@ const P=ll=>curT.apply(proj(ll));
 
 // ---- overlay
 const els={places:{},labels:[],people:{},pops:[],movers:[],fire:null};
-let REL=new Set(['kn']);
+let REL=new Set(['ht']);
 function drawOverlay(){
   overlay.innerHTML=""; els.places={};els.labels=[];els.people={};els.pops=[];els.movers=[];
   LABELS.forEach(l=>{const d=document.createElement("div");d.className="lbl"+(l.sea?" sea":"");d.textContent=l.t;overlay.appendChild(d);els.labels.push([d,l.ll]);});
@@ -433,7 +549,6 @@ function drawOverlay(){
     overlay.appendChild(d);els.people[k]={el:d,at:null};
   }
   const f=document.createElement("div");f.className="fire";overlay.appendChild(f);els.fire=f;
-  const pl=document.createElement("div");pl.className="plume";overlay.appendChild(pl);els.plume=pl;
   positionOverlay();
 }
 function setPos(el,ll,ox=0,oy=0){const p=P(ll);el.style.left=(p[0]+ox)+"px";el.style.top=(p[1]+oy)+"px";}
@@ -459,7 +574,6 @@ function positionOverlay(){
   }
   els.pops.forEach(o=>placePop(o));
   if(els.fire&&els.fire.dataset.at) setPos(els.fire,PLACES[els.fire.dataset.at].ll);
-  if(els.plume&&PLACES.cal) setPos(els.plume,PLACES.cal.ll);
   els.movers.forEach(m=>{ if(m.pt){const p=curT.apply(m.pt);m.el.style.left=p[0]+"px";m.el.style.top=p[1]+"px";} });
 }
 function placePop(o){
@@ -511,7 +625,7 @@ function markCropSVG(key,i){
   return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet"><image href="${b.file}" width="${b.W}" height="${b.H}"/>${itemShapes(key,i,Math.max(6,vh/22))}</svg>`;
 }
 function tabletSVG(key){
-  const b=boxes[key], labs=LAB[key]||[], fs=Math.round(Math.min(b.W,b.H*1.7)/17);
+  const b=boxes[key], labs=LAB[key]||[], fs=Math.round(b.W/24);
   let s=`<svg viewBox="0 0 ${b.W} ${b.H}" xmlns="http://www.w3.org/2000/svg"><image href="${b.file}" x="0" y="0" width="${b.W}" height="${b.H}"/>`;
   const items=b.boxes.map((x,i)=>{
     const lab=labs[i]||{t:x.text}, parts=[];
@@ -544,26 +658,23 @@ function revealIn(container,step,delay){
   if(sv&&sv.querySelector("g.kg")) timers.push(setTimeout(()=>{ if(!sv.querySelector("g.sel")){ sv.querySelectorAll("g.kg").forEach(g=>g.classList.add("sel")); sv.classList.add("spot"); } },end+1200));
   return end;
 }
-const KEYS=`<div class="keys"><span><i class="chip" style="background:var(--gold)"></i>in focus</span><span><i class="chip" style="background:var(--teal)"></i>people</span><span><i class="chip" style="background:var(--blue)"></i>places</span><span><i class="chip" style="background:var(--purple)"></i>things</span></div>`;
-const imgCredit=key=>{const m=(boxes[key]||{}).meta||{};return `Image: ${m.artist?m.artist+", ":""}${m.lic||""}${m.page?`, <a href="${m.page}" target="_blank" rel="noopener">${m.page.includes("sigla")?"SigLA":m.page.includes("worldhistory")?"World History Encyclopedia":"source"}</a>`:""}.`;};
-const isTab=k=>k.startsWith("THE");
-const CREDIT=`Tap the picture to see it large.`;
+const KEYS=`<div class="keys"><span><i class="chip" style="background:var(--gold)"></i>Kupanu</span><span><i class="chip" style="background:var(--teal)"></i>people with him</span><span><i class="chip" style="background:var(--blue)"></i>list words</span><span><i class="chip" style="background:var(--purple)"></i>goods</span><span><i class="chip" style="border:2px dashed var(--red)"></i>numbers</span></div>`;
+const CREDIT=`Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA. Tap the drawing to see it large.`;
 let cardKey=null, cardTabs=[];
 function openTab(key,stagger){
   const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf"), info=TAB[key]||{};
   if(!cardTabs.includes(key)) cardTabs.push(key);
   cardKey=key;
-  ch.innerHTML=`<b>${info.n||key}</b>${info.s} · ${info.f}`+(cardTabs.length>1?`<div class="tabs">${cardTabs.map(t=>`<span data-k="${t}" class="${t===key?'on':''}">${(TAB[t]||{}).n||t}</span>`).join("")}</div>`:"");
-  card.classList.toggle("wide", boxes[key].W/boxes[key].H>2.2 && !isMobile());
+  ch.innerHTML=`<b>${key}</b>${info.s} · ${info.f}`+(cardTabs.length>1?`<div class="tabs">${cardTabs.map(t=>`<span data-k="${t}" class="${t===key?'on':''}">${t}</span>`).join("")}</div>`:"");
   ch.querySelectorAll(".tabs span").forEach(sp=>sp.onclick=()=>openTab(sp.dataset.k,true));
-  cb.innerHTML=tabletSVG(key); cf.innerHTML=KEYS+imgCredit(key)+` Tap the picture to see it large.`;
+  cb.innerHTML=tabletSVG(key); cf.innerHTML=KEYS+CREDIT;
   card.classList.add("show");
   if(stagger) return revealIn(cb,400,stagger===true?150:stagger);
   cb.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show")); return 0;
 }
 function showCard(s,delay){
   cardKey=null; cardTabs=[];
-  if(!s.card){card.classList.remove("show","wide");return;}
+  if(!s.card){card.classList.remove("show");return;}
   if(s.card.name){
     const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf");
     ch.innerHTML=`<b>His name, as a scribe drew it</b>HT 117a · read left to right: KU · PA₃ · NU`;
@@ -571,7 +682,7 @@ function showCard(s,delay){
     cf.innerHTML=`The signs are read using their Linear B look-alikes. The sound values are good; the meaning is unknown.<br>Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA.`;
     card.classList.add("show"); revealIn(cb,700,delay); return;
   }
-  cardTabs=s.card.tabs.filter(t=>boxes[t]); if(!cardTabs.length){card.classList.remove("show","wide");return;} openTab(cardTabs[0],delay);
+  cardTabs=[...s.card.tabs]; openTab(cardTabs[0],delay);
 }
 card.querySelector(".cb").addEventListener("click",()=>{const b=card.querySelector(".enl");if(b)b.click();});
 
@@ -616,7 +727,7 @@ function toSentences(par){
 }
 function castFig(id){
   const c=CAST[id], nm=CASTNAME[id];
-  return `<figure class="cast${id==='kupanu'?' k':''}"><img src="cast/big/${id}.jpg" alt="${c.w}"><figcaption><b>${nm}</b>is shown here as ${c.w}, ${c.src}. <em>The painting is real; the casting is ours.</em></figcaption></figure>`;
+  return `<figure class="cast${id==='kupanu'?' k':''}"><img src="cast/big/${id}.jpg" alt="${c.w}"><figcaption><b>${nm}</b>${id==='crew'?'are':'is'} shown here as ${c.w}, ${c.src}. <em>The painting is real; the casting is ours.</em></figcaption></figure>`;
 }
 let SENTS=[];
 let KMODE="to"; try{ if(localStorage.getItem("kupanu-kiro")==="by") KMODE="by"; }catch(e){}
@@ -629,15 +740,15 @@ function renderScene(s){
   let n=0, html=`<div class="era">${s.era}</div><h2><span class="sn" data-s="${n++}">${KV(s.t)}</span></h2>`;
   if(hasV(s)) html+=kiroSwitch();
   KV(s.prose).split(/\n\s*\n/).forEach(par=>{
-    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).replace(/\[\[p:(\w+)\]\]/g,(_,id)=>{const ph=PHOTO[id];figs+=`<figure class="photo${ph.veil?" veil":""}"><img src="sites/${id}.jpg" alt="${ph.t}"><figcaption><b>${ph.t}</b>${ph.c} <span style="color:var(--muted)">${ph.cr||PHOTOCREDIT}.</span></figcaption></figure>`;return "";}).trim();
+    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).replace(/\[\[p:(\w+)\]\]/g,(_,id)=>{const ph=PHOTO[id];figs+=`<figure class="photo"><img src="sites/${id}.jpg" alt="${ph.t}"><figcaption><b>${ph.t}</b>${ph.c} <span style="color:var(--muted)">${ph.cr||PHOTOCREDIT}.</span></figcaption></figure>`;return "";}).trim();
     const sents=toSentences(par), marks=[];
     const body=sents.map(x=>`<span class="sn" data-s="${n++}">${x}</span>`).join(" ");
-    (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&boxes[m[1]]&&boxes[m[1]].boxes[m[2]]&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
+    (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
     html+=`<p>${figs}${body}</p>`;
     if(marks.length) html+=`<div class="mkfigs">${marks.map(([k,i])=>{ const lab=(LAB[k]&&LAB[k][i])||{t:boxes[k].boxes[i].text};
-      return `<figure class="mkfig" data-k="${k}" data-i="${i}"><div class="in">${markCropSVG(k,+i)}<figcaption><b>${lab.t}</b>${(TAB[k]||{}).n||k}${k==="sceptre"?"":"<br>on the stone"}</figcaption></div></figure>`;}).join("")}</div>`;
+      return `<figure class="mkfig" data-k="${k}" data-i="${i}"><div class="in">${markCropSVG(k,+i)}<figcaption><b>${lab.t.replace("← him again","").replace("← him","")}</b>${k}${lab.n?` · ${lab.n}`:""}<br>as drawn on the tablet</figcaption></div></figure>`;}).join("")}</div>`;
   });
-  if(s.clay) html+=`<div class="clay"><span class="lab">From the record</span>${KV(s.clay)}</div>`;
+  if(s.clay) html+=`<div class="clay"><span class="lab">On the clay</span>${KV(s.clay)}</div>`;
   if(s.ledger) html+=ledgerHTML();
   story.innerHTML=html;
   SENTS=[...story.querySelectorAll(".sn")];
@@ -667,7 +778,6 @@ function speechText(el){
   t=t.replace(/\bHT (\d+)([ab])?\b/g,(_,n,l)=>`H T ${n}${l?" "+l.toUpperCase():""}`).replace(/\bPH (\d+)a\b/g,"P H $1 A");
   t=t.replace(/(\d+)½/g,"$1 and a half");
   t=t.replace(/\b[A-Za-z]{1,2}[₂₃]?(?:-[A-Za-z]{1,2}[₂₃]?)+(?:-\*\d+)?/g,w=>syl(w)).replace(/\bKI\b/g,"kee");
-  t=t.replace(/Iouktas/g,"Yook-tahs").replace(/Knossos/g,"Knoss-oss").replace(/Archanes/g,"Ar-kha-nes").replace(/Anetaki/g,"Ah-neh-tah-kee").replace(/rhyton/g,"rye-ton").replace(/Psiloritis/g,"Psee-lo-ree-tis");t=t.replace(/Akrotiri/g,"Ak-roh-tee-ree").replace(/\bThera\b/g,"Thee-rah").replace(/Çeşme/g,"Chesh-meh").replace(/Marinatos/g,"Mah-ree-nah-toss").replace(/Doumas/g,"Doo-mass").replace(/\bFira\b/g,"Fee-rah").replace(/Anafi/g,"Ah-nah-fee").replace(/ikria/g,"ick-ree-ah").replace(/Room 4a/g,"Room 4 A").replace(/Room 3a/g,"Room 3 A");
   t=t.replace(/Hagia Triada/g,"Ah-ya Tree-ah-da").replace(/Phaistos/g,"Fy-stoss").replace(/Kaudos/g,"Kow-doss").replace(/Kommos/g,"Koh-moss").replace(/Mesara/g,"Meh-sah-rah").replace(/\bPA₃\b|PA₃/g,"pah").replace(/\bKU, /g,"koo, ").replace(/ and NU\b/,"and noo").replace(/BC/g,"B C").replace(/→/g,"to").replace(/\*\d+/g,"");
   return t;
 }
@@ -706,24 +816,22 @@ function clearScene(){
   els.movers.forEach(m=>{cancelAnimationFrame(m.raf);m.el.remove();});els.movers=[];
   els.pops.forEach(o=>o.el.remove());els.pops=[];
   Object.values(els.places).forEach(d=>d.classList.remove("pulse"));
-  els.fire.style.opacity=0; els.plume.style.opacity=0; document.getElementById("map").classList.remove("night");
+  els.fire.style.opacity=0; document.getElementById("map").classList.remove("night");
 }
 function go(i){
   if(i<0||i>=SCENES.length||!boxes)return;
   clearScene(); cur=i; const s=SCENES[i]; sceneT0=performance.now(); si=-1;
   renderScene(s); story.scrollTop=0;
   if(isMobile()) story.appendChild(card); else wrap.appendChild(card);
-  if(s.card){ card.classList.add("show"); const k0=s.card.tabs&&s.card.tabs.find(t=>boxes[t]); card.classList.toggle("wide",!!(k0&&boxes[k0].W/boxes[k0].H>2.2&&!isMobile())); } else card.classList.remove("show","wide");
+  if(s.card) card.classList.add("show"); else card.classList.remove("show");
   applyView(s,1600);
   (s.zooms||[]).forEach(([v,d])=>timers.push(setTimeout(()=>{ if(SCENES[cur]===s) applyView(Object.assign({},s,{view:v}),2600); },d)));
-  REL=new Set(['kn',...s.pulse,...Object.values(s.people),...(s.pops||[]).map(p=>p.at),...(s.walk||[]).flat(),...(s.fire?[s.fire]:[])]);
-  if(s.sail){ REL=new Set(['shore','crete',...REL]); }
-  if(s.guesses){ ['anafi','ios','naxos'].forEach(k=>REL.add(k)); }
-  if(s.tsunami) REL.add('cesme');
+  REL=new Set(['ht',...s.pulse,...Object.values(s.people),...(s.pops||[]).map(p=>p.at),...(s.walk||[]).flat(),...(s.fire?[s.fire]:[])]);
+  if(s.sail){ REL=new Set(['ko','ga',...REL]); if(s.storm) REL.add('squall'); }
   s.pulse.forEach(k=>timers.push(setTimeout(()=>els.places[k].classList.add("pulse"),1500)));
   const ppl=Object.assign({},s.people);
   if(s.walk){ ppl.kupanu=s.walk[0][0]; if(ppl.pig) ppl.pig=s.walk[0][0]; if(s.id==="pig") ppl.madi="yard"; }
-  if(s.sail) for(const k of Object.keys(ppl)) ppl[k]=null;
+  if(s.sail) ppl.kupanu=null;
   setPeople(ppl);
   animEnd=1700;
   if(s.walk){ s.walk.forEach(([a,b])=>{
@@ -732,15 +840,10 @@ function go(i){
       timers.push(setTimeout(()=>setPeople(s.people),4500)); animEnd=4600; }); }
   if(s.sail){
     timers.push(setTimeout(()=>animateRoute(s.sail,"sail",5200,s.movers[0]),1800));
-    if(s.guesses) timers.push(setTimeout(()=>GUESSES.forEach(g=>gRoute.append("path").datum(g).attr("class","route guess").attr("d",line(g))),1200));
+    if(s.shipPop) timers.push(setTimeout(()=>pop({at:"ko",life:4200,t:"A Minoan ship",h:`From the Flotilla fresco on Thera. Kupanu's boat would have been smaller.<img src="cast/ship.jpg" alt="">`}),900));
+    if(s.storm) timers.push(setTimeout(()=>pop({at:"squall",fic:1,life:3200,t:"Invented",h:"A squall halfway across."}),3600));
     timers.push(setTimeout(()=>setPeople(s.people),7000)); animEnd=7100;
   }
-  if(s.route){ timers.push(setTimeout(()=>{ animateRoute(ROUTE,"walk",6200,"🐐"); setPeople({}); },1800)); timers.push(setTimeout(()=>setPeople({keeper:"io",cup:"io",steward:"io"}),8200)); animEnd=8300; }
-  if(s.quake){ timers.push(setTimeout(()=>{wrap.classList.remove("shake");void wrap.offsetWidth;wrap.classList.add("shake");},1700)); }
-  if(s.ash){ const pl=els.plume; pl.dataset.big=s.ash==="big"?1:""; const sz=s.ash==="big"?[460,470]:[80,110];
-    pl.style.width=sz[0]/2+"px"; pl.style.height=sz[1]/2+"px"; setPos(pl,PLACES.cal.ll);
-    timers.push(setTimeout(()=>{pl.style.opacity=1;pl.style.width=sz[0]+"px";pl.style.height=sz[1]+"px"; if(s.ash==="big") document.getElementById("map").classList.add("night");},1500)); }
-  if(s.tsunami){ timers.push(setTimeout(()=>{ const c=proj(PLACES.cal.ll); [0,700,1400].forEach(d=>{ gRoute.append("circle").attr("class","wave").attr("cx",c[0]).attr("cy",c[1]).attr("r",2).transition().delay(d).duration(6000).ease(d3.easeCubicOut).attr("r",Math.abs(proj([27.3,36.4])[0]-c[0])).style("opacity",0); }); },2600)); }
   if(s.fire){ els.fire.dataset.at=s.fire; setPos(els.fire,PLACES[s.fire].ll); timers.push(setTimeout(()=>{els.fire.style.opacity=1;document.getElementById("map").classList.add("night");},1400)); }
   (s.pops||[]).forEach(p=>timers.push(setTimeout(()=>pop(p),p.d)));
   showCard(s,1700);
@@ -754,38 +857,47 @@ function setKmode(m){
   if(wasPlaying) narrateFrom(0);
 }
 function ledgerHTML(){
-  return `<div class="ledger">
-   <div class="f"><h3>From the record</h3><ul>
-    <li>The cult centre of Knossos on the Anetaki plot, used for worship over a very long span</li>
-    <li>The Ivory Repository: a pit in Room 1 with pottery, a banded marble bowl, six bronze hinges, a bronze offering blade, and the ivory ring and handle</li>
-    <li>About 119 signs on the ring, the longest Linear A inscription known; no numerals on it</li>
-    <li>Ring: twelve animals, at least ten vessels including a rhyton and a tripod; grain and olives; five cloths told apart by fringes; hides</li>
-    <li>Handle: accounts with numbers and fractions; vessels, a hide, a boar and probably a pig</li>
-    <li>The excavators' suggestion that the ring records what a ceremony or feast needed, as a text to remember it by</li>
-    <li>The peak sanctuary on Iouktas and its offerings: clay figures, stone horns, altars, bronze double axes</li>
-    <li>Sixteen Linear A inscriptions from Iouktas; the libation formula, fullest on IO Za 2</li>
-    <li>ja-sa-sa-ra-me (or close spellings) on 13 objects from 7 places; ja-sa-sa-ra-ma on KN Za 10 from Knossos</li>
+  const list=[["HT 117a",1],["HT 122a",2],["HT 122a",3],["PH 31a",1],["HT 3",1],["HT 49a",0],["HT 1",1],["HT 88",4]];
+  const figs=list.map(([k,i])=>`<figure>${nameCropSVG(k,i,null)}<figcaption>${k}${k==="HT 49a"?" (runs on to the next line)":""}</figcaption></figure>`).join("");
+  const gal=Object.keys(CASTNAME).map(id=>{const c=CAST[id];return `<figure><img src="cast/big/${id}.jpg" alt=""><figcaption><b>${CASTNAME[id]}</b>${c.w}, ${c.src}</figcaption></figure>`;}).join("");
+  return `<div class="names">${figs}</div>
+  <div class="ledger">
+   <div class="f"><h3>On the clay</h3><ul>
+    <li>KU-PA₃-NU on 7 tablets, 8 mentions (6 Hagia Triada, 1 Phaistos)</li>
+    <li>Ten names at 1 each under KI-RO, "owed" (HT 117a); which way the debt ran is not recorded</li>
+    <li>Listed twice, with Te-ki and Da-si-*118 (HT 122a)</li>
+    <li>Kupanu with a pig, Ma-di with a ram (PH 31a); together again on HT 3</li>
+    <li>Ma-di 15, with KI 10 (HT 118)</li>
+    <li>Kupanu 109, under KI-RO (HT 1)</li>
+    <li>Six names at 1 each under KI-RO, Kupanu among them (HT 88)</li>
+    <li>Te-ki and Da-si-*118 on a wine list whose total is off by ½ (HT 13)</li>
+    <li>Hagia Triada burned around 1450 BC; the fire preserved the tablets</li>
    </ul></div>
    <div class="i"><h3>Invented by us</h3><ul>
-    <li>The Keeper, the Cupbearer and the Steward</li>
-    <li>The festival, its day, and that the rod was ever carried up the mountain</li>
-    <li>Who poured, what was poured, and who said the words</li>
-    <li>That the Keeper knew the ring by heart, and the boar on the hillside</li>
-    <li>Every thought and line in purple</li>
+    <li>Where anyone lived: house, pig yard, vines</li>
+    <li>Every personality, motive and scene; Ma-di as a woman</li>
+    <li>That he raised the pig himself; the crew, the boat, the voyage, the squall</li>
+    <li>That KA-U-DE-TA means Kaudos (our guess)</li>
+    <li>Which way the KI-RO debts ran: this telling says the house owed them; the switch tells it the other way</li>
+    <li>Where the missing half went</li>
+    <li>Which painting stands for whom</li>
+    <li>Kupanu's fate</li>
    </ul></div>
-   <div class="a"><h3>What the telling assumes</h3><p>Not invented facts, but frames the story needs and the record never gives.</p><ul>
-    <li>That the rod and the mountain belong to the same festival. Nothing links them but distance and one shared name</li>
-    <li>That the ring lists what a ceremony needed. That's the excavators' suggestion, offered as provisional</li>
-    <li>That the formula was spoken aloud. We only have it carved</li>
-    <li>That ja-sa-sa-ra-me names a goddess. Many think so; nobody knows</li>
-    <li>That i-da means Mount Ida. Some read it that way; it could be something else</li>
-    <li>That the twelve animals were killed for a feast. The ring shows animals; it doesn't say what happened to them</li>
+   <div class="a"><h3>What the telling assumes</h3><p>Not invented facts, but frames the story needs and the clay never gives.</p><ul>
+    <li>That every KU-PA₃-NU is the same man. At Hagia Triada he is on six tablets, written by at least three different scribes in more than one building, all from the same destruction: that could well be one busy man. The seventh tablet is catalogued PH(?) 31, so even its findspot is in doubt. For scale, of 193 words of three or more signs at Hagia Triada, only 6 turn up at any other site (our count, from the corpus)</li>
+    <li>That KU-PA₃-NU is a person's name at all; that's read from where it sits in the lists</li>
+    <li>That one house stands on the other side of every KI-RO line. The tablets never name the other party</li>
+    <li>That the tablets happened in the order told here. None of them is dated</li>
+    <li>That a big number means a big man. 109 could be one delivery of something cheap</li>
    </ul></div>
   </div>
-  <p class="credit">The rod: A. Kanta, D. Nakassis, T. G. Palaima and M. Perna, "An archaeological and epigraphical overview of some inscriptions found in the Cult Center of the city of Knossos (Anetaki plot)", in J. Bennet, A. Karnava and T. Meißner (eds), <i>KO-RO-NO-WE-SA</i>, Ariadne Supplement Series 5 (Rethymno 2024), <a href="https://ejournals.lib.uoc.gr/Ariadne/article/view/1841/1751" target="_blank" rel="noopener">online</a>. Photo of the rod: Ph. Sapirstein, CC BY-NC-SA 4.0, via <a href="https://www.worldhistory.org/image/20265/minoan-ivory-sceptre-covered-with-two-linear-a-ins/" target="_blank" rel="noopener">World History Encyclopedia</a>; the coloured boxes are ours.</p>
-  <p class="credit">The inscriptions: readings of IO Za 2 and KN Za 10 as published (GORILA and later), shown in the Noto Sans Linear A font (SIL Open Font License), not drawings of the stones. Our counts come from a digital compilation of the Linear A corpus. Iouktas finds: summary in "Mount Juktas", Wikipedia.</p>
-  <p class="credit">Satellite imagery: Sentinel-2 cloudless 2020 by EOX IT Services (contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0; it shows today's land. Coastline: Natural Earth (public domain). Non-commercial; free to share for teaching.</p>`;
+  <h3 class="sec">The faces we borrowed</h3>
+  <div class="gallery">${gal}</div>
+  <p class="credit">None of these paintings shows the people named here; the casting is ours. The Hagia Triada sarcophagus was painted around 1400 BC, a few generations after Kupanu's time. Photos: ${Object.values(CAST).map(c=>`${c.w} (${c.ph?c.ph+", ":""}${c.lic}, <a href="${c.url}" target="_blank" rel="noopener">source</a>)`).join("; ")}.</p>
+  <p class="credit">Readings follow the standard Linear A sign values (GORILA, via the SigLA and Kaphtor editions). KI-RO "owed" and KU-RO "total" are the usual readings, inferred from how the words sit in lists; KU-RO is secure because the numbers add up, while who owed whom under KI-RO is not known. Tablet drawings: SigLA, E. Salgarella &amp; S. Castellan, after GORILA (sigla.phis.me, CC BY-NC-SA 4.0); the coloured boxes and labels are our additions. Coastline: Natural Earth (public domain). Satellite imagery: Sentinel-2 cloudless 2020 by EOX IT Services (contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0; it shows today's land and coast. Site photos: Jonashtand, CC BY-SA 4.0 (Agia Triada and Phaistos, 2026); Kommos: Jebulon (CC0), C messier and Zde (CC BY-SA 4.0); Gavdos: Artemis Katsadoura and Varvac (CC BY-SA 4.0); all via Wikimedia Commons. The closest satellite views are enlarged beyond the imagery's 10-metre detail, so single buildings blur. Non-commercial use.</p>`;
 }
+
+// ---- controls
 function buildDots(){
   const d=document.getElementById("dots");
   d.innerHTML=SCENES.map((s,i)=>`<i title="${KV(s.t).replace(/"/g,"&quot;")}" data-i="${i}"></i>`).join("");
@@ -847,10 +959,7 @@ document.getElementById("manual").onclick=()=>begin(false,false);
 #lb .cap b{display:block;font:700 15px Georgia,serif;color:#fff;margin-bottom:2px}
 #lb .cap a{color:#cfe3ff;pointer-events:auto}
 #lb .hint{position:absolute;top:16px;left:16px;color:#bbb;font:12px system-ui,sans-serif}
-figure.photo.veil{position:relative}
-figure.photo.veil img{filter:blur(16px) grayscale(.6);cursor:pointer}
-figure.photo.veil::after{content:"Human remains. Tap to show.";position:absolute;left:0;right:0;top:0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;font:600 13px system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
-figure.photo:not(.veil) img,figure.cast img,.pop img,.gallery img,.names figure svg,.mkfig,#card .cb svg,.zoomable{cursor:zoom-in}
+figure.photo img,figure.cast img,.pop img,.gallery img,.names figure svg,.mkfig,#card .cb svg,.zoomable{cursor:zoom-in}
 #card .enl{position:absolute;top:7px;right:8px;font:600 13px system-ui,sans-serif;background:#efe6d2;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;z-index:2}
 #card .ch{padding-right:84px}
 @media (max-width:760px){#card{position:relative!important} #lb .hint{display:none}}
@@ -885,7 +994,6 @@ const LB=(()=>{
   addEventListener("resize",()=>{if(el.classList.contains("show"))doFit();});
   // any picture in the story, the pop-ups or the ledger opens large
   document.addEventListener("click",e=>{const im=e.target.closest("figure.photo img, figure.cast img, .pop img, .gallery img");if(!im)return;
-    const vf=im.closest("figure.veil");if(vf){e.preventDefault();e.stopPropagation();vf.classList.remove("veil");return;}
     e.preventDefault();e.stopPropagation();const fig=im.closest("figure,.pop"),fc=fig&&fig.querySelector("figcaption");
     let cap=fc?fc.innerHTML:(fig?fig.innerText.replace(/\s+/g," ").trim():"");
     const src=im.getAttribute("src"),big=src.replace(/^cast\/(?!big\/)/,"cast/big/");openImg(big,cap,src);},true);
