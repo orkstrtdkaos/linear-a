@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rod and the mountain</title>
+<meta name="claude:search" content="A narrated story map built from two real Linear A finds: the ivory sceptre from the Knossos cult centre, with the longest Linear A inscription, and the libation formula carved on stone vessels at the Iouktas peak sanctuary. Real and invented parts are marked.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{
+  --sea:#0f2a3a; --sea2:#123447; --land:#e9dcc0; --land-edge:#b89c6c; --ink:#1d1a16;
+  --paper:#fbf7ef; --muted:#6b6257; --gold:#c9931a; --teal:#1f8a83; --blue:#2f5fb3;
+  --purple:#8a4fb0; --red:#c23b2c; --fic:#8a4fb0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea);color:var(--ink);font:16px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif;overflow:hidden}
+#app{display:grid;grid-template-columns:minmax(420px,500px) 1fr;height:100vh}
+#panel{background:var(--paper);display:flex;flex-direction:column;min-height:0;border-right:1px solid #d8ccb4;z-index:3}
+#head{padding:14px 22px 10px;border-bottom:1px solid #e6dcc8}
+#head h1{font-size:20px;margin:0 0 2px;letter-spacing:.2px}
+#head .sub{color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font:12px/1.3 system-ui,sans-serif;color:var(--muted)}
+.legend b{font-weight:600;color:var(--ink)}
+.fic{color:#6f3f92;text-decoration:underline dotted var(--fic);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#story{flex:1;overflow:auto;padding:18px 24px 30px;scroll-behavior:smooth}
+#story .era{font:600 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#story h2{font-size:27px;line-height:1.2;margin:6px 0 14px}
+#story p{margin:0 0 14px}
+#story p:after{content:"";display:block;clear:both}
+.sn{transition:background .4s;border-radius:3px;cursor:pointer}
+.sn.cur{background:#f6e7bf;box-shadow:0 0 0 3px #f6e7bf}
+.mk{border-bottom:2.5px solid var(--gold);cursor:pointer;padding:0 1px;transition:background .3s}
+.mk:before{content:"";display:inline-block;width:9px;height:11px;margin-right:3px;border-radius:2px;background:#d8c39a;border:1px solid #a88a58;vertical-align:-1px}
+.mk.lit{background:#f2d88e}
+.mk.fic{color:#6f3f92}
+.mkfigs{clear:both}
+.mkfig{margin:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .7s ease,opacity .6s ease,margin .6s}
+.mkfig.on{max-height:240px;opacity:1;margin:0 0 12px}
+.mkfig .in{background:#fff;border:1px solid #e0d3b8;border-left:4px solid var(--gold);border-radius:6px;padding:6px 8px;display:flex;gap:10px;align-items:center}
+.mkfig svg{height:110px;width:auto;max-width:62%;flex:none;display:block;background:#fff}
+.mkfig figcaption{font:12.5px/1.4 system-ui,sans-serif;color:#4a4238}
+.mkfig figcaption b{display:block;font:700 13.5px/1.3 system-ui;color:var(--ink);margin-bottom:2px}
+figure.cast{float:right;width:46%;margin:4px 0 10px 16px;background:#fff;border:1px solid #e0d3b8;border-radius:8px;padding:6px;shape-outside:margin-box}
+figure.cast img{width:100%;display:block;border-radius:5px;aspect-ratio:3/4;object-fit:cover}
+figure.cast figcaption{font:12px/1.38 system-ui,sans-serif;color:#4a4238;margin-top:6px}
+figure.cast figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:var(--ink)}
+figure.cast figcaption em{font-style:normal;color:var(--fic)}
+figure.cast.k{border-color:#e4c57c;box-shadow:0 0 0 2px #f2d88e}
+figure.wide{float:none;width:100%;margin:6px 0 14px}
+figure.wide img{aspect-ratio:auto}
+.clay{background:#f1e7d3;border-left:3px solid var(--land-edge);padding:10px 13px;margin:16px 0 10px;font:13.5px/1.5 system-ui,sans-serif;color:#3b342b;clear:both}
+.clay .lab{font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a35;display:block;margin-bottom:5px}
+.tr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;color:#2a241c}
+#controls{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #e6dcc8;font:13px system-ui,sans-serif}
+#controls button{font:600 13px system-ui,sans-serif;border:1px solid #cdbfa3;background:#fff;color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+#controls button:hover{background:#f4ecdc}
+#controls button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+#controls button.on{background:#f2d88e;border-color:#c9a24a}
+#controls button:disabled{opacity:.4;cursor:default}
+#prog{flex:1;height:6px;background:#eadfca;border-radius:3px;overflow:hidden;position:relative;min-width:40px}
+#progbar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);transition:width .4s}
+#count{color:var(--muted);min-width:40px;text-align:right}
+#dots{display:flex;gap:4px;padding:8px 16px 0;flex-wrap:wrap;border-top:1px solid #e6dcc8}
+#dots i{width:16px;height:5px;border-radius:2px;background:#e2d6bf;cursor:pointer}
+#dots i.on{background:var(--gold)} #dots i.past{background:#cbb68c}
+#mapwrap{position:relative;min-width:0;overflow:hidden}
+#map{width:100%;height:100%;display:block;background:radial-gradient(ellipse at 40% 30%,var(--sea2),var(--sea))}
+.land{fill:var(--land);stroke:var(--land-edge);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill 2s}
+#map.night .land{fill:#b9a684}
+.grat{fill:none;stroke:#ffffff10;vector-effect:non-scaling-stroke}
+.relief{fill:#a88a58;opacity:.13}
+.route{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.route.walk{stroke:#7a4b14;stroke-width:2.5;stroke-dasharray:2 5}
+.route.sail{stroke:#fff;stroke-width:2.2;opacity:.85}
+#overlay{position:absolute;inset:0;pointer-events:none}
+.place{position:absolute;transform:translate(-50%,-50%);pointer-events:auto}
+.place .dot{width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid #fff;margin:auto;box-shadow:0 0 0 2px #0003}
+.place.fic .dot{background:transparent;border:2px dashed var(--fic);box-shadow:none;width:14px;height:14px}
+.place .nm{position:absolute;left:12px;top:-9px;white-space:nowrap;font:600 12.5px/1.2 system-ui,sans-serif;color:var(--ink);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 2px var(--land)}
+.place.sea .nm{color:#fff;text-shadow:0 0 3px #000}
+.place.fic .nm{color:var(--fic)}
+.place .nm small{font-weight:500;font-size:10.5px;opacity:.85}
+.place.pulse .dot{animation:pulse 1.6s ease-out 3}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #c9931aaa}100%{box-shadow:0 0 0 18px #c9931a00}}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:italic 13px Georgia,serif;color:#5d4a2c99;white-space:nowrap;letter-spacing:.15em;text-transform:uppercase}
+.lbl.sea{color:#ffffff66}
+.who{position:absolute;transform:translate(-50%,-50%);transition:left 1.2s ease,top 1.2s ease,opacity .6s;pointer-events:auto}
+.who .tok{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px system-ui,sans-serif;color:#fff;border:3px solid var(--teal);box-shadow:0 1px 5px #0007;background:#fff center/cover no-repeat}
+.who .tg{position:absolute;top:42px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px system-ui,sans-serif;background:#fffd;padding:1px 5px;border-radius:4px;color:var(--ink)}
+.who .tg em{font-style:normal;color:var(--fic);font-weight:500}
+.who.k .tok{border-color:var(--gold);width:54px;height:54px}
+.who.k .tg{top:56px;font-weight:700}
+.who.f .tok{background:#fff;border:2px dashed var(--fic);width:30px;height:30px;font-size:15px}
+.who.f .tg{top:32px}
+.who .tok:not([style]){background:var(--teal)}
+.who.k .tok:not([style]){background:var(--gold)}
+.who.f .tok:not([style]){background:#fff;color:var(--fic)}
+.who.q .tok{border:3px dashed #7a8a8a;filter:grayscale(.6);opacity:.85}
+.pop{position:absolute;max-width:240px;background:#fff;border-radius:8px;padding:8px 10px;font:12.5px/1.4 system-ui,sans-serif;color:var(--ink);box-shadow:0 4px 16px #0005;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .5s, transform .5s;pointer-events:auto}
+.pop.show{opacity:1;transform:translate(-50%,calc(-100% - 24px))}
+.pop:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.pop.fic{border:1.5px dashed var(--fic)}
+.pop .t{display:block;font:700 10px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#8a6a35;margin-bottom:4px}
+.pop.fic .t{color:var(--fic)}
+.pop img{width:100%;border-radius:4px;margin-top:5px;display:block}
+.mover{position:absolute;transform:translate(-50%,-50%);font-size:22px;filter:drop-shadow(0 1px 2px #000a);pointer-events:none;opacity:0;transition:opacity .4s}
+.fire{position:absolute;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#fff1a8 0,#ffb02e 14%,#f2661acc 30%,#c2310e88 48%,#5a1a0a33 62%,#5a1a0a00 72%);opacity:0;transition:opacity 1.5s;animation:flick 0.9s infinite alternate;pointer-events:none}
+@keyframes flick{from{filter:brightness(.9)}to{filter:brightness(1.25)}}
+#card{position:absolute;right:16px;bottom:16px;width:min(400px,44%);max-height:calc(100% - 32px);background:var(--paper);border-radius:10px;box-shadow:0 10px 40px #000a;display:flex;flex-direction:column;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:4}
+#card.show{opacity:1;transform:none;pointer-events:auto}
+#card .ch{padding:9px 12px 6px;border-bottom:1px solid #e6dcc8;font:12px/1.35 system-ui,sans-serif;color:var(--muted)}
+#card .ch b{display:block;font:700 15px/1.2 Georgia,serif;color:var(--ink)}
+#card .tabs{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+#card .tabs span{font:600 11px system-ui;padding:2px 7px;border-radius:10px;background:#eee3cd;cursor:pointer}
+#card .tabs span.on{background:var(--ink);color:#fff}
+#card .cb{overflow:auto;padding:6px;min-height:0;flex:1;cursor:pointer}
+#card svg{width:100%;height:auto;display:block;background:#fff;border-radius:4px}
+#card .cf{padding:6px 12px 9px;font:11px/1.35 system-ui,sans-serif;color:var(--muted);border-top:1px solid #e6dcc8}
+#card .keys{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:4px;color:var(--ink)}
+svg .hb{fill:none;stroke-width:9;opacity:0;transition:opacity .45s}
+svg .hb.show{opacity:1}
+svg .hb.k{stroke:var(--gold);fill:#c9931a22;stroke-width:12}
+svg .hb.c{stroke:var(--teal);fill:#1f8a831a}
+svg .hb.term{stroke:var(--blue)}
+svg .hb.item{stroke:var(--purple)}
+svg .hb.n{stroke:var(--red);stroke-dasharray:22 12}
+svg .ht{font:700 1px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-linejoin:round;opacity:0;transition:opacity .45s}
+svg .ht.show{opacity:1}
+svg g[data-n]{transition:opacity .6s}
+svg.spot g[data-n]:not(.sel){opacity:.2}
+svg.spot g.sel .hb:not(.n){animation:kp 1.1s ease-in-out 4 alternate}
+@keyframes kp{from{fill-opacity:.15}to{fill-opacity:.5}}
+#start{position:absolute;inset:0;background:#0f2a3acc;display:grid;place-items:center;z-index:10}
+#start .box{background:var(--paper);max-width:480px;margin:16px;padding:22px 24px;border-radius:12px;box-shadow:0 20px 60px #000b}
+#start h2{margin:0 0 8px;font-size:24px}
+#start p{margin:0 0 10px}
+#start button{font:700 14px system-ui;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;margin:4px 6px 0 0}
+#start button.alt{background:#fff;color:var(--ink);border:1px solid #cdbfa3}
+#start .note{font:12px/1.4 system-ui;color:var(--muted);margin-top:10px}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:12px;font:13px/1.45 system-ui,sans-serif;clear:both}
+.ledger h3{font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+.ledger ul{margin:0;padding-left:16px}
+.ledger .f h3{color:#8a6a35} .ledger .i h3{color:var(--fic)}
+.ledger .a{grid-column:1/-1;border-top:1px solid rgba(0,0,0,.12);padding-top:8px} .ledger .a h3{color:#4a6a7a} .ledger .a p{margin:0 0 4px;font-style:italic}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.names figure{margin:0;background:#fff;border:1px solid #e0d3b8;border-radius:6px;padding:3px;width:calc(50% - 3px)}
+.names figure svg{width:100%;height:60px;display:block}
+.names figcaption{font:600 10.5px system-ui;color:var(--muted);text-align:center}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.gallery figure{margin:0;background:#fff;border:1px solid #e0d3b8;border-radius:8px;padding:6px}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:5px;display:block}
+.gallery figcaption{font:11.5px/1.35 system-ui;color:#4a4238;margin-top:5px}
+.gallery figcaption b{display:block;font:700 13.5px Georgia,serif;color:var(--ink)}
+.kiro{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 14px;font:12.5px system-ui,sans-serif;color:var(--muted)}
+.kiro button{font:600 12.5px system-ui,sans-serif;border:1px solid #cdbfa3;background:#fff;color:var(--ink);border-radius:14px;padding:4px 10px;cursor:pointer;min-height:30px}
+.kiro button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h3.sec{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;clear:both}
+#card.wide{width:auto;left:16px;right:16px;max-height:46%}
+#card.wide .cb svg{max-height:calc(46vh - 120px);width:auto;max-width:100%;margin:auto}
+.plume{position:absolute;transform:translate(-50%,-100%);border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 35%,#8f877fdd 0,#6d655ecc 38%,#433d3888 60%,#433d3800 74%);opacity:0;transition:opacity 2s,width 6s,height 6s;pointer-events:none}
+#mapwrap.shake{animation:shake .12s linear 14}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}100%{transform:translate(0,0)}}
+.route.guess{stroke:#fff;stroke-width:1.8;stroke-dasharray:5 6;opacity:.75;fill:none;vector-effect:non-scaling-stroke}
+.wave{fill:none;stroke:#cfe8ff;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.8}
+.credit{font:11px/1.45 system-ui,sans-serif;color:var(--muted);margin-top:12px}
+.credit a{color:inherit}
+.satimg{opacity:0;transition:opacity .8s}
+#map.sat .satimg{opacity:1}
+#map.sat .land{fill:transparent;stroke:none}
+#map.sat .relief,#map.sat .grat{display:none}
+#map.sat.night .satg{filter:brightness(.5) saturate(.7)}
+#map.sat{background:#0b2236}
+.sat .route.walk{stroke:#ffd27a}
+.satmode .place .nm{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
+.satmode .place .dot{background:#fff;border-color:#1d1a16}
+.satmode .place.fic .nm{color:#e9c6ff}
+.satmode .place.fic .dot{border-color:#e9c6ff}
+.satmode .lbl{color:#ffffffb0;text-shadow:0 0 3px #0008}
+#mapmode{position:absolute;left:12px;top:12px;z-index:5;font:600 12.5px system-ui,sans-serif;background:#fffe;border:1px solid #cdbfa3;border-radius:6px;padding:6px 10px;cursor:pointer}
+#attr{position:absolute;left:8px;bottom:6px;z-index:5;font:10.5px/1.3 system-ui,sans-serif;color:#fffc;text-shadow:0 0 3px #000;max-width:55%;pointer-events:none}
+figure.photo{float:right;width:52%;margin:4px 0 10px 16px;background:#fff;border:1px solid #e0d3b8;border-radius:8px;padding:6px}
+figure.photo img{width:100%;display:block;border-radius:5px;aspect-ratio:3/2;object-fit:cover}
+figure.photo figcaption{font:12px/1.38 system-ui,sans-serif;color:#4a4238;margin-top:6px}
+figure.photo figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:var(--ink)}
+.place{cursor:pointer}
+@media (max-width:760px){
+  #app{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
+  #mapwrap{grid-row:1} #panel{grid-row:2;border-right:0;border-top:1px solid #d8ccb4;min-height:0}
+  #head{display:none}
+  #story{padding:14px 16px 24px}
+  #card{position:static;width:auto;max-height:none;box-shadow:none;border:1px solid #e0d3b8;margin:10px 0;transform:none;opacity:1;display:none;clear:both}
+  #card.show{display:flex}
+  figure.cast{width:48%}
+  .place .nm{font-size:11px}
+  #controls{gap:5px;padding:8px 10px} #controls button{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="panel">
+    <div id="head">
+      <h1>The rod and the mountain</h1>
+      <div class="sub">An ivory sceptre from Knossos, the words carved on Mount Iouktas, and a festival we imagined between them.</div>
+      <div class="legend">
+        <span>Plain text: <b>from the record</b></span>
+        <span><span class="fic">Dotted purple: invented by us</span></span>
+        <span><span class="mk" style="cursor:default">underlined</span>: a detail on the rod or the stone</span>
+      </div>
+    </div>
+    <div id="story"></div>
+    <div id="dots"></div>
+    <div id="controls">
+      <button id="back" title="Previous scene (←)">◀</button>
+      <button id="play" class="primary" title="Play / pause (space)">▶ Play</button>
+      <button id="next" title="Next scene (→)">▶</button>
+      <button id="voice" title="Read aloud on or off">🔊 Read aloud</button>
+      <div id="prog"><div id="progbar"></div></div>
+      <span id="count"></span>
+    </div>
+  </div>
+  <div id="mapwrap" class="satmode">
+    <svg id="map" class="sat"></svg>
+    <button id="mapmode" title="Switch between satellite and drawn map">🗺 Drawn map</button>
+    <div id="attr">Satellite: Sentinel-2 cloudless 2020 by EOX (modified Copernicus Sentinel data), CC BY-NC-SA 4.0. Today's coastline.</div>
+    <div id="overlay"></div>
+    <div id="card"><div class="ch"></div><div class="cb"></div><div class="cf"></div></div>
+    <div id="start"><div class="box">
+      <h2>The rod and the mountain</h2>
+      <p>About 3,600 years ago, in a shrine room at Knossos on Crete, someone kept an ivory rod covered in writing. On the mountain south of the town, people carved the same few words again and again on stones for pouring offerings.</p>
+      <p>Nobody can read Linear A, but we can read what it lists. This is a festival told from those two finds. The rod, the stones and the words are real; the people and the festival are <span class="fic">our invention</span>, and the text always shows which is which.</p>
+      <button id="go-voice">▶ Play, read aloud</button><button id="go" class="alt">▶ Play silently</button><button id="manual" class="alt">Read at my own pace</button>
+      <div class="note">Read-aloud uses your browser's built-in voice. Pause any time with the button or the space bar.</div>
+    </div></div>
+  </div>
+</div>
+<script>
+const PLACES = {
+  kn:   {n:"Knossos", s:"the palace and its town", ll:[25.1630,35.2980]},
+  an:   {n:"The cult centre", s:"Anetaki plot; position approximate", ll:[25.1598,35.3003]},
+  io:   {n:"Iouktas peak sanctuary", s:"about 800 m up", ll:[25.1442,35.2400]},
+  ar:   {n:"Archanes", s:"at the mountain's foot", ll:[25.1617,35.2366]},
+  her:  {n:"Heraklion", s:"today's city", ll:[25.135,35.338]},
+  ida:  {n:"Mount Ida", s:"Psiloritis, 2,456 m", ll:[24.769,35.227]},
+  ht:   {n:"Hagia Triada", s:"Kupanu's town", ll:[24.7915,35.0587]},
+};
+const LABELS = [
+  {t:"Cretan Sea", ll:[25.2,35.62], sea:1}, {t:"Libyan Sea", ll:[24.9,34.75], sea:1}
+];
+const PEOPLE = {
+  keeper:{n:"The Keeper", i:"K", cls:"k", tip:"invented: keeper of the rod", fic:1},
+  cup:{n:"The Cupbearer", i:"C", cls:"c", tip:"invented: carries the pouring vessel", fic:1},
+  steward:{n:"The Steward", i:"S", cls:"f", tip:"invented: keeps the accounts", fic:1},
+};
+const CAST = {};
+const CASTNAME = {};
+const VIEWS = {
+  crete:[[23.4,34.75],[26.4,35.75]],
+  central:[[24.6,35.0],[25.45,35.42]],
+  knio:[[25.08,35.215],[25.22,35.32]],
+  kn_site:[[25.150,35.291],[25.175,35.306]],
+  io_site:[[25.136,35.234],[25.152,35.246]],
+};
+const ROUTE=[[25.1630,35.2980],[25.1610,35.2850],[25.1585,35.2680],[25.1617,35.2480],[25.1560,35.2410],[25.1442,35.2400]];
+const TAB = {
+  sceptre:{n:"The ivory sceptre", s:"Knossos, the Ivory Repository", f:"a ring about 14 cm across on a handle about 13 cm long, written on every surface"},
+  IOZA2:{n:"IO Za 2", s:"Iouktas peak sanctuary", f:"a stone offering vessel; shown here in a standard font, not as a drawing of the stone"},
+  KNZA10:{n:"KN Za 10", s:"Knossos", f:"a stone vessel; shown here in a standard font, not as a drawing of the stone"},
+};
+const LAB = {};
+const SCENES = [
+{ id:"town", era:"Around 1600 BC · Knossos, Crete", t:"The town and the mountain",
+  view:"crete", zooms:[["knio",4200]], people:{}, pulse:["kn","io"], card:null,
+  prose:`Knossos was the greatest town on Bronze Age Crete, built around a palace a few miles in from the north coast. To its south stands a mountain, Iouktas, and on its summit the Minoans kept a sanctuary: one of the most important on the island, and probably the first of its kind. From the town you can see it every day. People still say its outline looks like the face of a god lying on his back.
+
+This is the story of a festival. It is told from two real things: a list carved on an ivory rod, kept in a shrine room in the town, and words carved on stone at the top of the mountain. Nothing in the record says the two were ever used on the same day. That part is ours.
+
+{{We follow three people we have imagined: the woman who kept the rod, the young man who carried the pouring vessel, and the steward who paid for it all.}}`,
+  pops:[{at:"io",d:5200,t:"Iouktas",h:"The peak sanctuary, on the summit ridge south of Knossos."}]},
+
+{ id:"room", era:"Knossos · the city's cult centre", t:"The pit in the corner",
+  view:"kn_site", people:{keeper:"an"}, pulse:["an"], card:{tabs:["sceptre"]},
+  prose:`Under the modern village beside the palace, a rescue excavation on a plot called Anetaki found what the excavators describe as the religious centre of the city of Knossos, a place of worship from the time of the first palaces until long after the Romans came.
+
+In one room of a building from the palace period, someone had cut a pit into the soft rock in the corner and built it up with thin walls. In it were pottery, a banded marble bowl in two pieces, six bronze hinges, a bronze blade made as an offering, and, broken into fragments, [[m:sceptre#0|a ring of ivory]] and [[m:sceptre#1|its handle]].
+
+Mended, the ring is about fourteen centimetres across, cut from a slice of elephant tusk, and the handle is about thirteen centimetres long. No elephants lived on Bronze Age Crete; the ivory came from across the sea. Every surface is written on, about 119 signs in all, the longest Linear A inscription ever found. The excavators call it a sceptre.
+
+{{In our telling it belongs to the Keeper. She takes it out of the pit once a year, for the festival, and she is the only one who knows the whole of it.}}`,
+  clay:`An ivory ring (outer diameter about 13.5 to 14 cm) and handle (about 13 cm), from the "Ivory Repository", a pit in the northwest corner of Room 1 of a Neopalatial building on the Anetaki plot. About 119 signs on the ring, about 84 of them preserved. Published by A. Kanta, D. Nakassis, T. Palaima and M. Perna (2024).`,
+  pops:[{at:"an",d:2400,t:"The Ivory Repository",h:"A pit cut into the rock in the corner of Room 1."}]},
+
+{ id:"ring", era:"The festival · the shrine room", t:"Reading the ring",
+  view:"kn_site", people:{keeper:"an",cup:"an",steward:"an"}, pulse:["an"], card:{tabs:["sceptre"]},
+  prose:`The ring is divided into small framed panels, and its signs run on without the little marks Linear A scribes usually put between words. On one face are twelve four-legged animals, each in its own panel, all facing the same way, with about eighteen signs and at least ten vessels among them, including a rhyton, a vessel for pouring, and a tripod.
+
+On the next face come six groups of signs and then the signs for grain and for olives. On the third, five signs for cloth, told apart by how many fringes each one has. On the fourth, the sign for hides. The ring has no numbers at all.
+
+Nobody can read the words. But [[m:sceptre#0|the things on the ring]] are clear: twelve animals, the vessels to pour with, grain, olives, cloth and hides. The excavators suggest it lists what a ceremony needed, perhaps a feast, and was meant to help someone remember it, the way some Hittite ritual texts did.
+
+{{The Keeper does not need to read it. She knows it by heart: twelve animals, ten vessels, the grain, the oil, five cloths, the hides. She runs her thumb around the ring the way you check a shopping list you have already memorised.}}`,
+  clay:`Ring, face A: 12 quadrupeds facing left, each in its own panel, about 18 signs and at least ten vessels, a rhyton and a tripod among them. Face B: six sign groups, then the signs for grain and olives. Face C: at least nine sign groups and five cloth signs, distinguished by their fringes. Face D: about nine signs, with the sign for hides. No numerals on the ring.`},
+
+{ id:"handle", era:"The festival · the shrine room", t:"What it cost",
+  view:"kn_site", people:{steward:"an"}, pulse:["an"], card:{tabs:["sceptre"]},
+  prose:`[[m:sceptre#1|The handle]] is different. Its signs are smaller, and it is an account: numbers and fractions, vessels, a hide, and the signs for a boar and probably a pig. Where the ring seems to say what the ceremony needs, the handle seems to say how much of it there was.
+
+That makes the rod an odd and lovely object: a sacred thing, held up in a shrine, with its bill written on the handle.
+
+{{The Steward reads the handle and frowns, as stewards do. Twelve animals is a great many animals. The boar alone took three men and two days to bring down from the hills, and he has written that down too, somewhere, in a hand nobody else can read.}}`,
+  clay:`Handle: an accounting text with numerals and fractions. One face has two vessel signs and the signs numbered *180 and *181; another the sign for hides; another the signs for a boar and probably a pig; the last two vessels, units and six different fraction signs.`},
+
+{ id:"climb", era:"The festival · before dawn", t:"Up the mountain",
+  view:"knio", people:{keeper:"kn",cup:"kn",steward:"kn"}, route:true, pulse:["kn","io"], card:null,
+  prose:`From Knossos the mountain is a walk of a few hours: south up the valley, past the town at Archanes at its foot, then up to the summit ridge, about eight hundred metres above the sea.
+
+Mountaintop sanctuaries like this one are found all over Crete. People climbed to them with offerings. At Iouktas the finds include clay figures of people and animals, stone horns, stone altars and bronze double axes.
+
+{{The procession leaves before dawn. The animals go first. The Cupbearer carries the rhyton in both hands and does not look anywhere but at his feet. The Keeper walks with the rod wrapped in cloth: it is too precious to carry bare, and she will not lift it until the top.}}`,
+  pops:[{at:"ar",d:3600,t:"Archanes",h:"A Minoan town at the foot of Iouktas."},{at:"io",d:6800,t:"The summit",h:"The sanctuary sits on the highest point of the ridge."}]},
+
+{ id:"summit", era:"Iouktas · the summit", t:"The words on the stone",
+  view:"io_site", people:{keeper:"io",cup:"io",steward:"io"}, pulse:["io"], card:{tabs:["IOZA2"]},
+  prose:`Among the offerings left on Iouktas were stone vessels and offering tables, and on some of them people carved words in Linear A. Sixteen inscriptions are known from the mountain. Most are broken. Put together, they keep returning to the same run of words, which scholars call the libation formula, because it turns up on vessels used for pouring.
+
+The fullest is IO Za 2: [[m:IOZA2#0|a-ta-i-*301-wa-ja]], [[m:IOZA2#1|ja-di-ki-tu]], [[m:IOZA2#2|ja-sa-sa-ra-me]], [[m:IOZA2#3|u-na-ka-na-si]], [[m:IOZA2#4|i-pi-na-ma]], [[m:IOZA2#5|si-ru-te]], and then [[m:IOZA2#6|ta-na-ra-te-u-ti-nu]] and [[m:IOZA2#7|i-da]], where the stone breaks off.
+
+No one can translate it. But it is plainly a formula: the same words, in the same order, carved by different hands at different shrines, the way the opening words of a prayer stay the same in every church. The word ja-sa-sa-ra-me, with small differences of spelling, is on 13 objects from seven different places. Many scholars take it for the name of a goddess, though nobody knows which. And some have heard in that last word, i-da, the name of Ida, the great mountain on the western skyline.
+
+{{The Keeper lifts the rod at last. The Cupbearer pours. Someone says the words aloud, the way they have been said on this mountain for longer than anyone can remember, and nobody there thinks of them as a puzzle. They are simply the right words.}}`,
+  clay:`IO Za 2, a stone vessel from the Iouktas peak sanctuary: A-TA-I-*301-WA-JA · JA-DI-KI-TU · JA-SA-SA-RA-[ME] · [U-NA-KA-NA]-SI · I-PI-NA-MA · SI-RU-TE · TA-NA-RA-TE-U-TI-NU · I-DA-[ . Square brackets are signs restored by editors. Counts here (16 Iouktas inscriptions; the name on 13 objects at 7 sites) are ours, from a digital compilation of the Linear A corpus.`,
+  pops:[{at:"ida",d:5600,t:"Mount Ida",h:"Crete's highest mountain, on the western skyline."}]},
+
+{ id:"town2", era:"Knossos · after the festival", t:"The same name in the town",
+  view:"knio", zooms:[["kn_site",3000]], people:{keeper:"an"}, pulse:["kn"], card:{tabs:["KNZA10"]},
+  prose:`The same name turns up in Knossos itself. A stone vessel from the town, KN Za 10, carries [[m:KNZA10#1|ja-sa-sa-ra-ma]], ending in -ma instead of -me. Whoever was named on the mountain was named in the town as well.
+
+That is as close as the record comes to joining the rod and the mountain: the same name, perhaps the same goddess, in both places. It is not the same object, or the same day, or the same people. Nothing on the rod has been read as her name.
+
+{{Back in the shrine room, the Keeper wraps the rod and lays it in the pit. Next year she will run her thumb around it again: twelve animals, ten vessels, the grain, the oil, five cloths, the hides.}}`,
+  clay:`KN Za 10, a stone vessel from Knossos (LM IA): ]TA-NU-MU-TI · JA-SA-SA-RA-MA · NA · DA-WA-[?]-DU-WA-TO · I-JA[ .`},
+
+{ id:"found", era:"Today", t:"What was left",
+  view:"central", people:{}, pulse:["kn","io","ht"], card:null,
+  prose:`The rod was found in pieces, and put back together by conservators. The excavators published it in 2024. It may change how Linear A is read: almost everything else in the script is accounts on clay, and this is something else, written slowly and carefully on a precious object for a ceremony.
+
+On the mountain, the sanctuary's remains are still on the highest point of the ridge, inside a fence. Across the island at Hagia Triada, some generations later, Kupanu's tablets would be written in the same script, by scribes who may never have climbed Iouktas. Two worlds on one island: one counting, one praying, and both in Linear A.
+
+{{The Keeper's name is not on the rod, as far as anyone can tell. But somebody's thumb wore the ivory smooth.}}`,
+  pops:[{at:"ht",d:3000,t:"Hagia Triada",h:"Kupanu's town, on the other side of Crete's mountains."}]},
+
+{ id:"ledger", era:"How this was put together", t:"What's real, what's ours",
+  view:"knio", people:{}, pulse:["kn","io"], card:null, ledger:true,
+  prose:`Everything in plain text comes from the excavation reports and the published readings. Everything in dotted purple is ours. Below is the full account, and what the story quietly assumes.`},
+];
+const SAT=[["sat/sat_z9.jpg",21.0,33.2,29.0,37.2],["sat/sat_z12.jpg",24.95,35.15,25.35,35.40],["sat/sat_z14.jpg",25.10,35.22,25.20,35.315],["sat/sat_z15_kn.jpg",25.150,35.289,25.176,35.307],["sat/sat_z16_io.jpg",25.135,35.233,25.153,35.247]];
+const PHOTO={};
+const PHOTOCREDIT="";
+const PLACEPHOTO={};
+
+// ---------- engine ----------
+const svg=d3.select("#map"), overlay=document.getElementById("overlay"), wrap=document.getElementById("mapwrap");
+const gRoot=svg.append("g"), gLand=gRoot.append("g"), gRoute=gRoot.append("g");
+const card=document.getElementById("card"), story=document.getElementById("story");
+const isMobile=()=>window.innerWidth<=760;
+let proj, path, land, boxes, cur=-1, playing=false, timers=[], curT=d3.zoomIdentity, sceneT0=0, animEnd=0;
+const COL={k:"var(--gold)",c:"var(--teal)",term:"var(--blue)",item:"var(--purple)"};
+
+function rewind(f){ if(d3.geoArea(f)>2*Math.PI){ f.geometry.coordinates.forEach(p=>p.forEach(r=>r.reverse())); } return f; }
+Promise.all([d3.json("crete-10m.json"),d3.json("boxes.json")]).then(([l,b])=>{ land=rewind(l); boxes=b; setup(); buildDots(); });
+
+function setup(){
+  const W=wrap.clientWidth,H=wrap.clientHeight;
+  proj=d3.geoMercator().fitExtent([[0,0],[W,H]],{type:"MultiPoint",coordinates:VIEWS.crete});
+  path=d3.geoPath(proj);
+  gLand.selectAll("*").remove();
+  const sg=gLand.append("g").attr("class","satg");
+  const defs=gLand.append("defs");
+  SAT.forEach(([f,w,so,e,n],j)=>{ const a=proj([w,n]),b=proj([e,so]), W=b[0]-a[0], H=b[1]-a[1];
+    const im=sg.append("image").attr("class","satimg").attr("href",f).attr("x",a[0]).attr("y",a[1]).attr("width",W).attr("height",H).attr("preserveAspectRatio","none");
+    { const fe=Math.min(W,H)*(j?0.06:0.04);
+      defs.append("filter").attr("id","sb"+j).attr("x","-20%").attr("y","-20%").attr("width","140%").attr("height","140%").append("feGaussianBlur").attr("stdDeviation",fe/2);
+      defs.append("mask").attr("id","sm"+j).attr("maskUnits","userSpaceOnUse").attr("x",a[0]-fe).attr("y",a[1]-fe).attr("width",W+2*fe).attr("height",H+2*fe)
+        .append("rect").attr("x",a[0]+fe).attr("y",a[1]+fe).attr("width",W-2*fe).attr("height",H-2*fe).attr("fill","white").attr("filter",`url(#sb${j})`);
+      im.attr("mask",`url(#sm${j})`); } });
+  gLand.append("path").attr("class","grat").attr("d",path(d3.geoGraticule().step([0.5,0.5])()));
+  gLand.append("path").datum(land).attr("class","land").attr("d",path);
+  const cp=gLand.append("clipPath").attr("id","landclip"); cp.append("path").datum(land).attr("d",path);
+  const rg=gLand.append("g").attr("clip-path","url(#landclip)");
+  [[24.76,35.21,0.15,0.07],[24.62,35.27,0.08,0.04],[25.05,34.985,0.13,0.025]].forEach(([lo,la,rx,ry])=>{
+    const c=proj([lo,la]),e=proj([lo+rx,la+ry]); rg.append("ellipse").attr("class","relief").attr("cx",c[0]).attr("cy",c[1]).attr("rx",Math.abs(e[0]-c[0])).attr("ry",Math.abs(e[1]-c[1]));
+  });
+  drawOverlay();
+}
+window.addEventListener("resize",()=>{ if(!land)return; setup(); if(cur>=0){ applyView(SCENES[cur],0); gRoute.selectAll("path").each(function(){d3.select(this).attr("d",line(d3.select(this).datum()));}); } });
+
+function cardW(){ const W=wrap.clientWidth; return (!isMobile()&&card.classList.contains("show")&&!card.classList.contains("wide"))?Math.min(400,W*.44)+24:0; }
+function cardH(){ return (!isMobile()&&card.classList.contains("show")&&card.classList.contains("wide"))?wrap.clientHeight*.46+24:0; }
+function viewTransform(v){
+  const W=wrap.clientWidth,H=wrap.clientHeight-cardH(), cw=cardW();
+  const a=proj(VIEWS[v][0]),b=proj(VIEWS[v][1]);
+  const dx=Math.abs(b[0]-a[0]),dy=Math.abs(b[1]-a[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
+  const aw=W-cw, k=Math.min(aw/dx,H/dy)*0.92;
+  return d3.zoomIdentity.translate(aw/2-k*cx,H/2-k*cy).scale(k);
+}
+function applyView(s,ms){
+  const t=viewTransform(s.view), from=curT, W=wrap.clientWidth, H=wrap.clientHeight;
+  if(!ms){curT=t;gRoot.attr("transform",t);positionOverlay();return;}
+  const interp=d3.interpolateZoom([(W/2-from.x)/from.k,(H/2-from.y)/from.k,W/from.k],[(W/2-t.x)/t.k,(H/2-t.y)/t.k,W/t.k]);
+  d3.select(gRoot.node()).transition().duration(ms).ease(d3.easeCubicInOut).tween("z",()=>u=>{
+    const [x,y,w]=interp(u),k=W/w; curT=d3.zoomIdentity.translate(W/2-k*x,H/2-k*y).scale(k);
+    gRoot.attr("transform",curT); positionOverlay();
+  });
+}
+const P=ll=>curT.apply(proj(ll));
+
+// ---- overlay
+const els={places:{},labels:[],people:{},pops:[],movers:[],fire:null};
+let REL=new Set(['kn']);
+function drawOverlay(){
+  overlay.innerHTML=""; els.places={};els.labels=[];els.people={};els.pops=[];els.movers=[];
+  LABELS.forEach(l=>{const d=document.createElement("div");d.className="lbl"+(l.sea?" sea":"");d.textContent=l.t;overlay.appendChild(d);els.labels.push([d,l.ll]);});
+  for(const [k,p] of Object.entries(PLACES)){
+    const d=document.createElement("div");d.className="place"+(p.fic?" fic":"")+(p.sea?" sea":"");
+    d.innerHTML=`<div class="dot"></div><div class="nm">${p.n}${p.s?` <small>${p.s}</small>`:""}${p.fic?` <small>(invented)</small>`:""}</div>`;
+    overlay.appendChild(d);els.places[k]=d;
+    if(PLACEPHOTO[k]) d.addEventListener("click",()=>{ const ph=PHOTO[PLACEPHOTO[k]]; pop({at:k,life:7000,t:ph.t,h:`${ph.c}<img src="sites/${PLACEPHOTO[k]}.jpg" alt="">`}); });
+  }
+  for(const [k,p] of Object.entries(PEOPLE)){
+    const d=document.createElement("div");d.className="who "+p.cls;d.style.opacity=0;d.title=p.tip;
+    d.innerHTML=`<div class="tok"${p.img?` style="background-image:url(cast/${p.img}.jpg)"`:""}>${p.img?"":p.i}</div><div class="tg">${p.n}${p.fic?" <em>invented</em>":""}</div>`;
+    overlay.appendChild(d);els.people[k]={el:d,at:null};
+  }
+  const f=document.createElement("div");f.className="fire";overlay.appendChild(f);els.fire=f;
+  const pl=document.createElement("div");pl.className="plume";overlay.appendChild(pl);els.plume=pl;
+  positionOverlay();
+}
+function setPos(el,ll,ox=0,oy=0){const p=P(ll);el.style.left=(p[0]+ox)+"px";el.style.top=(p[1]+oy)+"px";}
+function positionOverlay(){
+  if(!proj)return;
+  els.labels.forEach(([d,ll])=>setPos(d,ll));
+  const shown=[], rl=[...REL], rank=k=>{const i=rl.indexOf(k);return i<0?99:i;};
+  for(const key of Object.keys(els.places).sort((a,b)=>rank(a)-rank(b))){
+    const d=els.places[key], pl=PLACES[key]; setPos(d,pl.ll);
+    const vis=!pl.fic||REL.has(key); d.style.display=vis?"":"none"; if(!vis) continue;
+    const p=P(pl.ll), clash=shown.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<62);
+    d.querySelector(".nm").style.visibility=clash?"hidden":"visible"; if(!clash) shown.push(p);
+  }
+  const groups={};
+  for(const [key,o] of Object.entries(els.people)) if(o.at)(groups[o.at]=groups[o.at]||[]).push(key);
+  const W=wrap.clientWidth, cw=cardW(), mob=isMobile();
+  for(const [at,keys] of Object.entries(groups)){
+    keys.forEach((key,i)=>{
+      const n=keys.length, cols=Math.min(n,mob?3:4), row=Math.floor(i/cols), col=i%cols, inRow=Math.min(cols,n-row*cols), sp=mob?60:74;
+      const p=P(PLACES[at].ll), cx=Math.max(44+(inRow-1)/2*sp, Math.min(W-cw-44-(inRow-1)/2*sp, p[0]));
+      const el=els.people[key].el; el.style.left=(cx+(col-(inRow-1)/2)*sp)+"px"; el.style.top=(p[1]+38+row*60)+"px";
+    });
+  }
+  els.pops.forEach(o=>placePop(o));
+  if(els.fire&&els.fire.dataset.at) setPos(els.fire,PLACES[els.fire.dataset.at].ll);
+  if(els.plume&&PLACES.cal) setPos(els.plume,PLACES.cal.ll);
+  els.movers.forEach(m=>{ if(m.pt){const p=curT.apply(m.pt);m.el.style.left=p[0]+"px";m.el.style.top=p[1]+"px";} });
+}
+function placePop(o){
+  const p=P(PLACES[o.at].ll), W=wrap.clientWidth, cw=cardW();
+  o.el.style.left=Math.max(130,Math.min(W-cw-130,p[0]))+"px"; o.el.style.top=Math.max(160,p[1])+"px";
+}
+function pop(p){
+  const d=document.createElement("div");d.className="pop"+(p.fic?" fic":"");
+  d.innerHTML=`<span class="t">${p.t}</span>${p.h}`;overlay.appendChild(d);
+  const o={el:d,at:p.at};els.pops.push(o);placePop(o);
+  requestAnimationFrame(()=>d.classList.add("show"));
+  timers.push(setTimeout(()=>d.classList.remove("show"),p.life||9000));
+}
+function setPeople(map){ for(const [k,o] of Object.entries(els.people)){ const at=map[k]; o.at=at||null; o.el.style.opacity=at?1:0; } positionOverlay(); }
+
+// ---- routes
+const line=pts=>d3.line().curve(d3.curveCatmullRom.alpha(.5))(pts.map(ll=>proj(ll)));
+function animateRoute(pts,cls,dur,emoji){
+  const p=gRoute.append("path").datum(pts).attr("class","route "+cls).attr("d",line(pts));
+  const node=p.node(),L=node.getTotalLength(), dashed=cls==="walk";
+  if(!dashed) p.attr("stroke-dasharray",L+" "+L).attr("stroke-dashoffset",L); else p.style("opacity",0);
+  const m=document.createElement("div");m.className="mover";m.textContent=emoji||"";overlay.appendChild(m);
+  const mo={el:m,pt:null};els.movers.push(mo);
+  const t0=performance.now();m.style.opacity=1;
+  function step(now){
+    const u=Math.min(1,(now-t0)/dur), e=d3.easeCubicInOut(u);
+    if(!dashed) p.attr("stroke-dashoffset",L*(1-e)); else p.style("opacity",Math.min(1,u*3));
+    const q=node.getPointAtLength(L*e); mo.pt=[q.x,q.y];
+    const s=curT.apply(mo.pt); m.style.left=s[0]+"px"; m.style.top=s[1]+"px";
+    if(u<1) mo.raf=requestAnimationFrame(step); else setTimeout(()=>{m.style.opacity=0;},900);
+  }
+  mo.raf=requestAnimationFrame(step);
+}
+
+// ---- tablet drawings
+function itemRegion(key,i){
+  const x=boxes[key].boxes[i], all=[...x.boxes]; if(x.count) all.push(x.count); if(x.count2) all.push(x.count2);
+  return [Math.min(...all.map(b=>b[0])),Math.min(...all.map(b=>b[1])),Math.max(...all.map(b=>b[2])),Math.max(...all.map(b=>b[3]))];
+}
+function itemShapes(key,i,sw){
+  const x=boxes[key].boxes[i]; let s="";
+  x.boxes.forEach(bb=>s+=`<rect class="hb show ${x.role}" x="${bb[0]}" y="${bb[1]}" width="${bb[2]-bb[0]}" height="${bb[3]-bb[1]}" rx="12" style="stroke-width:${sw}px"/>`);
+  ["count","count2"].forEach(ck=>{ if(x[ck]){const c=x[ck]; s+=`<rect class="hb show n" x="${c[0]}" y="${c[1]}" width="${c[2]-c[0]}" height="${c[3]-c[1]}" rx="10" style="stroke-width:${sw*.8}px"/>`;} });
+  return s;
+}
+function markCropSVG(key,i){
+  const b=boxes[key], r=itemRegion(key,i), pad=50;
+  const vx=Math.max(0,r[0]-pad), vy=Math.max(0,r[1]-pad), vw=Math.min(b.W,r[2]+pad)-vx, vh=Math.min(b.H,r[3]+pad)-vy;
+  return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet"><image href="${b.file}" width="${b.W}" height="${b.H}"/>${itemShapes(key,i,Math.max(6,vh/22))}</svg>`;
+}
+function tabletSVG(key){
+  const b=boxes[key], labs=LAB[key]||[], fs=Math.round(Math.min(b.W,b.H*1.7)/17);
+  let s=`<svg viewBox="0 0 ${b.W} ${b.H}" xmlns="http://www.w3.org/2000/svg"><image href="${b.file}" x="0" y="0" width="${b.W}" height="${b.H}"/>`;
+  const items=b.boxes.map((x,i)=>{
+    const lab=labs[i]||{t:x.text}, parts=[];
+    x.boxes.forEach(bb=>parts.push(`<rect class="hb ${x.role}" x="${bb[0]}" y="${bb[1]}" width="${bb[2]-bb[0]}" height="${bb[3]-bb[1]}" rx="14"/>`));
+    const bb=x.boxes[0], ty=Math.max(fs,bb[1]-fs*.35), endA=bb[0]>b.W*.5;
+    parts.push(`<text class="ht" x="${endA?bb[2]:bb[0]}" y="${ty}" text-anchor="${endA?'end':'start'}" style="font-size:${x.role==='k'?fs*1.25:fs*.82}px;fill:${COL[x.role]};stroke-width:${fs/4}px">${lab.t}</text>`);
+    ["count","count2"].forEach((ck,j)=>{ if(x[ck]){ const c=x[ck], nl=j?lab.n2:lab.n;
+      parts.push(`<rect class="hb n" x="${c[0]}" y="${c[1]}" width="${c[2]-c[0]}" height="${c[3]-c[1]}" rx="10"/>`);
+      const nr=c[2]>b.W*.82;
+      if(nl) parts.push(`<text class="ht" x="${nr?c[2]:(c[0]+c[2])/2}" y="${c[3]+fs*1.05}" text-anchor="${nr?'end':'middle'}" style="font-size:${fs}px;fill:var(--red);stroke-width:${fs/4}px">${nl}</text>`);
+    }});
+    return {i,html:parts.join(""),k:x.role==='k'};
+  });
+  items.slice().sort((a,c)=>(a.k-c.k)||(a.i-c.i)).forEach((o,n)=>{ s+=`<g data-n="${n}" data-i="${o.i}" class="${o.k?'kg':''}">${o.html}</g>`; });
+  return s+"</svg>";
+}
+function nameCropSVG(key,idx,signs){
+  const b=boxes[key], bb=b.boxes[idx].boxes[0], pad=40;
+  const vx=bb[0]-pad,vy=bb[1]-pad,vw=bb[2]-bb[0]+2*pad,vh=bb[3]-bb[1]+2*pad+(signs?(bb[3]-bb[1])*.45:0);
+  let s=`<svg viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet"><image href="${b.file}" width="${b.W}" height="${b.H}"/>`;
+  if(signs){ const w=(bb[2]-bb[0])/3, fs=(bb[3]-bb[1])/4.2; signs.forEach((g,i)=>{
+      s+=`<g data-n="${i}"><rect class="hb k" x="${bb[0]+i*w+6}" y="${bb[1]}" width="${w-12}" height="${bb[3]-bb[1]}" rx="10" style="stroke-width:${fs/7}px"/>`+
+         `<text class="ht" x="${bb[0]+i*w+w/2}" y="${bb[3]+fs*1.25}" text-anchor="middle" style="font-size:${fs}px;fill:var(--gold);stroke-width:${fs/5}px">${g}</text></g>`; }); }
+  return s+"</svg>";
+}
+function revealIn(container,step,delay){
+  const gs=[...container.querySelectorAll("g[data-n]")].sort((a,b)=>a.dataset.n-b.dataset.n);
+  gs.forEach((g,i)=>timers.push(setTimeout(()=>g.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show")),delay+i*step)));
+  const end=delay+gs.length*step, sv=container.querySelector("svg");
+  if(sv&&sv.querySelector("g.kg")) timers.push(setTimeout(()=>{ if(!sv.querySelector("g.sel")){ sv.querySelectorAll("g.kg").forEach(g=>g.classList.add("sel")); sv.classList.add("spot"); } },end+1200));
+  return end;
+}
+const KEYS=`<div class="keys"><span><i class="chip" style="background:var(--gold)"></i>in focus</span><span><i class="chip" style="background:var(--teal)"></i>people</span><span><i class="chip" style="background:var(--blue)"></i>places</span><span><i class="chip" style="background:var(--purple)"></i>things</span></div>`;
+const imgCredit=key=>{const m=(boxes[key]||{}).meta||{};return `Image: ${m.artist?m.artist+", ":""}${m.lic||""}${m.page?`, <a href="${m.page}" target="_blank" rel="noopener">${m.page.includes("sigla")?"SigLA":m.page.includes("worldhistory")?"World History Encyclopedia":"source"}</a>`:""}.`;};
+const isTab=k=>k.startsWith("THE");
+const CREDIT=`Tap the picture to see it large.`;
+let cardKey=null, cardTabs=[];
+function openTab(key,stagger){
+  const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf"), info=TAB[key]||{};
+  if(!cardTabs.includes(key)) cardTabs.push(key);
+  cardKey=key;
+  ch.innerHTML=`<b>${info.n||key}</b>${info.s} · ${info.f}`+(cardTabs.length>1?`<div class="tabs">${cardTabs.map(t=>`<span data-k="${t}" class="${t===key?'on':''}">${(TAB[t]||{}).n||t}</span>`).join("")}</div>`:"");
+  card.classList.toggle("wide", boxes[key].W/boxes[key].H>2.2 && !isMobile());
+  ch.querySelectorAll(".tabs span").forEach(sp=>sp.onclick=()=>openTab(sp.dataset.k,true));
+  cb.innerHTML=tabletSVG(key); cf.innerHTML=KEYS+imgCredit(key)+` Tap the picture to see it large.`;
+  card.classList.add("show");
+  if(stagger) return revealIn(cb,400,stagger===true?150:stagger);
+  cb.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show")); return 0;
+}
+function showCard(s,delay){
+  cardKey=null; cardTabs=[];
+  if(!s.card){card.classList.remove("show","wide");return;}
+  if(s.card.name){
+    const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf");
+    ch.innerHTML=`<b>His name, as a scribe drew it</b>HT 117a · read left to right: KU · PA₃ · NU`;
+    cb.innerHTML=nameCropSVG("HT 117a",1,["ku","pa₃","nu"]);
+    cf.innerHTML=`The signs are read using their Linear B look-alikes. The sound values are good; the meaning is unknown.<br>Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA.`;
+    card.classList.add("show"); revealIn(cb,700,delay); return;
+  }
+  cardTabs=s.card.tabs.filter(t=>boxes[t]); if(!cardTabs.length){card.classList.remove("show","wide");return;} openTab(cardTabs[0],delay);
+}
+card.querySelector(".cb").addEventListener("click",()=>{const b=card.querySelector(".enl");if(b)b.click();});
+
+// ---- marks in the prose
+function activateMark(key,i,scroll){
+  if(!boxes||!boxes[key]) return;
+  if(cardKey!==key) openTab(key,false);
+  const sv=card.querySelector(".cb svg");
+  sv.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show"));
+  sv.querySelectorAll("g[data-n]").forEach(g=>g.classList.toggle("sel",g.dataset.i==i));
+  sv.classList.add("spot");
+  story.querySelectorAll(".mk.lit").forEach(m=>m.classList.remove("lit"));
+  story.querySelectorAll(`.mk[data-k="${key}"][data-i="${i}"]`).forEach(m=>m.classList.add("lit"));
+  story.querySelectorAll(`.mkfig[data-k="${key}"][data-i="${i}"]`).forEach(f=>{ f.classList.add("on"); if(scroll) setTimeout(()=>f.scrollIntoView({block:"nearest",behavior:"smooth"}),350); });
+}
+
+// ---- prose → sentences
+function renderMark(t,fic){
+  const m=t.match(/^\[\[m:([^#]+)#(\d+)\|([^\]]+)\]\]$/); if(!m) return "";
+  return `<span class="mk${fic?' fic':''}" data-k="${m[1]}" data-i="${m[2]}">${m[3]}</span>`;
+}
+function toSentences(par){
+  const toks=par.match(/\{\{|\}\}|\[\[[^\]]+\]\]|<[^>]+>|[^{}\[<]+|[{}\[<]/g)||[];
+  const out=[]; let buf="", fic=false, pend=false;
+  const push=()=>{ if(buf.replace(/<[^>]+>/g,"").trim()) out.push(buf.trim()); buf=""; pend=false; };
+  const wrapT=(t)=>fic&&t.trim()?`<span class="fic">${t}</span>`:t;
+  for(const t of toks){
+    if(t==="{{"){fic=true;continue;} if(t==="}}"){fic=false;continue;}
+    if(t.startsWith("[[")){ if(pend) push(); buf+=renderMark(t,fic); continue; }
+    if(t.startsWith("<")){ buf+=t; continue; }
+    let text=t;
+    if(pend){ if(/^\s/.test(text)) push(); else pend=false; }
+    const re=/[.!?][”"’)]?(\s+|$)/g; let last=0,m;
+    while((m=re.exec(text))){
+      const end=m.index+m[0].length; buf+=wrapT(text.slice(last,end)); last=end;
+      if(m[1].length) push(); else pend=true;
+      if(end>=text.length) break;
+    }
+    if(last<text.length) buf+=wrapT(text.slice(last));
+  }
+  push(); return out;
+}
+function castFig(id){
+  const c=CAST[id], nm=CASTNAME[id];
+  return `<figure class="cast${id==='kupanu'?' k':''}"><img src="cast/big/${id}.jpg" alt="${c.w}"><figcaption><b>${nm}</b>is shown here as ${c.w}, ${c.src}. <em>The painting is real; the casting is ours.</em></figcaption></figure>`;
+}
+let SENTS=[];
+let KMODE="to"; try{ if(localStorage.getItem("kupanu-kiro")==="by") KMODE="by"; }catch(e){}
+const KV=str=>(str||"").replace(/<<([\s\S]*?)\|\|([\s\S]*?)>>/g,(_,a,b)=>KMODE==="to"?a:b);
+const hasV=s=>/<<[\s\S]*?\|\|/.test((s.t||"")+(s.prose||"")+(s.clay||""));
+function kiroSwitch(){
+  return `<div class="kiro" role="group" aria-label="Which way the KI-RO debts ran"><span>KI-RO read as:</span><button data-m="to" class="${KMODE==='to'?'on':''}">the house owed them</button><button data-m="by" class="${KMODE==='by'?'on':''}">they owed the house</button></div>`;
+}
+function renderScene(s){
+  let n=0, html=`<div class="era">${s.era}</div><h2><span class="sn" data-s="${n++}">${KV(s.t)}</span></h2>`;
+  if(hasV(s)) html+=kiroSwitch();
+  KV(s.prose).split(/\n\s*\n/).forEach(par=>{
+    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).replace(/\[\[p:(\w+)\]\]/g,(_,id)=>{const ph=PHOTO[id];figs+=`<figure class="photo${ph.veil?" veil":""}"><img src="sites/${id}.jpg" alt="${ph.t}"><figcaption><b>${ph.t}</b>${ph.c} <span style="color:var(--muted)">${ph.cr||PHOTOCREDIT}.</span></figcaption></figure>`;return "";}).trim();
+    const sents=toSentences(par), marks=[];
+    const body=sents.map(x=>`<span class="sn" data-s="${n++}">${x}</span>`).join(" ");
+    (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&boxes[m[1]]&&boxes[m[1]].boxes[m[2]]&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
+    html+=`<p>${figs}${body}</p>`;
+    if(marks.length) html+=`<div class="mkfigs">${marks.map(([k,i])=>{ const lab=(LAB[k]&&LAB[k][i])||{t:boxes[k].boxes[i].text};
+      return `<figure class="mkfig" data-k="${k}" data-i="${i}"><div class="in">${markCropSVG(k,+i)}<figcaption><b>${lab.t}</b>${(TAB[k]||{}).n||k}${k==="sceptre"?"":"<br>on the stone"}</figcaption></div></figure>`;}).join("")}</div>`;
+  });
+  if(s.clay) html+=`<div class="clay"><span class="lab">From the record</span>${KV(s.clay)}</div>`;
+  if(s.ledger) html+=ledgerHTML();
+  story.innerHTML=html;
+  SENTS=[...story.querySelectorAll(".sn")];
+  story.querySelectorAll(".kiro button").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); setKmode(b.dataset.m); }));
+  story.querySelectorAll(".mk").forEach(m=>{
+    m.addEventListener("mouseenter",()=>activateMark(m.dataset.k,m.dataset.i,false));
+    m.addEventListener("click",e=>{e.stopPropagation();activateMark(m.dataset.k,m.dataset.i,true);});
+  });
+  SENTS.forEach((el,j)=>el.addEventListener("click",()=>{ if(playing) narrateFrom(j); }));
+  if(!playing) story.querySelectorAll(".mkfig").forEach(f=>f.classList.add("on"));
+}
+
+// ---- narration (voice or silent timing)
+const synth=window.speechSynthesis; let voiceOn=false, voice=null, narrId=0, si=-1, narrTimer=null, advTimer=null;
+function pickVoice(){
+  if(!synth) return; const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const pref=[/Natural/i,/Google UK English Male/i,/Daniel/i,/Google US English/i,/Samantha/i,/Aria/i,/Guy/i,/Serena/i];
+  for(const p of pref){const v=vs.find(v=>p.test(v.name)); if(v){voice=v;return;}} voice=vs[0]||null;
+}
+if(synth){ pickVoice(); synth.onvoiceschanged=pickVoice; }
+const V={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo"};
+function syl(word){ return word.replace(/[₂₃]/g,"").replace(/-\*\d+/g,"").toLowerCase().split("-").map(sy=>{
+  const m=sy.match(/^([^aeiou]*)([aeiou])$/); return m?(m[1]==="j"?"y":m[1])+V[m[2]]:sy; }).join("-"); }
+function speechText(el){
+  let t=el.textContent;
+  t=t.replace(/\bKupanu's\b/g,"Koo-pah-noo's").replace(/\bKupanus\b/g,"Koo-pah-noos").replace(/\bKupanu\b/g,"Koo-pah-noo");
+  t=t.replace(/\bHT (\d+)([ab])?\b/g,(_,n,l)=>`H T ${n}${l?" "+l.toUpperCase():""}`).replace(/\bPH (\d+)a\b/g,"P H $1 A");
+  t=t.replace(/(\d+)½/g,"$1 and a half");
+  t=t.replace(/\b[A-Za-z]{1,2}[₂₃]?(?:-[A-Za-z]{1,2}[₂₃]?)+(?:-\*\d+)?/g,w=>syl(w)).replace(/\bKI\b/g,"kee");
+  t=t.replace(/Iouktas/g,"Yook-tahs").replace(/Knossos/g,"Knoss-oss").replace(/Archanes/g,"Ar-kha-nes").replace(/Anetaki/g,"Ah-neh-tah-kee").replace(/rhyton/g,"rye-ton").replace(/Psiloritis/g,"Psee-lo-ree-tis");t=t.replace(/Akrotiri/g,"Ak-roh-tee-ree").replace(/\bThera\b/g,"Thee-rah").replace(/Çeşme/g,"Chesh-meh").replace(/Marinatos/g,"Mah-ree-nah-toss").replace(/Doumas/g,"Doo-mass").replace(/\bFira\b/g,"Fee-rah").replace(/Anafi/g,"Ah-nah-fee").replace(/ikria/g,"ick-ree-ah").replace(/Room 4a/g,"Room 4 A").replace(/Room 3a/g,"Room 3 A");
+  t=t.replace(/Hagia Triada/g,"Ah-ya Tree-ah-da").replace(/Phaistos/g,"Fy-stoss").replace(/Kaudos/g,"Kow-doss").replace(/Kommos/g,"Koh-moss").replace(/Mesara/g,"Meh-sah-rah").replace(/\bPA₃\b|PA₃/g,"pah").replace(/\bKU, /g,"koo, ").replace(/ and NU\b/,"and noo").replace(/BC/g,"B C").replace(/→/g,"to").replace(/\*\d+/g,"");
+  return t;
+}
+function setProg(){ document.getElementById("progbar").style.width=(SENTS.length?Math.max(0,(si+1)/SENTS.length*100):0)+"%"; }
+function stopNarr(){ narrId++; clearTimeout(narrTimer); if(synth) synth.cancel(); }
+function narrateFrom(i){
+  stopNarr(); clearTimeout(advTimer);
+  if(i>=SENTS.length){ si=SENTS.length-1; setProg(); sceneDone(); return; }
+  si=i; setProg();
+  SENTS.forEach(e=>e.classList.remove("cur")); const el=SENTS[i]; el.classList.add("cur");
+  el.scrollIntoView({block:"center",behavior:"smooth"});
+  const mks=[...el.querySelectorAll(".mk")];
+  mks.forEach((m,j)=>timers.push(setTimeout(()=>{ if(si===i) activateMark(m.dataset.k,m.dataset.i,false); }, 400+j*1600)));
+  const my=++narrId;
+  const words=el.textContent.split(/\s+/).length;
+  if(voiceOn&&synth&&voice!==undefined){
+    const u=new SpeechSynthesisUtterance(speechText(el)); if(voice) u.voice=voice; u.rate=.95; u.pitch=1;
+    let done=false; const fin=()=>{ if(done||my!==narrId) return; done=true; if(playing) narrTimer=setTimeout(()=>narrateFrom(i+1),350); };
+    u.onend=fin; u.onerror=fin;
+    window._utt=u; synth.speak(u);
+    narrTimer=setTimeout(()=>{ if(!synth.speaking&&!synth.pending) fin(); }, 4000+words*900); // safety if no end event
+  } else {
+    narrTimer=setTimeout(()=>{ if(my===narrId&&playing) narrateFrom(i+1); }, 900+words*300 + mks.length*700);
+  }
+}
+function sceneDone(){
+  if(!playing||cur>=SCENES.length-1) { if(cur>=SCENES.length-1) setPlaying(false); return; }
+  const wait=Math.max(2200, sceneT0+animEnd+1500-performance.now());
+  advTimer=setTimeout(()=>{ if(playing) go(cur+1); }, wait);
+}
+
+// ---- scenes
+function clearScene(){
+  timers.forEach(clearTimeout);timers=[]; stopNarr(); clearTimeout(advTimer);
+  gRoute.selectAll("*").remove();
+  els.movers.forEach(m=>{cancelAnimationFrame(m.raf);m.el.remove();});els.movers=[];
+  els.pops.forEach(o=>o.el.remove());els.pops=[];
+  Object.values(els.places).forEach(d=>d.classList.remove("pulse"));
+  els.fire.style.opacity=0; els.plume.style.opacity=0; document.getElementById("map").classList.remove("night");
+}
+function go(i){
+  if(i<0||i>=SCENES.length||!boxes)return;
+  clearScene(); cur=i; const s=SCENES[i]; sceneT0=performance.now(); si=-1;
+  renderScene(s); story.scrollTop=0;
+  if(isMobile()) story.appendChild(card); else wrap.appendChild(card);
+  if(s.card){ card.classList.add("show"); const k0=s.card.tabs&&s.card.tabs.find(t=>boxes[t]); card.classList.toggle("wide",!!(k0&&boxes[k0].W/boxes[k0].H>2.2&&!isMobile())); } else card.classList.remove("show","wide");
+  applyView(s,1600);
+  (s.zooms||[]).forEach(([v,d])=>timers.push(setTimeout(()=>{ if(SCENES[cur]===s) applyView(Object.assign({},s,{view:v}),2600); },d)));
+  REL=new Set(['kn',...s.pulse,...Object.values(s.people),...(s.pops||[]).map(p=>p.at),...(s.walk||[]).flat(),...(s.fire?[s.fire]:[])]);
+  if(s.sail){ REL=new Set(['shore','crete',...REL]); }
+  if(s.guesses){ ['anafi','ios','naxos'].forEach(k=>REL.add(k)); }
+  if(s.tsunami) REL.add('cesme');
+  s.pulse.forEach(k=>timers.push(setTimeout(()=>els.places[k].classList.add("pulse"),1500)));
+  const ppl=Object.assign({},s.people);
+  if(s.walk){ ppl.kupanu=s.walk[0][0]; if(ppl.pig) ppl.pig=s.walk[0][0]; if(s.id==="pig") ppl.madi="yard"; }
+  if(s.sail) for(const k of Object.keys(ppl)) ppl[k]=null;
+  setPeople(ppl);
+  animEnd=1700;
+  if(s.walk){ s.walk.forEach(([a,b])=>{
+      const pts=[PLACES[a].ll,PLACES[b].ll], mid=[(pts[0][0]+pts[1][0])/2+.004,(pts[0][1]+pts[1][1])/2+.006];
+      timers.push(setTimeout(()=>{ animateRoute([pts[0],mid,pts[1]],"walk",2600,s.movers[0]); setPeople(Object.assign({},ppl,{kupanu:null,pig:null,madi:s.id==="pig"?null:ppl.madi})); },1800));
+      timers.push(setTimeout(()=>setPeople(s.people),4500)); animEnd=4600; }); }
+  if(s.sail){
+    timers.push(setTimeout(()=>animateRoute(s.sail,"sail",5200,s.movers[0]),1800));
+    if(s.guesses) timers.push(setTimeout(()=>GUESSES.forEach(g=>gRoute.append("path").datum(g).attr("class","route guess").attr("d",line(g))),1200));
+    timers.push(setTimeout(()=>setPeople(s.people),7000)); animEnd=7100;
+  }
+  if(s.route){ timers.push(setTimeout(()=>{ animateRoute(ROUTE,"walk",6200,"🐐"); setPeople({}); },1800)); timers.push(setTimeout(()=>setPeople({keeper:"io",cup:"io",steward:"io"}),8200)); animEnd=8300; }
+  if(s.quake){ timers.push(setTimeout(()=>{wrap.classList.remove("shake");void wrap.offsetWidth;wrap.classList.add("shake");},1700)); }
+  if(s.ash){ const pl=els.plume; pl.dataset.big=s.ash==="big"?1:""; const sz=s.ash==="big"?[460,470]:[80,110];
+    pl.style.width=sz[0]/2+"px"; pl.style.height=sz[1]/2+"px"; setPos(pl,PLACES.cal.ll);
+    timers.push(setTimeout(()=>{pl.style.opacity=1;pl.style.width=sz[0]+"px";pl.style.height=sz[1]+"px"; if(s.ash==="big") document.getElementById("map").classList.add("night");},1500)); }
+  if(s.tsunami){ timers.push(setTimeout(()=>{ const c=proj(PLACES.cal.ll); [0,700,1400].forEach(d=>{ gRoute.append("circle").attr("class","wave").attr("cx",c[0]).attr("cy",c[1]).attr("r",2).transition().delay(d).duration(6000).ease(d3.easeCubicOut).attr("r",Math.abs(proj([27.3,36.4])[0]-c[0])).style("opacity",0); }); },2600)); }
+  if(s.fire){ els.fire.dataset.at=s.fire; setPos(els.fire,PLACES[s.fire].ll); timers.push(setTimeout(()=>{els.fire.style.opacity=1;document.getElementById("map").classList.add("night");},1400)); }
+  (s.pops||[]).forEach(p=>timers.push(setTimeout(()=>pop(p),p.d)));
+  showCard(s,1700);
+  updateDots(); setProg();
+  if(playing) timers.push(setTimeout(()=>{ if(playing&&cur===i&&si<0) narrateFrom(0); },1400));
+}
+function setKmode(m){
+  if(m===KMODE) return; KMODE=m; try{localStorage.setItem("kupanu-kiro",m);}catch(e){}
+  const wasPlaying=playing; stopNarr(); clearTimeout(advTimer);
+  renderScene(SCENES[cur]); buildDots(); updateDots(); si=-1; setProg();
+  if(wasPlaying) narrateFrom(0);
+}
+function ledgerHTML(){
+  return `<div class="ledger">
+   <div class="f"><h3>From the record</h3><ul>
+    <li>The cult centre of Knossos on the Anetaki plot, used for worship over a very long span</li>
+    <li>The Ivory Repository: a pit in Room 1 with pottery, a banded marble bowl, six bronze hinges, a bronze offering blade, and the ivory ring and handle</li>
+    <li>About 119 signs on the ring, the longest Linear A inscription known; no numerals on it</li>
+    <li>Ring: twelve animals, at least ten vessels including a rhyton and a tripod; grain and olives; five cloths told apart by fringes; hides</li>
+    <li>Handle: accounts with numbers and fractions; vessels, a hide, a boar and probably a pig</li>
+    <li>The excavators' suggestion that the ring records what a ceremony or feast needed, as a text to remember it by</li>
+    <li>The peak sanctuary on Iouktas and its offerings: clay figures, stone horns, altars, bronze double axes</li>
+    <li>Sixteen Linear A inscriptions from Iouktas; the libation formula, fullest on IO Za 2</li>
+    <li>ja-sa-sa-ra-me (or close spellings) on 13 objects from 7 places; ja-sa-sa-ra-ma on KN Za 10 from Knossos</li>
+   </ul></div>
+   <div class="i"><h3>Invented by us</h3><ul>
+    <li>The Keeper, the Cupbearer and the Steward</li>
+    <li>The festival, its day, and that the rod was ever carried up the mountain</li>
+    <li>Who poured, what was poured, and who said the words</li>
+    <li>That the Keeper knew the ring by heart, and the boar on the hillside</li>
+    <li>Every thought and line in purple</li>
+   </ul></div>
+   <div class="a"><h3>What the telling assumes</h3><p>Not invented facts, but frames the story needs and the record never gives.</p><ul>
+    <li>That the rod and the mountain belong to the same festival. Nothing links them but distance and one shared name</li>
+    <li>That the ring lists what a ceremony needed. That's the excavators' suggestion, offered as provisional</li>
+    <li>That the formula was spoken aloud. We only have it carved</li>
+    <li>That ja-sa-sa-ra-me names a goddess. Many think so; nobody knows</li>
+    <li>That i-da means Mount Ida. Some read it that way; it could be something else</li>
+    <li>That the twelve animals were killed for a feast. The ring shows animals; it doesn't say what happened to them</li>
+   </ul></div>
+  </div>
+  <p class="credit">The rod: A. Kanta, D. Nakassis, T. G. Palaima and M. Perna, "An archaeological and epigraphical overview of some inscriptions found in the Cult Center of the city of Knossos (Anetaki plot)", in J. Bennet, A. Karnava and T. Meißner (eds), <i>KO-RO-NO-WE-SA</i>, Ariadne Supplement Series 5 (Rethymno 2024), <a href="https://ejournals.lib.uoc.gr/Ariadne/article/view/1841/1751" target="_blank" rel="noopener">online</a>. Photo of the rod: Ph. Sapirstein, CC BY-NC-SA 4.0, via <a href="https://www.worldhistory.org/image/20265/minoan-ivory-sceptre-covered-with-two-linear-a-ins/" target="_blank" rel="noopener">World History Encyclopedia</a>; the coloured boxes are ours.</p>
+  <p class="credit">The inscriptions: readings of IO Za 2 and KN Za 10 as published (GORILA and later), shown in the Noto Sans Linear A font (SIL Open Font License), not drawings of the stones. Our counts come from a digital compilation of the Linear A corpus. Iouktas finds: summary in "Mount Juktas", Wikipedia.</p>
+  <p class="credit">Satellite imagery: Sentinel-2 cloudless 2020 by EOX IT Services (contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0; it shows today's land. Coastline: Natural Earth (public domain). Non-commercial; free to share for teaching.</p>`;
+}
+function buildDots(){
+  const d=document.getElementById("dots");
+  d.innerHTML=SCENES.map((s,i)=>`<i title="${KV(s.t).replace(/"/g,"&quot;")}" data-i="${i}"></i>`).join("");
+  d.querySelectorAll("i").forEach(x=>x.onclick=()=>go(+x.dataset.i));
+}
+function updateDots(){
+  document.querySelectorAll("#dots i").forEach((x,i)=>x.className=i===cur?"on":(i<cur?"past":""));
+  document.getElementById("count").textContent=`${cur+1} / ${SCENES.length}`;
+}
+function setPlaying(p){
+  playing=p; document.getElementById("play").textContent=p?"❚❚ Pause":"▶ Play";
+  if(p){ story.querySelectorAll(".mkfig").forEach(f=>{ if(!f.classList.contains("on")) return; });
+    if(cur>=0){ clearTimeout(advTimer); narrateFrom(Math.max(0,si)); } }
+  else { stopNarr(); clearTimeout(advTimer); }
+}
+function setVoice(on){
+  voiceOn=on&&!!synth; const b=document.getElementById("voice"); b.classList.toggle("on",voiceOn);
+  b.textContent=voiceOn?"🔊 Reading aloud":"🔈 Read aloud";
+  if(playing&&si>=0) narrateFrom(si);
+}
+if(!synth){ const b=document.getElementById("voice"); b.disabled=true; b.title="This browser has no speech voice"; }
+document.getElementById("mapmode").onclick=()=>{ const m=document.getElementById("map"), on=!m.classList.contains("sat");
+  m.classList.toggle("sat",on); wrap.classList.toggle("satmode",on);
+  document.getElementById("mapmode").textContent=on?"🗺 Drawn map":"🛰 Satellite"; document.getElementById("attr").style.display=on?"":"none"; };
+document.getElementById("next").onclick=()=>go(cur+1);
+document.getElementById("back").onclick=()=>go(cur-1);
+document.getElementById("play").onclick=()=>setPlaying(!playing);
+document.getElementById("voice").onclick=()=>setVoice(!voiceOn);
+document.addEventListener("keydown",e=>{
+  if(document.getElementById("start").style.display!=="none")return;
+  if(e.key==="ArrowRight") go(cur+1); else if(e.key==="ArrowLeft") go(cur-1);
+  else if(e.key===" "){e.preventDefault();setPlaying(!playing);}
+});
+function begin(auto,voiceOnStart){
+  document.getElementById("start").style.display="none";
+  setVoice(voiceOnStart); playing=auto; document.getElementById("play").textContent=auto?"❚❚ Pause":"▶ Play";
+  go(0);
+}
+document.getElementById("go-voice").onclick=()=>begin(true,true);
+document.getElementById("go").onclick=()=>begin(true,false);
+document.getElementById("manual").onclick=()=>begin(false,false);
+</script>
+<!-- lightbox: click any picture to view it large, zoom and pan -->
+<style>
+#lb{position:fixed;inset:0;background:#0b0f14f2;z-index:1000;display:none;touch-action:none;user-select:none}
+#lb.show{display:block}
+#lb .stage{position:absolute;inset:0;overflow:hidden;cursor:grab}
+#lb .stage.drag{cursor:grabbing}
+#lb .inner{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:#fff;box-shadow:0 8px 40px #000a}
+#lb .inner>img,#lb .inner>svg{display:block;width:100%;height:100%}
+#lb .inner svg .hb,#lb .inner svg .ht{opacity:1}
+#lb .bar{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
+#lb .bar button{font:600 16px/1 system-ui,sans-serif;background:#f6f1e6;color:#222;border:0;border-radius:8px;min-width:38px;height:36px;padding:0 10px;cursor:pointer;box-shadow:0 2px 8px #0006}
+#lb .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 14px;color:#eee;font:13px/1.45 system-ui,sans-serif;background:linear-gradient(transparent,#000d);pointer-events:none;max-height:30%;overflow:hidden}
+#lb .cap b{display:block;font:700 15px Georgia,serif;color:#fff;margin-bottom:2px}
+#lb .cap a{color:#cfe3ff;pointer-events:auto}
+#lb .hint{position:absolute;top:16px;left:16px;color:#bbb;font:12px system-ui,sans-serif}
+figure.photo.veil{position:relative}
+figure.photo.veil img{filter:blur(16px) grayscale(.6);cursor:pointer}
+figure.photo.veil::after{content:"Human remains. Tap to show.";position:absolute;left:0;right:0;top:0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;font:600 13px system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
+figure.photo:not(.veil) img,figure.cast img,.pop img,.gallery img,.names figure svg,.mkfig,#card .cb svg,.zoomable{cursor:zoom-in}
+#card .enl{position:absolute;top:7px;right:8px;font:600 13px system-ui,sans-serif;background:#efe6d2;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;z-index:2}
+#card .ch{padding-right:84px}
+@media (max-width:760px){#card{position:relative!important} #lb .hint{display:none}}
+</style>
+<div id="lb"><div class="stage"><div class="inner"></div></div><div class="hint">Scroll or pinch to zoom · drag to move · double-click to zoom in</div><div class="bar"><button data-z="in" title="Zoom in">+</button><button data-z="out" title="Zoom out">−</button><button data-z="fit" title="Fit">Fit</button><button data-z="close" title="Close (Esc)">✕</button></div><div class="cap"></div></div>
+<script>
+const LB=(()=>{
+  const el=document.getElementById("lb"),stage=el.querySelector(".stage"),inner=el.querySelector(".inner"),cap=el.querySelector(".cap");
+  let s=1,x=0,y=0,w=1,h=1,fit=1; const ptr=new Map(); let moved=0,last=null,pinch=null;
+  const apply=()=>{inner.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+  const doFit=()=>{const vw=innerWidth,vh=innerHeight;fit=Math.min(vw*.94/w,vh*.84/h);s=fit;x=(vw-w*s)/2;y=Math.max(8,(vh-h*s)/2-20);apply();};
+  const zoomAt=(cx,cy,f)=>{const ns=Math.min(Math.max(s*f,fit*.5),fit*14);x=cx-(cx-x)*(ns/s);y=cy-(cy-y)*(ns/s);s=ns;apply();};
+  function show(node,nw,nh,caption){inner.innerHTML="";inner.appendChild(node);w=nw;h=nh;inner.style.width=w+"px";inner.style.height=h+"px";cap.innerHTML=caption||"";cap.style.display=caption?"":"none";el.classList.add("show");doFit();}
+  function openImg(src,caption,fallback){const im=new Image();im.onload=()=>show(im,im.naturalWidth,im.naturalHeight,caption);im.onerror=()=>{if(fallback&&src!==fallback)openImg(fallback,caption);};im.src=src;}
+  function openSVG(svgEl,caption,focus){const c=svgEl.cloneNode(true);const vb=(c.getAttribute("viewBox")||"0 0 1000 1000").split(/[ ,]+/).map(Number);c.removeAttribute("style");c.removeAttribute("width");c.removeAttribute("height");c.classList.remove("spot");c.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show"));c.setAttribute("preserveAspectRatio","xMidYMid meet");const k=1600/Math.max(vb[2],vb[3]);show(c,vb[2]*k,vb[3]*k,caption);
+    if(focus){const vw=innerWidth,vh=innerHeight,bw=(focus[2]-focus[0])*k,bh=(focus[3]-focus[1])*k,ts=Math.min(vw*.8/bw,vh*.62/bh,fit*14);if(ts>fit*1.15){s=ts;x=vw/2-((focus[0]+focus[2])/2-vb[0])*k*s;y=vh*.45-((focus[1]+focus[3])/2-vb[1])*k*s;apply();}}}
+  function openKey(key,i,caption){if(typeof tabletSVG!=="function"||!boxes[key])return;const d=document.createElement("div");d.innerHTML=tabletSVG(key);const sv=d.querySelector("svg");const bx=(i!=null&&boxes[key].boxes[i])?boxes[key].boxes[i].boxes[0]:null;openSVG(sv,caption,bx);}
+  function close(){el.classList.remove("show");inner.innerHTML="";ptr.clear();}
+  stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0016));},{passive:false});
+  stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last={x:e.clientX,y:e.clientY};pinch=null;stage.classList.add("drag");});
+  stage.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===1){const dx=e.clientX-last.x,dy=e.clientY-last.y;x+=dx;y+=dy;moved+=Math.abs(dx)+Math.abs(dy);last={x:e.clientX,y:e.clientY};apply();}
+    else if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(pinch){zoomAt(mx,my,d/pinch.d);x+=mx-pinch.mx;y+=my-pinch.my;apply();}pinch={d,mx,my};moved+=10;}});
+  const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(ptr.size===1){const p=[...ptr.values()][0];last={x:p.x,y:p.y};}if(!ptr.size){stage.classList.remove("drag");if(moved<6&&e.target===stage)close();}};
+  stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+  stage.addEventListener("dblclick",e=>{zoomAt(e.clientX,e.clientY,s>fit*1.4?fit/s:2.5);});
+  el.querySelector(".bar").addEventListener("click",e=>{const z=(e.target.closest("button")||{}).dataset;if(!z)return;const cx=innerWidth/2,cy=innerHeight/2;
+    if(z.z==="in")zoomAt(cx,cy,1.5);else if(z.z==="out")zoomAt(cx,cy,1/1.5);else if(z.z==="fit")doFit();else if(z.z==="close")close();});
+  addEventListener("keydown",e=>{if(!el.classList.contains("show"))return;e.stopPropagation();e.preventDefault();
+    if(e.key==="Escape")close();else if(e.key==="+"||e.key==="=")zoomAt(innerWidth/2,innerHeight/2,1.5);else if(e.key==="-")zoomAt(innerWidth/2,innerHeight/2,1/1.5);else if(e.key==="0")doFit();},true);
+  addEventListener("resize",()=>{if(el.classList.contains("show"))doFit();});
+  // any picture in the story, the pop-ups or the ledger opens large
+  document.addEventListener("click",e=>{const im=e.target.closest("figure.photo img, figure.cast img, .pop img, .gallery img");if(!im)return;
+    const vf=im.closest("figure.veil");if(vf){e.preventDefault();e.stopPropagation();vf.classList.remove("veil");return;}
+    e.preventDefault();e.stopPropagation();const fig=im.closest("figure,.pop"),fc=fig&&fig.querySelector("figcaption");
+    let cap=fc?fc.innerHTML:(fig?fig.innerText.replace(/\s+/g," ").trim():"");
+    const src=im.getAttribute("src"),big=src.replace(/^cast\/(?!big\/)/,"cast/big/");openImg(big,cap,src);},true);
+  // the tablet name drawings in the ledger open large too
+  document.addEventListener("click",e=>{const sv=e.target.closest(".names figure svg");if(!sv)return;e.stopPropagation();const fc=sv.closest("figure").querySelector("figcaption");openSVG(sv,fc?fc.innerHTML:"");},true);
+  document.addEventListener("click",e=>{const f=e.target.closest(".mkfig");if(!f)return;e.stopPropagation();const k=f.dataset.k,i=+f.dataset.i;const fc=f.querySelector("figcaption");openKey(k,i,(fc?fc.innerHTML:"")+((boxes[k]||{}).meta?"<br>"+imgCreditSafe(k):""));},true);
+  function imgCreditSafe(k){try{return imgCredit(k);}catch(_){return "";}}
+  // the drawing or painting in the side card opens large, with its highlights
+  const card=document.getElementById("card");
+  if(card){const b=document.createElement("button");b.className="enl";b.textContent="⤢ Enlarge";b.title="View large, zoom and pan";
+    b.addEventListener("click",e=>{e.stopPropagation();const sv=card.querySelector(".cb svg");if(!sv)return;const ch=card.querySelector(".ch"),cf=card.querySelector(".cf");
+      const c1=ch?ch.cloneNode(true):null,c2=cf?cf.cloneNode(true):null;
+      if(c1)c1.querySelectorAll(".tabs").forEach(x=>x.remove());if(c2)c2.querySelectorAll(".keys").forEach(x=>x.remove());
+      const capt=(c1?c1.innerHTML:"")+(c2?"<br>"+c2.innerHTML.replace(/\s*Tap the [^.]*\./,""):"");const g=sv.querySelector("g.sel");
+      if(typeof cardKey!=="undefined"&&cardKey&&boxes[cardKey]) openKey(cardKey,g?+g.dataset.i:null,capt); else openSVG(sv,capt);});card.appendChild(b);}
+  return {openImg,openSVG,close};
+})();
+</script>
+
+</body>
+</html>
