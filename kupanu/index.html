@@ -658,7 +658,7 @@ function revealIn(container,step,delay){
   return end;
 }
 const KEYS=`<div class="keys"><span><i class="chip" style="background:var(--gold)"></i>Kupanu</span><span><i class="chip" style="background:var(--teal)"></i>people with him</span><span><i class="chip" style="background:var(--blue)"></i>list words</span><span><i class="chip" style="background:var(--purple)"></i>goods</span><span><i class="chip" style="border:2px dashed var(--red)"></i>numbers</span></div>`;
-const CREDIT=`Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA. Tap the drawing to switch between the highlighted mark and everything.`;
+const CREDIT=`Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA. Tap the drawing to see it large.`;
 let cardKey=null, cardTabs=[];
 function openTab(key,stagger){
   const ch=card.querySelector(".ch"),cb=card.querySelector(".cb"),cf=card.querySelector(".cf"), info=TAB[key]||{};
@@ -683,7 +683,7 @@ function showCard(s,delay){
   }
   cardTabs=[...s.card.tabs]; openTab(cardTabs[0],delay);
 }
-card.querySelector(".cb").addEventListener("click",()=>{const sv=card.querySelector(".cb svg");if(sv&&sv.querySelector("g.sel"))sv.classList.toggle("spot");});
+card.querySelector(".cb").addEventListener("click",()=>{const b=card.querySelector(".enl");if(b)b.click();});
 
 // ---- marks in the prose
 function activateMark(key,i,scroll){
@@ -954,9 +954,10 @@ document.getElementById("manual").onclick=()=>begin(false,false);
 #lb .cap b{display:block;font:700 15px Georgia,serif;color:#fff;margin-bottom:2px}
 #lb .cap a{color:#cfe3ff;pointer-events:auto}
 #lb .hint{position:absolute;top:16px;left:16px;color:#bbb;font:12px system-ui,sans-serif}
-figure.photo img,figure.cast img,.pop img,.gallery img,.names figure svg,.zoomable{cursor:zoom-in}
+figure.photo img,figure.cast img,.pop img,.gallery img,.names figure svg,.mkfig,#card .cb svg,.zoomable{cursor:zoom-in}
 #card .enl{position:absolute;top:7px;right:8px;font:600 13px system-ui,sans-serif;background:#efe6d2;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;z-index:2}
 #card .ch{padding-right:84px}
+@media (max-width:760px){#card{position:relative!important} #lb .hint{display:none}}
 </style>
 <div id="lb"><div class="stage"><div class="inner"></div></div><div class="hint">Scroll or pinch to zoom · drag to move · double-click to zoom in</div><div class="bar"><button data-z="in" title="Zoom in">+</button><button data-z="out" title="Zoom out">−</button><button data-z="fit" title="Fit">Fit</button><button data-z="close" title="Close (Esc)">✕</button></div><div class="cap"></div></div>
 <script>
@@ -968,7 +969,9 @@ const LB=(()=>{
   const zoomAt=(cx,cy,f)=>{const ns=Math.min(Math.max(s*f,fit*.5),fit*14);x=cx-(cx-x)*(ns/s);y=cy-(cy-y)*(ns/s);s=ns;apply();};
   function show(node,nw,nh,caption){inner.innerHTML="";inner.appendChild(node);w=nw;h=nh;inner.style.width=w+"px";inner.style.height=h+"px";cap.innerHTML=caption||"";cap.style.display=caption?"":"none";el.classList.add("show");doFit();}
   function openImg(src,caption,fallback){const im=new Image();im.onload=()=>show(im,im.naturalWidth,im.naturalHeight,caption);im.onerror=()=>{if(fallback&&src!==fallback)openImg(fallback,caption);};im.src=src;}
-  function openSVG(svgEl,caption){const c=svgEl.cloneNode(true);const vb=(c.getAttribute("viewBox")||"0 0 1000 1000").split(/[ ,]+/).map(Number);c.removeAttribute("style");c.classList.remove("spot");c.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show"));c.setAttribute("preserveAspectRatio","xMidYMid meet");const k=1600/Math.max(vb[2],vb[3]);show(c,vb[2]*k,vb[3]*k,caption);}
+  function openSVG(svgEl,caption,focus){const c=svgEl.cloneNode(true);const vb=(c.getAttribute("viewBox")||"0 0 1000 1000").split(/[ ,]+/).map(Number);c.removeAttribute("style");c.removeAttribute("width");c.removeAttribute("height");c.classList.remove("spot");c.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show"));c.setAttribute("preserveAspectRatio","xMidYMid meet");const k=1600/Math.max(vb[2],vb[3]);show(c,vb[2]*k,vb[3]*k,caption);
+    if(focus){const vw=innerWidth,vh=innerHeight,bw=(focus[2]-focus[0])*k,bh=(focus[3]-focus[1])*k,ts=Math.min(vw*.8/bw,vh*.62/bh,fit*14);if(ts>fit*1.15){s=ts;x=vw/2-((focus[0]+focus[2])/2-vb[0])*k*s;y=vh*.45-((focus[1]+focus[3])/2-vb[1])*k*s;apply();}}}
+  function openKey(key,i,caption){if(typeof tabletSVG!=="function"||!boxes[key])return;const d=document.createElement("div");d.innerHTML=tabletSVG(key);const sv=d.querySelector("svg");const bx=(i!=null&&boxes[key].boxes[i])?boxes[key].boxes[i].boxes[0]:null;openSVG(sv,caption,bx);}
   function close(){el.classList.remove("show");inner.innerHTML="";ptr.clear();}
   stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0016));},{passive:false});
   stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last={x:e.clientX,y:e.clientY};pinch=null;stage.classList.add("drag");});
@@ -991,13 +994,16 @@ const LB=(()=>{
     const src=im.getAttribute("src"),big=src.replace(/^cast\/(?!big\/)/,"cast/big/");openImg(big,cap,src);},true);
   // the tablet name drawings in the ledger open large too
   document.addEventListener("click",e=>{const sv=e.target.closest(".names figure svg");if(!sv)return;e.stopPropagation();const fc=sv.closest("figure").querySelector("figcaption");openSVG(sv,fc?fc.innerHTML:"");},true);
+  document.addEventListener("click",e=>{const f=e.target.closest(".mkfig");if(!f)return;e.stopPropagation();const k=f.dataset.k,i=+f.dataset.i;const fc=f.querySelector("figcaption");openKey(k,i,(fc?fc.innerHTML:"")+((boxes[k]||{}).meta?"<br>"+imgCreditSafe(k):""));},true);
+  function imgCreditSafe(k){try{return imgCredit(k);}catch(_){return "";}}
   // the drawing or painting in the side card opens large, with its highlights
   const card=document.getElementById("card");
   if(card){const b=document.createElement("button");b.className="enl";b.textContent="⤢ Enlarge";b.title="View large, zoom and pan";
     b.addEventListener("click",e=>{e.stopPropagation();const sv=card.querySelector(".cb svg");if(!sv)return;const ch=card.querySelector(".ch"),cf=card.querySelector(".cf");
       const c1=ch?ch.cloneNode(true):null,c2=cf?cf.cloneNode(true):null;
       if(c1)c1.querySelectorAll(".tabs").forEach(x=>x.remove());if(c2)c2.querySelectorAll(".keys").forEach(x=>x.remove());
-      openSVG(sv,(c1?c1.innerHTML:"")+(c2?"<br>"+c2.innerHTML.replace(/\s*Tap the [^.]*\./,""):""));});card.appendChild(b);}
+      const capt=(c1?c1.innerHTML:"")+(c2?"<br>"+c2.innerHTML.replace(/\s*Tap the [^.]*\./,""):"");const g=sv.querySelector("g.sel");
+      if(typeof cardKey!=="undefined"&&cardKey&&boxes[cardKey]) openKey(cardKey,g?+g.dataset.i:null,capt); else openSVG(sv,capt);});card.appendChild(b);}
   return {openImg,openSVG,close};
 })();
 </script>
