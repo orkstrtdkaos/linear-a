@@ -439,7 +439,7 @@ Marinatos died at the site in 1974 and is buried there. Christos Doumas led the 
 const SAT=[["sat/sat_z8.jpg",20.5,33.5,29.5,39.5],["sat/sat_z11.jpg",24.9,36.05,26.05,36.75],["sat/sat_z14.jpg",25.32,36.33,25.51,36.48],["sat/sat_z16_ak.jpg",25.385,36.340,25.425,36.362]];
 const PHOTO={
   stairs:{t:"A staircase the earthquake split",c:"Stone steps in Complex Delta, cracked and dropped by the earthquake before the eruption.",cr:"Photo: Olaf Tausch, CC BY 3.0, Wikimedia Commons"},
-  cesme:{t:"Çeşme: the victims in the tsunami debris",c:"From the excavators' paper (Fig. 5): the young man's skeleton (top left), the dog among the fallen stones, and a patch of shell-rich mud from the sea (bottom left).",cr:'Figure: Şahoğlu et al., <i>PNAS</i> 119 (2022), <a href="https://doi.org/10.1073/pnas.2114213118" target="_blank" rel="noopener">doi:10.1073/pnas.2114213118</a>, CC BY-NC-ND 4.0, shown unaltered'},
+  cesme:{veil:true,t:"Çeşme: the victims in the tsunami debris",c:"From the excavators' paper (Fig. 5): the young man's skeleton (top left), the dog among the fallen stones, and a patch of shell-rich mud from the sea (bottom left).",cr:'Figure: Şahoğlu et al., <i>PNAS</i> 119 (2022), <a href="https://doi.org/10.1073/pnas.2114213118" target="_blank" rel="noopener">doi:10.1073/pnas.2114213118</a>, CC BY-NC-ND 4.0, shown unaltered'},
   site:{t:"Akrotiri today",c:"The excavated town under its modern roof.",cr:"Photo: Norbert Nagel, CC BY-SA 3.0, Wikimedia Commons"},
   westhouse:{t:"The West House today",c:"The house's surviving walls, with the frame of its upstairs window.",cr:"Photo: Olaf Tausch, CC BY 3.0, Wikimedia Commons"},
   shelter:{t:"Inside the excavation",c:"Streets and storerooms of the town, cleared of pumice.",cr:"Photo: Norbert Nagel, CC BY-SA 3.0, Wikimedia Commons"},
@@ -717,7 +717,7 @@ function renderScene(s){
   let n=0, html=`<div class="era">${s.era}</div><h2><span class="sn" data-s="${n++}">${KV(s.t)}</span></h2>`;
   if(hasV(s)) html+=kiroSwitch();
   KV(s.prose).split(/\n\s*\n/).forEach(par=>{
-    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).replace(/\[\[p:(\w+)\]\]/g,(_,id)=>{const ph=PHOTO[id];figs+=`<figure class="photo"><img src="sites/${id}.jpg" alt="${ph.t}"><figcaption><b>${ph.t}</b>${ph.c} <span style="color:var(--muted)">${ph.cr||PHOTOCREDIT}.</span></figcaption></figure>`;return "";}).trim();
+    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).replace(/\[\[p:(\w+)\]\]/g,(_,id)=>{const ph=PHOTO[id];figs+=`<figure class="photo${ph.veil?" veil":""}"><img src="sites/${id}.jpg" alt="${ph.t}"><figcaption><b>${ph.t}</b>${ph.c} <span style="color:var(--muted)">${ph.cr||PHOTOCREDIT}.</span></figcaption></figure>`;return "";}).trim();
     const sents=toSentences(par), marks=[];
     const body=sents.map(x=>`<span class="sn" data-s="${n++}">${x}</span>`).join(" ");
     (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&boxes[m[1]]&&boxes[m[1]].boxes[m[2]]&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
@@ -937,7 +937,10 @@ document.getElementById("manual").onclick=()=>begin(false,false);
 #lb .cap b{display:block;font:700 15px Georgia,serif;color:#fff;margin-bottom:2px}
 #lb .cap a{color:#cfe3ff;pointer-events:auto}
 #lb .hint{position:absolute;top:16px;left:16px;color:#bbb;font:12px system-ui,sans-serif}
-figure.photo img,figure.cast img,.pop img,.gallery img,.names figure svg,.mkfig,#card .cb svg,.zoomable{cursor:zoom-in}
+figure.photo.veil{position:relative}
+figure.photo.veil img{filter:blur(16px) grayscale(.6);cursor:pointer}
+figure.photo.veil::after{content:"Human remains. Tap to show.";position:absolute;left:0;right:0;top:0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;font:600 13px system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
+figure.photo:not(.veil) img,figure.cast img,.pop img,.gallery img,.names figure svg,.mkfig,#card .cb svg,.zoomable{cursor:zoom-in}
 #card .enl{position:absolute;top:7px;right:8px;font:600 13px system-ui,sans-serif;background:#efe6d2;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;z-index:2}
 #card .ch{padding-right:84px}
 @media (max-width:760px){#card{position:relative!important} #lb .hint{display:none}}
@@ -972,6 +975,7 @@ const LB=(()=>{
   addEventListener("resize",()=>{if(el.classList.contains("show"))doFit();});
   // any picture in the story, the pop-ups or the ledger opens large
   document.addEventListener("click",e=>{const im=e.target.closest("figure.photo img, figure.cast img, .pop img, .gallery img");if(!im)return;
+    const vf=im.closest("figure.veil");if(vf){e.preventDefault();e.stopPropagation();vf.classList.remove("veil");return;}
     e.preventDefault();e.stopPropagation();const fig=im.closest("figure,.pop"),fc=fig&&fig.querySelector("figcaption");
     let cap=fc?fc.innerHTML:(fig?fig.innerText.replace(/\s+/g," ").trim():"");
     const src=im.getAttribute("src"),big=src.replace(/^cast\/(?!big\/)/,"cast/big/");openImg(big,cap,src);},true);
