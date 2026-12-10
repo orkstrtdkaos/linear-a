@@ -269,6 +269,10 @@ const VIEWS = {
   south:[[23.82,34.74],[25.05,35.24]],
   mesara:[[24.715,34.985],[24.905,35.105]],
   close:[[24.725,34.995],[24.875,35.095]],
+  ht_site:[[24.7835,35.0540],[24.8025,35.0640]],
+  ph_site:[[24.8040,35.0465],[24.8230,35.0565]],
+  ko_site:[[24.7505,35.0080],[24.7705,35.0185]],
+  ga_island:[[24.03,34.81],[24.15,34.885]],
 };
 const SEA_ROUTE=[[24.7603,35.0133],[24.735,34.99],[24.62,34.93],[24.40,34.885],[24.20,34.868],[24.118,34.861]];
 const SEA_BACK=[[24.118,34.861],[24.26,34.89],[24.48,34.925],[24.66,34.965],[24.745,35.0],[24.7603,35.0133]];
@@ -318,7 +322,7 @@ The people who wrote it were not poets or historians. They were scribes keeping 
   pops:[{at:"ht",d:900,t:"Found here",h:"6 tablets naming Kupanu"},{at:"ph",d:1700,t:"Found here",h:"1 tablet naming Kupanu"}]},
 
 { id:"counted", era:"Hagia Triada", t:"Counted",
-  view:"close", people:{kupanu:"house"}, pulse:["ht"], card:{tabs:["HT 117a","HT 49a"]},
+  view:"close", zooms:[["ht_site",3200]], people:{kupanu:"house"}, pulse:["ht"], card:{tabs:["HT 117a","HT 49a"]},
   prose:`[[c:kupanu]]{{Kupanu lived in a small house below the villa at Hagia Triada, close enough to hear the storerooms being unbarred each morning and the scrape of heavy jars across stone floors. He had a hearth, a bench, a few good pots, and the modest standing of a man the record-keepers knew by name.}}
 
 One day a scribe sat down with a fresh slab of clay. Modern scholars call him Scribe 9, because his handwriting can be recognised across many tablets. At the top he wrote [[m:HT 117a#0|KI-RO]], a word that heads short lists of what was still outstanding. Scholars read it as "owed", but nothing on the tablets says which way the debt ran: whether these people owed the house, or the house owed them. This story takes one side, and the switch above lets you hear the other. Beneath the heading he wrote ten names, and beside each name a single upright stroke.
@@ -344,7 +348,7 @@ It was not the only time. On another tablet, [[m:HT 49a#0|HT 49a, his name appea
   pops:[{at:"vines",d:1300,fic:1,t:"Invented",h:"Their vines. The wine tablet is real; where they grew it isn't recorded."}]},
 
 { id:"pig", era:"Hagia Triada → Phaistos", t:"A pig and a ram",
-  view:"mesara", people:{kupanu:"ph",pig:"ph",madi:"ph"}, pulse:["ph"], walk:[["house","ph"]], movers:["🐖"],
+  view:"mesara", people:{kupanu:"ph",pig:"ph",madi:"ph"}, pulse:["ph"], walk:[["house","ph"]], movers:["🐖"], zooms:[["ph_site",5000]],
   card:{tabs:["PH 31a","HT 3"]},
   prose:`[[c:madi]]<<{{Across the plain lived Ma-di, who raised animals for the great houses. When the palace at Phaistos settled part of what it owed in livestock, Kupanu and Ma-di walked up the ridge together to collect. Kupanu had no animals of his own, and a man with no pig has a long winter ahead of him. They came back down, she driving a ram, he leading a single pig on a rope and talking to it the whole way.}}||{{Across the plain lived Ma-di, who raised animals for the great houses. When the season came for deliveries to the palace, Kupanu and Ma-di walked up the ridge to Phaistos together: he leading a single pig on a rope, she driving a ram.}}>>
 
@@ -371,7 +375,7 @@ One account, in a different hand that scholars call Scribe 3, deals with [[m:HT 
   pops:[{at:"yard",d:1000,fic:1,t:"Invented",h:"Ma-di's yard. Her pigs are on the clay; her address isn't."}]},
 
 { id:"big", era:"Hagia Triada", t:"The big number",
-  view:"close", people:{kupanu:"ht"}, pulse:["ht"], card:{tabs:["HT 1"]},
+  view:"ht_site", people:{kupanu:"ht"}, pulse:["ht"], card:{tabs:["HT 1"]},
   prose:`Then came a much larger figure. On the tablet now numbered HT 1, a scribe known as Scribe 21 wrote a heading that included [[m:HT 1#0|KI-RO]], and under it four names, each with a big number beside it.
 
 The others were Zu-su with 70, Di-di-za-ke with 52 and A-ra-na-re with 105. [[m:HT 1#1|Kupanu's entry was 109]]: a small circle, which stands for a hundred, and then nine short strokes spilling onto the line below.
@@ -384,8 +388,8 @@ No sign for a commodity survives beside these names, so we do not know what was 
 
 { id:"crew", era:"Hagia Triada → Kommos", t:"<<Six men owed one share each||Six men who owed one each>>",
   view:"mesara", people:{kupanu:"ko",kupapa:"ko",kaju:"ko",pajare:"ko",samaro:"ko",datare:"ko"}, pulse:["ko"],
-  walk:[["house","ko"]], movers:["🚶"], card:{tabs:["HT 88"]},
-  prose:`<<{{Being owed a hundred and nine of something does not fill a pot. So Kupanu walked down from Hagia Triada to the harbour at Kommos, where the boats of the south coast were drawn up on the sand, and signed on with a crew for a share of whatever the voyage brought home.}}||{{A man who owed a hundred and nine of anything could not afford to stay at home. So Kupanu walked down from Hagia Triada to the harbour at Kommos, where the boats of the south coast were drawn up on the sand, and asked for a place on a crew.}}>>
+  walk:[["house","ko"]], movers:["🚶"], zooms:[["ko_site",5000]], card:{tabs:["HT 88"]},
+  prose:`[[p:ko_above]]<<{{Being owed a hundred and nine of something does not fill a pot. So Kupanu walked down from Hagia Triada to the harbour at Kommos, where the boats of the south coast were drawn up on the sand, and signed on with a crew for a share of whatever the voyage brought home.}}||{{A man who owed a hundred and nine of anything could not afford to stay at home. So Kupanu walked down from Hagia Triada to the harbour at Kommos, where the boats of the south coast were drawn up on the sand, and asked for a place on a crew.}}>>
 
 The tablet behind this part of the story is HT 88, written by Scribe 7. It opens with the word [[m:HT 88#0|A-DU]], followed by [[m:HT 88#9|a sign for a man, with the number 20]]: twenty men, or twenty workers of some kind. Two more entries follow, and then [[m:HT 88#1|KI-RO]] once more, with six names under it, <<each owed one||each of whom owed one>>.
 
@@ -393,14 +397,14 @@ They were [[m:HT 88#2|Ku-pa₃-pa₃]], [[m:HT 88#3|Ka-ju]], [[m:HT 88#4|Kupanu]
 
 [[c:crew]]Nothing on the tablet mentions boats or the sea. {{That part is ours. In our telling <<the six were owed one share each for the same voyage, because they had pulled oars on the same boat.||the six owed their single units together because they worked together, pulling oars on the same boat.>> Ku-pa₃-pa₃ and Kupanu, whose names differ by a single sign, were forever being called by each other's.}}`,
   clay:`<b>HT 88</b>, Scribe 7: <span class="tr">A-DU</span>, man-sign 20, <span class="tr">RE-ZA 6</span>, <span class="tr">KI-KI-NA 7</span>; <span class="tr">KI-RO</span>, six names at 1 each, <span class="tr">KU-RO 6</span>. What the twenty men were for is unknown.`,
-  pops:[{at:"ko",d:3800,fic:1,t:"Invented",h:"The crew at Kommos. The six names are real; the boat is ours."}]},
+  pops:[{at:"ko",d:3800,fic:1,t:"Invented",h:"The crew at Kommos. The six names are real; the boat is ours."},{at:"ko",d:8200,life:8000,t:"Kommos from above, today",h:`The harbour buildings behind the beach.<img src="sites/ko_above2.jpg" alt="">`}]},
 
 { id:"voyage", era:"Kommos → Kaudos", t:"Wine from Kaudos",
-  view:"south", people:{kupanu:"ga",teki:"ga",dasi:"ga"}, pulse:["ga"], sail:SEA_ROUTE, movers:["⛵"], storm:1, shipPop:1,
+  view:"south", people:{kupanu:"ga",teki:"ga",dasi:"ga"}, pulse:["ga"], sail:SEA_ROUTE, movers:["⛵"], storm:1, shipPop:1, zooms:[["ga_island",7400]],
   card:{tabs:["HT 13"]},
   prose:`{{The crew's first long run took them south, out of sight of Crete, across the Libyan Sea toward the small island of Kaudos. With a steady wind it was a long day's sailing and rowing. Halfway across, a squall came up out of the west. They took in the sail, bailed, and held their course, and by evening they could see the island's low cliffs.}}
 
-{{Kupanu had never been so far from home. Te-ki and Da-si, who had gone ahead to trade, were waiting on the beach with jars.}}
+[[p:ga_sarakiniko]]{{Kupanu had never been so far from home. Te-ki and Da-si, who had gone ahead to trade, were waiting on the beach with jars.}}
 
 The list that follows is real. It is HT 13, written by Scribe 8 and found in a storeroom of the villa. It begins with the word [[m:HT 13#0|KA-U-DE-TA]] and [[m:HT 13#4|the sign for wine]], then names six people with amounts: Re-za 5½, Te-tu 56, [[m:HT 13#1|Te-ki 27½]], Ku-zu-ni 18, [[m:HT 13#2|Da-si-*118 19]] and I-du-ne-si 5.
 
@@ -408,14 +412,14 @@ Te-ki and Da-si-*118 are the same two names that stood beside Kupanu on HT 122a.
 
 Reading KA-U-DE-TA as "of Kaudos" is our own guess, not an accepted reading. The voyage is invented to carry it.`,
   clay:`<b>HT 13</b>, Scribe 8, villa storeroom: <span class="tr">KA-U-DE-TA</span>, wine; <span class="tr">RE-ZA 5½, TE-TU 56, TE-KI 27½, KU-ZU-NI 18, DA-SI-*118 19, I-DU-NE-SI 5</span>.`,
-  pops:[{at:"ga",d:7200,fic:1,t:"Our guess",h:"Kaudos (Gavdos), about 65 km from Kommos. Linking it to KA-U-DE-TA is unproven."}]},
+  pops:[{at:"ga",d:9600,fic:1,t:"Our guess",h:"Kaudos (Gavdos), about 65 km from Kommos. Linking it to KA-U-DE-TA is unproven."}]},
 
 { id:"half", era:"Kaudos → Hagia Triada", t:"The missing half",
-  view:"south", people:{kupanu:"ko",teki:"vines",dasi:"vines"}, pulse:["ko"], sail:SEA_BACK, movers:["⛵"],
+  view:"south", people:{kupanu:"ko",teki:"vines",dasi:"vines"}, pulse:["ko"], sail:SEA_BACK, movers:["⛵"], zooms:[["ko_site",7400]],
   card:{tabs:["HT 13"]},
   prose:`{{The jars came back across the sea and up the track to the villa's storerooms, where a scribe checked them in.}} At the bottom of the wine list he wrote [[m:HT 13#3|the total: 130½]].
 
-But the six entries add up to 131. Five and a half, fifty-six, twenty-seven and a half, eighteen, nineteen and five make 131.
+[[p:ko_ruins]]But the six entries add up to 131. Five and a half, fifty-six, twenty-seven and a half, eighteen, nineteen and five make 131.
 
 Slips like this turn up now and then in Linear A totals, and other researchers have catalogued them. Usually the error is in the scribe's arithmetic, not in the world.
 
@@ -436,7 +440,7 @@ For a while we believed Pa-ta-ne also appeared beside Kupanu on HT 122a, which w
   pops:[{at:"house",d:1500,t:"Disputed",h:"PA-TA-NE (one reading) or PA-RI-NE (SigLA) on HT 122a"}]},
 
 { id:"fire", era:"Around 1450 BC", t:"The fire",
-  view:"close", people:{}, pulse:[], fire:"ht", card:null,
+  view:"ht_site", people:{}, pulse:[], fire:"ht", card:null,
   prose:`Around 1450 BC, Hagia Triada burned. It was not alone: many sites across Crete were destroyed at about the same time, at the end of the period archaeologists call Late Minoan IB.
 
 [[p:ht_houses]]The fire went through the villa and the houses of the town. Roofs fell in, and storerooms collapsed onto their jars.
@@ -454,7 +458,7 @@ Linear A tablets were never meant to last. They were made of unbaked clay, dried
 ];
 const CASTNAME={kupanu:"Kupanu",teki:"Te-ki",dasi:"Da-si-*118",madi:"Ma-di",crew:"The crew",patane:"Pa-ta-ne"};
 
-const SAT=[["sat/sat_z9.jpg",21.0,33.2,29.0,37.2],["sat/sat_z11.jpg",23.7,34.7,25.2,35.35],["sat/sat_z14.jpg",24.69,34.975,24.93,35.115]];
+const SAT=[["sat/sat_z9.jpg",21.0,33.2,29.0,37.2],["sat/sat_z11.jpg",23.7,34.7,25.2,35.35],["sat/sat_z14.jpg",24.69,34.975,24.93,35.115],["sat/sat_z15_ga.jpg",24.02,34.80,24.16,34.89],["sat/sat_z16_ht.jpg",24.770,35.040,24.830,35.072],["sat/sat_z16_ko.jpg",24.745,35.000,24.775,35.025]];
 const PHOTO={
   ht_ruins:{t:"Hagia Triada today",c:"Excavated walls of the villa and town where six of Kupanu's tablets were found."},
   ht_houses:{t:"Hagia Triada today",c:"Big cut-stone blocks, with modern roofs sheltering the excavated rooms."},
@@ -462,9 +466,14 @@ const PHOTO={
   ph_palace:{t:"Phaistos today",c:"The palace's great stairway and courts, with the Mesara plain spread out below."},
   ph_courts:{t:"Phaistos today",c:"The palace ruins on their ridge above the plain."},
   ph_plain:{t:"The Mesara plain",c:"Seen from the hill of Phaistos: the farmland the palace and villa lived on."},
+  ko_above:{t:"Kommos today",c:"The harbour town from the hill above: excavated buildings just behind the beach.",cr:"Photo: Jebulon, CC0, Wikimedia Commons"},
+  ko_above2:{t:"Kommos today",c:"The excavated harbour buildings between the scrub and the sea.",cr:"Photo: C messier, CC BY-SA 4.0, Wikimedia Commons"},
+  ko_ruins:{t:"Kommos today",c:"Big cut-stone walls of the harbour buildings, with the sea behind.",cr:"Photo: Zde, CC BY-SA 4.0, Wikimedia Commons"},
+  ga_beach:{t:"Gavdos today",c:"One of the island's sandy beaches, facing the open sea.",cr:"Photo: Artemis Katsadoura, CC BY-SA 4.0, Wikimedia Commons"},
+  ga_sarakiniko:{t:"Gavdos today",c:"Sarakiniko beach at dusk, on the island's north-east side.",cr:"Photo: Varvac, CC BY-SA 4.0, Wikimedia Commons"},
 };
 const PHOTOCREDIT="Photo: Jonashtand, CC BY-SA 4.0, Wikimedia Commons";
-const PLACEPHOTO={ht:"ht_ruins",ph:"ph_palace"};
+const PLACEPHOTO={ht:"ht_ruins",ph:"ph_palace",ko:"ko_above",ga:"ga_beach"};
 // ---------- engine ----------
 const svg=d3.select("#map"), overlay=document.getElementById("overlay"), wrap=document.getElementById("mapwrap");
 const gRoot=svg.append("g"), gLand=gRoot.append("g"), gRoute=gRoot.append("g");
@@ -729,7 +738,7 @@ function renderScene(s){
   let n=0, html=`<div class="era">${s.era}</div><h2><span class="sn" data-s="${n++}">${KV(s.t)}</span></h2>`;
   if(hasV(s)) html+=kiroSwitch();
   KV(s.prose).split(/\n\s*\n/).forEach(par=>{
-    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).replace(/\[\[p:(\w+)\]\]/g,(_,id)=>{const ph=PHOTO[id];figs+=`<figure class="photo"><img src="sites/${id}.jpg" alt="${ph.t}"><figcaption><b>${ph.t}</b>${ph.c} <span style="color:var(--muted)">${PHOTOCREDIT}.</span></figcaption></figure>`;return "";}).trim();
+    let figs=""; par=par.replace(/\[\[c:(\w+)\]\]/g,(_,id)=>{figs+=castFig(id);return "";}).replace(/\[\[p:(\w+)\]\]/g,(_,id)=>{const ph=PHOTO[id];figs+=`<figure class="photo"><img src="sites/${id}.jpg" alt="${ph.t}"><figcaption><b>${ph.t}</b>${ph.c} <span style="color:var(--muted)">${ph.cr||PHOTOCREDIT}.</span></figcaption></figure>`;return "";}).trim();
     const sents=toSentences(par), marks=[];
     const body=sents.map(x=>`<span class="sn" data-s="${n++}">${x}</span>`).join(" ");
     (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
@@ -814,6 +823,7 @@ function go(i){
   if(isMobile()) story.appendChild(card); else wrap.appendChild(card);
   if(s.card) card.classList.add("show"); else card.classList.remove("show");
   applyView(s,1600);
+  (s.zooms||[]).forEach(([v,d])=>timers.push(setTimeout(()=>{ if(SCENES[cur]===s) applyView(Object.assign({},s,{view:v}),2600); },d)));
   REL=new Set(['ht',...s.pulse,...Object.values(s.people),...(s.pops||[]).map(p=>p.at),...(s.walk||[]).flat(),...(s.fire?[s.fire]:[])]);
   if(s.sail){ REL=new Set(['ko','ga',...REL]); if(s.storm) REL.add('squall'); }
   s.pulse.forEach(k=>timers.push(setTimeout(()=>els.places[k].classList.add("pulse"),1500)));
@@ -875,7 +885,7 @@ function ledgerHTML(){
   <h3 class="sec">The faces we borrowed</h3>
   <div class="gallery">${gal}</div>
   <p class="credit">None of these paintings shows the people named here; the casting is ours. The Hagia Triada sarcophagus was painted around 1400 BC, a few generations after Kupanu's time. Photos: ${Object.values(CAST).map(c=>`${c.w} (${c.ph?c.ph+", ":""}${c.lic}, <a href="${c.url}" target="_blank" rel="noopener">source</a>)`).join("; ")}.</p>
-  <p class="credit">Readings follow the standard Linear A sign values (GORILA, via the SigLA and Kaphtor editions). KI-RO "owed" and KU-RO "total" are the usual readings, inferred from how the words sit in lists; KU-RO is secure because the numbers add up, while who owed whom under KI-RO is not known. Tablet drawings: SigLA, E. Salgarella &amp; S. Castellan, after GORILA (sigla.phis.me, CC BY-NC-SA 4.0); the coloured boxes and labels are our additions. Coastline: Natural Earth (public domain). Satellite imagery: Sentinel-2 cloudless 2020 by EOX IT Services (contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0; it shows today's land and coast. Site photos: Jonashtand, CC BY-SA 4.0, Wikimedia Commons (Agia Triada and Phaistos, 2026). Non-commercial use.</p>`;
+  <p class="credit">Readings follow the standard Linear A sign values (GORILA, via the SigLA and Kaphtor editions). KI-RO "owed" and KU-RO "total" are the usual readings, inferred from how the words sit in lists; KU-RO is secure because the numbers add up, while who owed whom under KI-RO is not known. Tablet drawings: SigLA, E. Salgarella &amp; S. Castellan, after GORILA (sigla.phis.me, CC BY-NC-SA 4.0); the coloured boxes and labels are our additions. Coastline: Natural Earth (public domain). Satellite imagery: Sentinel-2 cloudless 2020 by EOX IT Services (contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0; it shows today's land and coast. Site photos: Jonashtand, CC BY-SA 4.0 (Agia Triada and Phaistos, 2026); Kommos: Jebulon (CC0), C messier and Zde (CC BY-SA 4.0); Gavdos: Artemis Katsadoura and Varvac (CC BY-SA 4.0); all via Wikimedia Commons. The closest satellite views are enlarged beyond the imagery's 10-metre detail, so single buildings blur. Non-commercial use.</p>`;
 }
 
 // ---- controls
