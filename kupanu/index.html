@@ -939,5 +939,68 @@ document.getElementById("go-voice").onclick=()=>begin(true,true);
 document.getElementById("go").onclick=()=>begin(true,false);
 document.getElementById("manual").onclick=()=>begin(false,false);
 </script>
+<!-- lightbox: click any picture to view it large, zoom and pan -->
+<style>
+#lb{position:fixed;inset:0;background:#0b0f14f2;z-index:1000;display:none;touch-action:none;user-select:none}
+#lb.show{display:block}
+#lb .stage{position:absolute;inset:0;overflow:hidden;cursor:grab}
+#lb .stage.drag{cursor:grabbing}
+#lb .inner{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:#fff;box-shadow:0 8px 40px #000a}
+#lb .inner>img,#lb .inner>svg{display:block;width:100%;height:100%}
+#lb .inner svg .hb,#lb .inner svg .ht{opacity:1}
+#lb .bar{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
+#lb .bar button{font:600 16px/1 system-ui,sans-serif;background:#f6f1e6;color:#222;border:0;border-radius:8px;min-width:38px;height:36px;padding:0 10px;cursor:pointer;box-shadow:0 2px 8px #0006}
+#lb .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 14px;color:#eee;font:13px/1.45 system-ui,sans-serif;background:linear-gradient(transparent,#000d);pointer-events:none;max-height:30%;overflow:hidden}
+#lb .cap b{display:block;font:700 15px Georgia,serif;color:#fff;margin-bottom:2px}
+#lb .cap a{color:#cfe3ff;pointer-events:auto}
+#lb .hint{position:absolute;top:16px;left:16px;color:#bbb;font:12px system-ui,sans-serif}
+figure.photo img,figure.cast img,.pop img,.gallery img,.names figure svg,.zoomable{cursor:zoom-in}
+#card .enl{position:absolute;top:7px;right:8px;font:600 13px system-ui,sans-serif;background:#efe6d2;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;z-index:2}
+#card .ch{padding-right:84px}
+</style>
+<div id="lb"><div class="stage"><div class="inner"></div></div><div class="hint">Scroll or pinch to zoom · drag to move · double-click to zoom in</div><div class="bar"><button data-z="in" title="Zoom in">+</button><button data-z="out" title="Zoom out">−</button><button data-z="fit" title="Fit">Fit</button><button data-z="close" title="Close (Esc)">✕</button></div><div class="cap"></div></div>
+<script>
+const LB=(()=>{
+  const el=document.getElementById("lb"),stage=el.querySelector(".stage"),inner=el.querySelector(".inner"),cap=el.querySelector(".cap");
+  let s=1,x=0,y=0,w=1,h=1,fit=1; const ptr=new Map(); let moved=0,last=null,pinch=null;
+  const apply=()=>{inner.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+  const doFit=()=>{const vw=innerWidth,vh=innerHeight;fit=Math.min(vw*.94/w,vh*.84/h);s=fit;x=(vw-w*s)/2;y=Math.max(8,(vh-h*s)/2-20);apply();};
+  const zoomAt=(cx,cy,f)=>{const ns=Math.min(Math.max(s*f,fit*.5),fit*14);x=cx-(cx-x)*(ns/s);y=cy-(cy-y)*(ns/s);s=ns;apply();};
+  function show(node,nw,nh,caption){inner.innerHTML="";inner.appendChild(node);w=nw;h=nh;inner.style.width=w+"px";inner.style.height=h+"px";cap.innerHTML=caption||"";cap.style.display=caption?"":"none";el.classList.add("show");doFit();}
+  function openImg(src,caption,fallback){const im=new Image();im.onload=()=>show(im,im.naturalWidth,im.naturalHeight,caption);im.onerror=()=>{if(fallback&&src!==fallback)openImg(fallback,caption);};im.src=src;}
+  function openSVG(svgEl,caption){const c=svgEl.cloneNode(true);const vb=(c.getAttribute("viewBox")||"0 0 1000 1000").split(/[ ,]+/).map(Number);c.removeAttribute("style");c.classList.remove("spot");c.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show"));c.setAttribute("preserveAspectRatio","xMidYMid meet");const k=1600/Math.max(vb[2],vb[3]);show(c,vb[2]*k,vb[3]*k,caption);}
+  function close(){el.classList.remove("show");inner.innerHTML="";ptr.clear();}
+  stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0016));},{passive:false});
+  stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last={x:e.clientX,y:e.clientY};pinch=null;stage.classList.add("drag");});
+  stage.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===1){const dx=e.clientX-last.x,dy=e.clientY-last.y;x+=dx;y+=dy;moved+=Math.abs(dx)+Math.abs(dy);last={x:e.clientX,y:e.clientY};apply();}
+    else if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(pinch){zoomAt(mx,my,d/pinch.d);x+=mx-pinch.mx;y+=my-pinch.my;apply();}pinch={d,mx,my};moved+=10;}});
+  const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(ptr.size===1){const p=[...ptr.values()][0];last={x:p.x,y:p.y};}if(!ptr.size){stage.classList.remove("drag");if(moved<6&&e.target===stage)close();}};
+  stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+  stage.addEventListener("dblclick",e=>{zoomAt(e.clientX,e.clientY,s>fit*1.4?fit/s:2.5);});
+  el.querySelector(".bar").addEventListener("click",e=>{const z=(e.target.closest("button")||{}).dataset;if(!z)return;const cx=innerWidth/2,cy=innerHeight/2;
+    if(z.z==="in")zoomAt(cx,cy,1.5);else if(z.z==="out")zoomAt(cx,cy,1/1.5);else if(z.z==="fit")doFit();else if(z.z==="close")close();});
+  addEventListener("keydown",e=>{if(!el.classList.contains("show"))return;e.stopPropagation();e.preventDefault();
+    if(e.key==="Escape")close();else if(e.key==="+"||e.key==="=")zoomAt(innerWidth/2,innerHeight/2,1.5);else if(e.key==="-")zoomAt(innerWidth/2,innerHeight/2,1/1.5);else if(e.key==="0")doFit();},true);
+  addEventListener("resize",()=>{if(el.classList.contains("show"))doFit();});
+  // any picture in the story, the pop-ups or the ledger opens large
+  document.addEventListener("click",e=>{const im=e.target.closest("figure.photo img, figure.cast img, .pop img, .gallery img");if(!im)return;
+    e.preventDefault();e.stopPropagation();const fig=im.closest("figure,.pop"),fc=fig&&fig.querySelector("figcaption");
+    let cap=fc?fc.innerHTML:(fig?fig.innerText.replace(/\s+/g," ").trim():"");
+    const src=im.getAttribute("src"),big=src.replace(/^cast\/(?!big\/)/,"cast/big/");openImg(big,cap,src);},true);
+  // the tablet name drawings in the ledger open large too
+  document.addEventListener("click",e=>{const sv=e.target.closest(".names figure svg");if(!sv)return;e.stopPropagation();const fc=sv.closest("figure").querySelector("figcaption");openSVG(sv,fc?fc.innerHTML:"");},true);
+  // the drawing or painting in the side card opens large, with its highlights
+  const card=document.getElementById("card");
+  if(card){const b=document.createElement("button");b.className="enl";b.textContent="⤢ Enlarge";b.title="View large, zoom and pan";
+    b.addEventListener("click",e=>{e.stopPropagation();const sv=card.querySelector(".cb svg");if(!sv)return;const ch=card.querySelector(".ch"),cf=card.querySelector(".cf");
+      const c1=ch?ch.cloneNode(true):null,c2=cf?cf.cloneNode(true):null;
+      if(c1)c1.querySelectorAll(".tabs").forEach(x=>x.remove());if(c2)c2.querySelectorAll(".keys").forEach(x=>x.remove());
+      openSVG(sv,(c1?c1.innerHTML:"")+(c2?"<br>"+c2.innerHTML.replace(/\s*Tap the [^.]*\./,""):""));});card.appendChild(b);}
+  return {openImg,openSVG,close};
+})();
+</script>
+
 </body>
 </html>

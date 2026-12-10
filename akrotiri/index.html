@@ -203,7 +203,7 @@ figure.photo figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:va
       <div class="legend">
         <span>Plain text: <b>from the excavation</b></span>
         <span><span class="fic">Dotted purple: invented by us</span></span>
-        <span><span class="mk" style="cursor:default">underlined</span>: a detail in a painting</span>
+        <span><span class="mk" style="cursor:default">underlined</span>: a detail in a painting or on a tablet</span>
       </div>
     </div>
     <div id="story"></div>
@@ -250,7 +250,7 @@ const LABELS = [
   {t:"Thera (Santorini)", ll:[25.47,36.47]}, {t:"Cyclades", ll:[25.0,37.35]}
 ];
 const PEOPLE = {
-  captain:{n:"The Captain", img:"captain", cls:"k", tip:"invented; the house is real"},
+  captain:{n:"The Captain", img:"captain", cls:"k", tip:"invented: captain, trader and shrine household in one; the house is real"},
   weaver:{n:"The Weaver", i:"W", cls:"f", tip:"invented: the Captain's wife", fic:1},
   elder:{n:"The elder son", img:"elder", cls:"c", tip:"invented; shown as the Fisherman fresco"},
   younger:{n:"The younger son", img:"younger", cls:"c", tip:"invented; shown as the second Fisherman"},
@@ -282,6 +282,10 @@ const TAB = {
   priestess:{n:"The Young Priestess", s:"West House", f:"by the doorway between Rooms 4 and 5"},
   ikria:{n:"Ship's cabins (ikria)", s:"West House, Room 4", f:"one of the life-size cabins painted around the room"},
   shipwreck:{n:"The shipwreck", s:"West House, Room 5, north wall", f:"part of the miniature frieze"},
+  THE7a:{n:"Tablet THE 7", s:"Complex Delta, found 1993", f:"an unfired clay fragment about 6 by 7.5 cm"},
+  THE12:{n:"Tablet THE 12", s:"Complex Delta, found 1993", f:"a fragment barely 2 cm long"},
+  THE9:{n:"Tablet THE 9", s:"Complex Delta, found 1993", f:"a fragment about 4.6 by 3.8 cm"},
+  THE8:{n:"Tablet THE 8", s:"Complex Delta, found 1993", f:"a fragment about 3.6 by 4.1 cm"},
 };
 const LAB = {};
 const SCENES = [
@@ -303,7 +307,7 @@ This is the story of one house in that town, and of a family we have imagined li
 
 When Spyridon Marinatos excavated it in 1971 and 1972, the paintings he found in two of the upstairs rooms were so full of ships that people began calling it the House of the Admiral. Nobody knows who actually lived there.
 
-[[c:captain]]{{In our telling it belonged to a ship's captain, a man who had been sailing the Aegean for thirty years and had paid for those paintings with what he brought home. His wife ran a weaving workshop upstairs. They had two sons and a daughter.}}
+[[c:captain]]{{In our telling the house belonged to a family that was three things at once, the way a leading household in a town like this probably was: they owned ships and sailed them, they traded what the ships brought home, and they kept the household's shrine. The Captain had been at sea for thirty years and had paid for those paintings with his cargoes. His wife ran a weaving workshop upstairs, and their daughter served at the shrine. They had two sons as well.}}
 
 The Captain has no face of his own in this story. The nearest thing his house gives him is [[m:ikria#0|a ship's cabin]], painted life-size on the walls of one of its rooms.`,
   clay:`The West House: a detached building on Triangle Square, excavated in 1971–72. Ground floor of storerooms and workrooms; painted rooms on the upper floor. Its owner is unknown; "House of the Admiral" is a modern nickname.`,
@@ -361,13 +365,25 @@ So the storerooms had probably just been filled. That matters for what comes nex
 
 { id:"quake", era:"Some time before the eruption", t:"The earthquake",
   view:"south", people:{captain:"wh",weaver:"wh",elder:"wh",younger:"wh",daughter:"wh"}, pulse:["ak"], quake:1, card:null,
-  prose:`Some time before the eruption, a strong earthquake shook the town. Excavators found broken stairs, fallen walls and houses that had partly given way, and signs that people had begun to clear the rubble and repair the damage.
+  prose:`[[p:stairs]]Some time before the eruption, a strong earthquake shook the town. Excavators found broken stairs, fallen walls and houses that had partly given way, and signs that people had begun to clear the rubble and repair the damage.
 
 Christos Doumas, who led the excavation for decades, has suggested that people died in that earthquake and that the survivors recovered their bodies and buried them before leaving the island. That would explain part of the mystery of the missing dead, though it remains one scholar's reading.
 
 {{The West House came through it cracked but standing. The family swept the rubble out into the square and propped up the stairs, and the Captain said it was nothing his grandfather hadn't seen. The Weaver said his grandfather hadn't lived under a mountain that smoked.}}`,
   clay:`Akrotiri shows a seismic destruction level before the volcanic one: damaged stairs and walls, collapsed parts of buildings, and debris cleared and stacked for repair.`,
   pops:[{at:"ak",d:1600,t:"Earthquake",h:"Broken stairs, fallen walls, and repairs already under way."}]},
+
+{ id:"accounts", era:"Complex Delta · found 1993", t:"Accounts in clay",
+  view:"south", zooms:[["site",2600]], people:{captain:"wh",weaver:"wh",daughter:"wh"}, pulse:["ak"], card:{tabs:["THE7a","THE12","THE9","THE8"]},
+  prose:`Akrotiri kept written accounts, in the same Linear A script as the Kupanu story. Not in the West House, as far as anyone knows: the tablets turned up in 1993 in a room of Complex Delta, another block of buildings in the same town, the one with the split staircase. They had never been fired. Unfired clay rarely lasts, and these survived only because the ash sealed them in.
+
+What is left are fragments, six pieces catalogued as THE 7 to THE 12. One has [[m:THE7a#0|a sheep]] beside [[m:THE7a#1|a count in tens and units]]. Another, barely two centimetres long, has [[m:THE12#0|a goat]]. A third has a word, [[m:THE9#0|te-mu-sa-se]] in the usual sign values, which nobody can translate; it may be a name. On a fourth, [[m:THE8#1|the second line]] is counted by students of Aegean textile words among the records of cloth.
+
+Sheep, goats and cloth: wool, milk, meat and weaving, counted by someone whose job was counting. The tablets are shaped and ruled like the Cretan ones, and one scholar has suggested that Akrotiri's scribes learned at the same school as Crete's.
+
+{{The Weaver's cloth was counted on tablets like these, though she never saw her own name written down. The Captain could read a little, enough to check a cargo list. The daughter, who kept the shrine's stores, read better than either of them.}}`,
+  clay:`THE 7 to THE 12: fragments of six unfired Linear A tablets found in 1993 in Complex Delta (room Delta 18a). Readable: a sheep sign with a count (THE 7), a goat sign (THE 12), the word te-mu-sa-se (THE 9), and a second line counted among cloth records (THE 8). Not from the West House.`,
+  pops:[{at:"ak",d:2200,t:"Complex Delta",h:"Where the tablets were found, in 1993."}]},
 
 { id:"ash", era:"The weeks before", t:"The first ash",
   view:"santorini", people:{captain:"wh",weaver:"wh",elder:"wh",younger:"wh",daughter:"wh"}, pulse:["cal"], ash:"small", card:null,
@@ -395,13 +411,15 @@ Leaving by sea was not as safe as it sounds. Volcanologists point out that flows
   view:"cyclades", people:{captain:"crete",weaver:"crete",elder:"crete",younger:"crete",daughter:"crete"}, pulse:["cal"], ash:"big", tsunami:1, card:null,
   prose:`Then the mountain erupted in earnest. The main eruption was one of the largest of the last ten thousand years. A column of ash and pumice rose tens of kilometres into the sky, and the fall buried Akrotiri tens of metres deep.
 
-[[p:caldera]]The heart of the island collapsed into the sea, leaving the great flooded bowl, the caldera, that ships sail into today. The island's shape before the eruption is still debated; the satellite picture shows it as it is now. Waves spread across the Aegean. On the Turkish coast at Çeşme, archaeologists found the remains of a young person and a dog thought to have been caught by one of them.
+[[p:caldera]]The heart of the island collapsed into the sea, leaving the great flooded bowl, the caldera, that ships sail into today. The island's shape before the eruption is still debated; the satellite picture shows it as it is now. Waves spread across the Aegean.
+
+[[p:cesme]]Across the sea on the Turkish coast, at Çeşme-Bağlararası, excavators found the skeleton of a young man lying face down in the rubble beside a broken stretch of the town wall, and nearby a dog under fallen stones in a doorway. Both lay inside the tsunami's debris, and nobody had buried either of them. They are the first victims of the eruption ever found. Radiocarbon dates from the same debris say the wave came no earlier than about 1612 BC.
 
 The date is still argued over. Recent radiocarbon studies place the eruption between roughly 1610 and 1540 BC. Older arguments from pottery and from links with Egypt pointed later, to around 1500 BC.
 
 {{From a beach on Crete, the Captain watched the sky go dark in the north and understood that there was no going back.}}`,
   clay:`The Minoan eruption of Thera was one of the largest volcanic eruptions of the Holocene. Its date is disputed: radiocarbon results cluster in the late 17th to mid 16th century BC.`,
-  pops:[{at:"cesme",d:4200,t:"Çeşme",h:"Remains of a young person and a dog, thought to be tsunami victims."}]},
+  pops:[{at:"cesme",d:4200,t:"Çeşme",h:"A young man and a dog in the tsunami debris."}]},
 
 { id:"found", era:"1967 to today", t:"Found again",
   view:"south", zooms:[["site",3000]], people:{}, pulse:["wh"], card:{tabs:["flotilla"]},
@@ -409,10 +427,8 @@ The date is still argued over. Recent radiocarbon studies place the eruption bet
 
 Marinatos died at the site in 1974 and is buried there. Christos Doumas led the excavation after him. Today the whole site sits under a protective roof, and the West House's paintings are in museums.
 
-In the West House the excavators also found a few fragments of Linear A tablets, the same script as the Kupanu story. Someone in this house kept written accounts, or dealt with someone who did.
-
 {{We don't know whether the family reached Crete, or what they made of a new life there. We like to think the daughter kept the brazier lit, and that somewhere a Cretan scribe wrote the Captain's name on a list: a name we can sound out today and still not recognise.}}`,
-  clay:`Excavation began in 1967 under Spyridon Marinatos, who died at the site in 1974; Christos Doumas directed it from 1975. Linear A tablet fragments were found in the West House.`,
+  clay:`Excavation began in 1967 under Spyridon Marinatos, who died at the site in 1974; Christos Doumas directed it from 1975.`,
   pops:[{at:"wh",d:4200,t:"The West House today",h:`Under the site's modern roof.<img src="sites/westhouse.jpg" alt="">`}]},
 
 { id:"ledger", era:"What's real", t:"The ledger",
@@ -422,6 +438,8 @@ In the West House the excavators also found a few fragments of Linear A tablets,
 ];
 const SAT=[["sat/sat_z8.jpg",20.5,33.5,29.5,39.5],["sat/sat_z11.jpg",24.9,36.05,26.05,36.75],["sat/sat_z14.jpg",25.32,36.33,25.51,36.48],["sat/sat_z16_ak.jpg",25.385,36.340,25.425,36.362]];
 const PHOTO={
+  stairs:{t:"A staircase the earthquake split",c:"Stone steps in Complex Delta, cracked and dropped by the earthquake before the eruption.",cr:"Photo: Olaf Tausch, CC BY 3.0, Wikimedia Commons"},
+  cesme:{t:"Çeşme: the victims in the tsunami debris",c:"From the excavators' paper (Fig. 5): the young man's skeleton (top left), the dog among the fallen stones, and a patch of shell-rich mud from the sea (bottom left).",cr:'Figure: Şahoğlu et al., <i>PNAS</i> 119 (2022), <a href="https://doi.org/10.1073/pnas.2114213118" target="_blank" rel="noopener">doi:10.1073/pnas.2114213118</a>, CC BY-NC-ND 4.0, shown unaltered'},
   site:{t:"Akrotiri today",c:"The excavated town under its modern roof.",cr:"Photo: Norbert Nagel, CC BY-SA 3.0, Wikimedia Commons"},
   westhouse:{t:"The West House today",c:"The house's surviving walls, with the frame of its upstairs window.",cr:"Photo: Olaf Tausch, CC BY 3.0, Wikimedia Commons"},
   shelter:{t:"Inside the excavation",c:"Streets and storerooms of the town, cleared of pumice.",cr:"Photo: Norbert Nagel, CC BY-SA 3.0, Wikimedia Commons"},
@@ -615,7 +633,8 @@ function revealIn(container,step,delay){
   return end;
 }
 const KEYS=`<div class="keys"><span><i class="chip" style="background:var(--gold)"></i>in focus</span><span><i class="chip" style="background:var(--teal)"></i>people</span><span><i class="chip" style="background:var(--blue)"></i>places</span><span><i class="chip" style="background:var(--purple)"></i>things</span></div>`;
-const imgCredit=key=>{const m=(boxes[key]||{}).meta||{};return `Image: ${m.artist?m.artist+", ":""}${m.lic||""}${m.page?`, <a href="${m.page}" target="_blank" rel="noopener">Wikimedia Commons</a>`:""}.`;};
+const imgCredit=key=>{const m=(boxes[key]||{}).meta||{};return `Image: ${m.artist?m.artist+", ":""}${m.lic||""}${m.page?`, <a href="${m.page}" target="_blank" rel="noopener">${m.page.includes("sigla")?"SigLA":"Wikimedia Commons"}</a>`:""}.`;};
+const isTab=k=>k.startsWith("THE");
 const CREDIT=`Drawing: SigLA (E. Salgarella &amp; S. Castellan), after GORILA. Tap the drawing to switch between the highlighted mark and everything.`;
 let cardKey=null, cardTabs=[];
 function openTab(key,stagger){
@@ -625,7 +644,7 @@ function openTab(key,stagger){
   ch.innerHTML=`<b>${info.n||key}</b>${info.s} · ${info.f}`+(cardTabs.length>1?`<div class="tabs">${cardTabs.map(t=>`<span data-k="${t}" class="${t===key?'on':''}">${(TAB[t]||{}).n||t}</span>`).join("")}</div>`:"");
   card.classList.toggle("wide", boxes[key].W/boxes[key].H>2.2 && !isMobile());
   ch.querySelectorAll(".tabs span").forEach(sp=>sp.onclick=()=>openTab(sp.dataset.k,true));
-  cb.innerHTML=tabletSVG(key); cf.innerHTML=KEYS+imgCredit(key)+` Tap the painting to switch between the highlighted detail and everything.`;
+  cb.innerHTML=tabletSVG(key); cf.innerHTML=KEYS+imgCredit(key)+` Tap the ${isTab(key)?"tablet":"painting"} to switch between the highlighted detail and everything.`;
   card.classList.add("show");
   if(stagger) return revealIn(cb,400,stagger===true?150:stagger);
   cb.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show")); return 0;
@@ -704,7 +723,7 @@ function renderScene(s){
     (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&boxes[m[1]]&&boxes[m[1]].boxes[m[2]]&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
     html+=`<p>${figs}${body}</p>`;
     if(marks.length) html+=`<div class="mkfigs">${marks.map(([k,i])=>{ const lab=(LAB[k]&&LAB[k][i])||{t:boxes[k].boxes[i].text};
-      return `<figure class="mkfig" data-k="${k}" data-i="${i}"><div class="in">${markCropSVG(k,+i)}<figcaption><b>${lab.t}</b>${(TAB[k]||{}).n||k}<br>in the painting</figcaption></div></figure>`;}).join("")}</div>`;
+      return `<figure class="mkfig" data-k="${k}" data-i="${i}"><div class="in">${markCropSVG(k,+i)}<figcaption><b>${lab.t}</b>${(TAB[k]||{}).n||k}<br>${isTab(k)?"on the tablet":"in the painting"}</figcaption></div></figure>`;}).join("")}</div>`;
   });
   if(s.clay) html+=`<div class="clay"><span class="lab">From the excavation</span>${KV(s.clay)}</div>`;
   if(s.ledger) html+=ledgerHTML();
@@ -823,7 +842,7 @@ function setKmode(m){
 }
 function ledgerHTML(){
   const gal=Object.keys(CASTNAME).map(id=>{const c=CAST[id];return `<figure><img src="cast/big/${id}.jpg" alt=""><figcaption><b>${CASTNAME[id]}</b>${c.w}, ${c.src}</figcaption></figure>`;}).join("");
-  const imgs=Object.entries(boxes).filter(([k,v])=>v.meta).map(([k,v])=>`${(TAB[k]||{}).n||k} (${v.meta.artist?v.meta.artist+", ":""}${v.meta.lic}, <a href="${v.meta.page}" target="_blank" rel="noopener">source</a>)`).join("; ");
+  const imgs=Object.entries(boxes).filter(([k,v])=>v.meta&&!isTab(k)).map(([k,v])=>`${(TAB[k]||{}).n||k} (${v.meta.artist?v.meta.artist+", ":""}${v.meta.lic}, <a href="${v.meta.page}" target="_blank" rel="noopener">source</a>)`).join("; ");
   return `<div class="ledger">
    <div class="f"><h3>From the excavation</h3><ul>
     <li>Akrotiri, buried by the eruption of Thera, excavated since 1967</li>
@@ -833,12 +852,14 @@ function ledgerHTML(){
     <li>Bean weevils pointing to a summer eruption</li>
     <li>An earthquake before the eruption, and repairs under way</li>
     <li>Few valuables and no bodies: the town was left before it was buried</li>
-    <li>Linear A tablet fragments in the West House</li>
+    <li>A staircase in Complex Delta split by the earthquake</li>
+    <li>Six unfired Linear A tablet fragments (THE 7 to 12) from Complex Delta, found in 1993: sheep, goats, a word, cloth. None from the West House</li>
+    <li>At Çeşme in Turkey, a young man and a dog in the tsunami debris (Şahoğlu et al. 2022)</li>
     <li>Marinatos's excavation and death at the site; Doumas after him</li>
    </ul></div>
    <div class="i"><h3>Invented by us</h3><ul>
     <li>The family: the Captain, the Weaver, two sons, a daughter</li>
-    <li>That the owner was a sea captain (the "Admiral" name is modern)</li>
+    <li>That the household was ship-owners, traders and shrine-keepers in one (the "Admiral" name is modern)</li>
     <li>Every personality, line of speech and decision</li>
     <li>What they packed, and the route they took</li>
     <li>That they reached Crete</li>
@@ -854,6 +875,7 @@ function ledgerHTML(){
   <h3 class="sec">The faces we borrowed, from the house's own walls</h3>
   <div class="gallery">${gal}</div>
   <p class="credit">None of these paintings is a portrait of a known person; the casting is ours. Paintings: ${imgs}. Site photos: ${Object.values(PHOTO).map(p=>p.cr).join("; ")}.</p>
+  <p class="credit">Tablet drawings: SigLA, E. Salgarella &amp; S. Castellan (sigla.phis.me, CC BY-NC-SA 4.0); the coloured boxes are ours. Tablet sources: C. Boulotis, "The Linear A tablets from Akrotiri (THE 7–12)", in C. Doumas (ed.), <i>Akrotiri on Thera: Thirty Years of Research</i> (Athens 2008), in Greek; A. Michailidou, "Indications of literacy in Bronze Age Thera", <i>Minos</i> 35–36 (2000–01). Çeşme: V. Şahoğlu et al., "Volcanic ash, victims, and tsunami debris from the Late Bronze Age Thera eruption discovered at Çeşme-Bağlararası (Turkey)", <i>PNAS</i> 119 (2022), <a href="https://doi.org/10.1073/pnas.2114213118" target="_blank" rel="noopener">doi:10.1073/pnas.2114213118</a>.</p>
   <p class="credit">Satellite imagery: Sentinel-2 cloudless 2020 by EOX IT Services (contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0; it shows today's coastline and the caldera as it is now. Coastline: Natural Earth (public domain). Non-commercial use.</p>`;
 }
 
@@ -900,5 +922,68 @@ document.getElementById("go-voice").onclick=()=>begin(true,true);
 document.getElementById("go").onclick=()=>begin(true,false);
 document.getElementById("manual").onclick=()=>begin(false,false);
 </script>
+<!-- lightbox: click any picture to view it large, zoom and pan -->
+<style>
+#lb{position:fixed;inset:0;background:#0b0f14f2;z-index:1000;display:none;touch-action:none;user-select:none}
+#lb.show{display:block}
+#lb .stage{position:absolute;inset:0;overflow:hidden;cursor:grab}
+#lb .stage.drag{cursor:grabbing}
+#lb .inner{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:#fff;box-shadow:0 8px 40px #000a}
+#lb .inner>img,#lb .inner>svg{display:block;width:100%;height:100%}
+#lb .inner svg .hb,#lb .inner svg .ht{opacity:1}
+#lb .bar{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
+#lb .bar button{font:600 16px/1 system-ui,sans-serif;background:#f6f1e6;color:#222;border:0;border-radius:8px;min-width:38px;height:36px;padding:0 10px;cursor:pointer;box-shadow:0 2px 8px #0006}
+#lb .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 14px;color:#eee;font:13px/1.45 system-ui,sans-serif;background:linear-gradient(transparent,#000d);pointer-events:none;max-height:30%;overflow:hidden}
+#lb .cap b{display:block;font:700 15px Georgia,serif;color:#fff;margin-bottom:2px}
+#lb .cap a{color:#cfe3ff;pointer-events:auto}
+#lb .hint{position:absolute;top:16px;left:16px;color:#bbb;font:12px system-ui,sans-serif}
+figure.photo img,figure.cast img,.pop img,.gallery img,.names figure svg,.zoomable{cursor:zoom-in}
+#card .enl{position:absolute;top:7px;right:8px;font:600 13px system-ui,sans-serif;background:#efe6d2;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;z-index:2}
+#card .ch{padding-right:84px}
+</style>
+<div id="lb"><div class="stage"><div class="inner"></div></div><div class="hint">Scroll or pinch to zoom · drag to move · double-click to zoom in</div><div class="bar"><button data-z="in" title="Zoom in">+</button><button data-z="out" title="Zoom out">−</button><button data-z="fit" title="Fit">Fit</button><button data-z="close" title="Close (Esc)">✕</button></div><div class="cap"></div></div>
+<script>
+const LB=(()=>{
+  const el=document.getElementById("lb"),stage=el.querySelector(".stage"),inner=el.querySelector(".inner"),cap=el.querySelector(".cap");
+  let s=1,x=0,y=0,w=1,h=1,fit=1; const ptr=new Map(); let moved=0,last=null,pinch=null;
+  const apply=()=>{inner.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+  const doFit=()=>{const vw=innerWidth,vh=innerHeight;fit=Math.min(vw*.94/w,vh*.84/h);s=fit;x=(vw-w*s)/2;y=Math.max(8,(vh-h*s)/2-20);apply();};
+  const zoomAt=(cx,cy,f)=>{const ns=Math.min(Math.max(s*f,fit*.5),fit*14);x=cx-(cx-x)*(ns/s);y=cy-(cy-y)*(ns/s);s=ns;apply();};
+  function show(node,nw,nh,caption){inner.innerHTML="";inner.appendChild(node);w=nw;h=nh;inner.style.width=w+"px";inner.style.height=h+"px";cap.innerHTML=caption||"";cap.style.display=caption?"":"none";el.classList.add("show");doFit();}
+  function openImg(src,caption,fallback){const im=new Image();im.onload=()=>show(im,im.naturalWidth,im.naturalHeight,caption);im.onerror=()=>{if(fallback&&src!==fallback)openImg(fallback,caption);};im.src=src;}
+  function openSVG(svgEl,caption){const c=svgEl.cloneNode(true);const vb=(c.getAttribute("viewBox")||"0 0 1000 1000").split(/[ ,]+/).map(Number);c.removeAttribute("style");c.classList.remove("spot");c.querySelectorAll(".hb,.ht").forEach(e=>e.classList.add("show"));c.setAttribute("preserveAspectRatio","xMidYMid meet");const k=1600/Math.max(vb[2],vb[3]);show(c,vb[2]*k,vb[3]*k,caption);}
+  function close(){el.classList.remove("show");inner.innerHTML="";ptr.clear();}
+  stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0016));},{passive:false});
+  stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last={x:e.clientX,y:e.clientY};pinch=null;stage.classList.add("drag");});
+  stage.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===1){const dx=e.clientX-last.x,dy=e.clientY-last.y;x+=dx;y+=dy;moved+=Math.abs(dx)+Math.abs(dy);last={x:e.clientX,y:e.clientY};apply();}
+    else if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(pinch){zoomAt(mx,my,d/pinch.d);x+=mx-pinch.mx;y+=my-pinch.my;apply();}pinch={d,mx,my};moved+=10;}});
+  const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(ptr.size===1){const p=[...ptr.values()][0];last={x:p.x,y:p.y};}if(!ptr.size){stage.classList.remove("drag");if(moved<6&&e.target===stage)close();}};
+  stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+  stage.addEventListener("dblclick",e=>{zoomAt(e.clientX,e.clientY,s>fit*1.4?fit/s:2.5);});
+  el.querySelector(".bar").addEventListener("click",e=>{const z=(e.target.closest("button")||{}).dataset;if(!z)return;const cx=innerWidth/2,cy=innerHeight/2;
+    if(z.z==="in")zoomAt(cx,cy,1.5);else if(z.z==="out")zoomAt(cx,cy,1/1.5);else if(z.z==="fit")doFit();else if(z.z==="close")close();});
+  addEventListener("keydown",e=>{if(!el.classList.contains("show"))return;e.stopPropagation();e.preventDefault();
+    if(e.key==="Escape")close();else if(e.key==="+"||e.key==="=")zoomAt(innerWidth/2,innerHeight/2,1.5);else if(e.key==="-")zoomAt(innerWidth/2,innerHeight/2,1/1.5);else if(e.key==="0")doFit();},true);
+  addEventListener("resize",()=>{if(el.classList.contains("show"))doFit();});
+  // any picture in the story, the pop-ups or the ledger opens large
+  document.addEventListener("click",e=>{const im=e.target.closest("figure.photo img, figure.cast img, .pop img, .gallery img");if(!im)return;
+    e.preventDefault();e.stopPropagation();const fig=im.closest("figure,.pop"),fc=fig&&fig.querySelector("figcaption");
+    let cap=fc?fc.innerHTML:(fig?fig.innerText.replace(/\s+/g," ").trim():"");
+    const src=im.getAttribute("src"),big=src.replace(/^cast\/(?!big\/)/,"cast/big/");openImg(big,cap,src);},true);
+  // the tablet name drawings in the ledger open large too
+  document.addEventListener("click",e=>{const sv=e.target.closest(".names figure svg");if(!sv)return;e.stopPropagation();const fc=sv.closest("figure").querySelector("figcaption");openSVG(sv,fc?fc.innerHTML:"");},true);
+  // the drawing or painting in the side card opens large, with its highlights
+  const card=document.getElementById("card");
+  if(card){const b=document.createElement("button");b.className="enl";b.textContent="⤢ Enlarge";b.title="View large, zoom and pan";
+    b.addEventListener("click",e=>{e.stopPropagation();const sv=card.querySelector(".cb svg");if(!sv)return;const ch=card.querySelector(".ch"),cf=card.querySelector(".cf");
+      const c1=ch?ch.cloneNode(true):null,c2=cf?cf.cloneNode(true):null;
+      if(c1)c1.querySelectorAll(".tabs").forEach(x=>x.remove());if(c2)c2.querySelectorAll(".keys").forEach(x=>x.remove());
+      openSVG(sv,(c1?c1.innerHTML:"")+(c2?"<br>"+c2.innerHTML.replace(/\s*Tap the [^.]*\./,""):""));});card.appendChild(b);}
+  return {openImg,openSVG,close};
+})();
+</script>
+
 </body>
 </html>
