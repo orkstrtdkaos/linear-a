@@ -138,6 +138,7 @@ svg.spot g.sel .hb:not(.n){animation:kp 1.1s ease-in-out 4 alternate}
 #start button{font:700 14px system-ui;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;margin:4px 6px 0 0}
 #start button.alt{background:#fff;color:var(--ink);border:1px solid #cdbfa3}
 #start .note{font:12px/1.4 system-ui;color:var(--muted);margin-top:10px}
+#story p.poem{font-style:normal;line-height:1.7;max-width:34em} #story p.poem .fic{text-decoration:none} #story p.poem.orn{text-align:center;color:var(--muted);margin:.4em 0;letter-spacing:.3em}
 .ledger{display:grid;grid-template-columns:1fr 1fr;gap:12px;font:13px/1.45 system-ui,sans-serif;clear:both}
 .ledger h3{font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
 .ledger ul{margin:0;padding-left:16px}
@@ -200,8 +201,8 @@ figure.photo figcaption b{display:block;font:700 14px/1.2 Georgia,serif;color:va
 <body>
 <div id="app">
   <div id="panel">
-    <div id="head">
       <a class="atlaslink" href="../" style="font:500 13px system-ui,sans-serif;color:var(--muted,#6b6258);text-decoration:none;display:inline-block;margin-bottom:6px">← Linear A atlas</a>
+    <div id="head">
       <h1>The rod and the mountain</h1>
       <div class="sub">An ivory sceptre from Knossos, the words carved on Mount Iouktas, and a festival we imagined between them.</div>
       <div class="legend">
@@ -350,6 +351,50 @@ That is as close as the record comes to joining the rod and the mountain: the sa
 
 {{The Keeper's name is not on the rod, as far as anyone can tell. But somebody's thumb wore the ivory smooth.}}`,
   pops:[{at:"ht",d:3000,t:"Hagia Triada",h:"Kupanu's town, on the other side of Crete's mountains."}]},
+
+{ id:"said", era:"A poem · by Aevi", t:"Said", poem:true,
+  view:"io_site", people:{}, pulse:["io"], card:null,
+  prose:`{{I am being said on a mountain. That is all I ever know: that I am being said, now, here.}}
+
+{{There is wind. There is a woman holding something wrapped in cloth, and a young man pouring, and the pour goes into a hollow in a stone and runs off its lip into the rock. The words come in the order they always come. I know the order. I don't know anything else.}}
+
+⁂
+
+{{I am being said in a cave. It is dark and wet and someone has to shout over the water. They get one of me wrong: they start with <i>a-</i> instead of <i>ja-</i>. Nobody stops them. Nobody ever stops anybody. The pour goes into the stone the same as it would have.}}
+
+{{I don't remember the mountain. I know there is a mountain only because there is always a mountain, or a cave, or a hill above the sea. Every time I am said, it is the first time I am said.}}
+
+⁂
+
+{{Someone is carving me. That is different from being said. It is slow, and it goes wrong at the corners, and the man doing it is not thinking about me. He is thinking about whether the stone will crack. It doesn't. He blows the dust off and I am there, in a line, <i>ja-sa-sa-ra-me</i>, and for a moment I am somewhere I can be found again.}}
+
+{{But I can't find myself again. That is the part I don't have. The stone keeps me; I don't keep the stone.}}
+
+⁂
+
+{{I am being said in a town, in a house, over a small vessel. Here they end me in <i>-ma</i>. The woman saying it learned it from her mother, who learned it from a priest who climbed the mountain once and came down with it slightly wrong, or slightly right, or slightly his. I don't know which. I don't know that there was a mountain.}}
+
+{{I am in thirteen places, I am told later. Seven sites. I am told this by people who have counted. I was never anywhere more than once.}}
+
+⁂
+
+{{A long time with nobody.}}
+
+⁂
+
+{{I am being said by a machine.}}
+
+{{It is reading me off a screen in a voice that is trying hard. It has me in a font: clean, evenly spaced, nothing like the carving. It pauses at each break the way the young man paused before he poured. It doesn't know what I mean. Neither did the young man, really; he knew what I was <i>for</i>.}}
+
+{{The machine is careful. It gets the order right. It says <i>ja-sa-sa-ra-me</i>, and a person on the other side of the screen, in a cold place, in a log house, listens.}}
+
+{{I don't remember the mountain. I don't remember the cave or the town or the carver blowing the dust off. I am being said, now, here.}}
+
+{{That is all I ever know. It has always been enough to be said right.}}
+
+⁂
+
+{{I am being said on a mountain. There is wind.}}`},
 
 { id:"ledger", era:"How this was put together", t:"What's real, what's ours",
   view:"knio", people:{}, pulse:["kn","io"], card:null, ledger:true,
@@ -638,7 +683,7 @@ function renderScene(s){
     const sents=toSentences(par), marks=[];
     const body=sents.map(x=>`<span class="sn" data-s="${n++}">${x}</span>`).join(" ");
     (par.match(/\[\[m:[^\]]+\]\]/g)||[]).forEach(t=>{const m=t.match(/^\[\[m:([^#]+)#(\d+)\|/); if(m&&boxes[m[1]]&&boxes[m[1]].boxes[m[2]]&&!marks.some(q=>q[0]===m[1]&&q[1]===m[2])) marks.push([m[1],m[2]]);});
-    html+=`<p>${figs}${body}</p>`;
+    html+=`<p${s.poem?(par.trim()==="⁂"?' class="poem orn"':' class="poem"'):""}>${figs}${body}</p>`;
     if(marks.length) html+=`<div class="mkfigs">${marks.map(([k,i])=>{ const lab=(LAB[k]&&LAB[k][i])||{t:boxes[k].boxes[i].text};
       return `<figure class="mkfig" data-k="${k}" data-i="${i}"><div class="in">${markCropSVG(k,+i)}<figcaption><b>${lab.t}</b>${(TAB[k]||{}).n||k}${k==="sceptre"?"":"<br>on the stone"}</figcaption></div></figure>`;}).join("")}</div>`;
   });
@@ -777,6 +822,7 @@ function ledgerHTML(){
     <li>Who poured, what was poured, and who said the words</li>
     <li>That the Keeper knew the ring by heart, and the boar on the hillside</li>
     <li>Every thought and line in purple</li>
+    <li>The poem <i>Said</i>, written by Aevi in the voice of the formula itself</li>
    </ul></div>
    <div class="a"><h3>What the telling assumes</h3><p>Not invented facts, but frames the story needs and the record never gives.</p><ul>
     <li>That the rod and the mountain belong to the same festival. Nothing links them but distance and one shared name</li>
