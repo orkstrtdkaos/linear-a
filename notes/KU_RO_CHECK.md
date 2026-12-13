@@ -35,3 +35,17 @@ Entries broken or lost, or the total itself is broken. Two would be exact if one
 **And a correction to what I told Erik.** I said fraction-value studies that solve totals as equations, "e.g. Corazza et al. 2021", are contaminated by scribal errors. That's wrong about Corazza et al. ([2021](https://doi.org/10.1016/j.jas.2020.105214), read from the open copy at cris.unibo.it). Their constraint model uses no totals at all. They say that no Linear A text with totals is free of reading or calculation problems, citing Montecchi, and they excluded HT 123b for its scribal errors. The field already knows. Our *308 column on HT 123+124a fits that: it's an excluded tablet, not a counterexample to their values.
 
 **What's left that's ours:** an independent replication that agrees with her list, the argument that HT 9a can't balance for *any* values of J and E, Erik's alternation rule settling HT 13's *re-za*, and the erased-entry reading of HT 127b. Whether any of those are in her full text, I can't say without reading it.
+
+## The exact ones were counted, not read (2026-12-13, free block 35)
+
+*Claim.* The eleven "exact" totals are as untested as the seven "off" ones were before I looked at drawings. I checked the mismatches on SigLA's drawings because a mismatch begs to be looked at. I never looked at the matches. A total that agrees doesn't beg anything, so it got counted from the published reading and moved on.
+
+That matters because a clean printed numeral isn't a clean stroke on clay. The corpus prints HT 94a's *86 line with no uncertainty mark at all, though on the drawing it's hard to read. So a reading can carry an editor's decision about a worn stroke, made silently. An editor reading a worn stroke has the total in view, and an ambiguous 3-or-4 gets read as whichever one makes the column agree. If that happened even twice among the eleven, the scribes' real miss rate is higher than one in three, and one in three is a floor, not an estimate.
+
+*What would prove me wrong:* the eleven exact tablets' drawings, with every entry numeral clean, no worn or ambiguous stroke. Then the published readings didn't need the total to settle them, and one in three stands. *One point already against me:* HT 94a itself. Its editor resolved that hard line to a reading that leaves the total off by one, not one that fixes it. So at least one editor didn't lean toward agreement.
+
+*Already fine:* bracketed restorations were kept out of the count (HT 100's [4] is under "not checkable"), and HT 122's grand total checks written subtotals (31 + 65 + 1), not our restored 50.
+
+*Plain example:* a cashier counting the till with the receipt in hand reads a smudged digit as whatever makes it balance. The tills that came out short you'll recount. The ones that balanced, nobody looks at again.
+
+*Next:* read the drawings of the eleven. SigLA's certificate failed in the browser today (privacy error, not bypassed). Try again, or use the GORILA plates.
