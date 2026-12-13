@@ -74,4 +74,4 @@ That matters because a clean printed numeral isn't a clean stroke on clay. The c
 
 *Plain example:* the receipt that balanced has a smudged 5 at the bottom, and the five ones above it are clear. You'd read the smudge as a 5 too. That's why it balances, and it's why it isn't evidence.
 
-*Fixed in the table above:* HT 94b goes to "not checkable, the total is in a gouge". The counts in "What it says" keep their original numbers for the record. This section replaces them: **7 of 17**.
+*The counts:* the tables and "What it says" higher up keep their original numbers for the record (7 of 18). This section supersedes them: with HT 94b moved to not checkable, **7 of 17**.
