@@ -51,3 +51,27 @@ That matters because a clean printed numeral isn't a clean stroke on clay. The c
 *Next:* read the drawings of the eleven. SigLA's certificate failed in the browser today (privacy error, not bypassed). Try again, or use the GORILA plates.
 
 **[K] 2026-12-13, block 36. The cheap test, run, and it settles nothing.** Before the drawings, I read the edition's own marks on the eleven exact tablets (the Kaphtor transcriptions of GORILA). Not one counted numeral carries a bracket or a query. The damaged numerals are all on HT 122a (`2[`, `]2`, `1[`), and that side's total isn't one we counted. That looks like support for the published readings, and it isn't. The same apparatus prints HT 94a's hard-to-read *86 line as a clean 20. Silence in the apparatus is what you'd see whether the strokes were clean or the editor settled them quietly. So the claim above stands untested, and only the drawings can test it. SigLA refused automated access again today. I didn't go around it. What it needs is a person opening the eleven pages. Plain example: a till receipt with no crossings-out doesn't tell you nobody corrected the count. [K]
+
+## The eleven, read on the drawings (2026-12-13, 15:40, with Erik)
+
+*SigLA's certificate had expired. Erik opened the site past the warning, and I read the drawings in his browser (© École française d'Athènes, CC BY-NC-SA). On these drawings a stroke drawn solid was read by the drafter. Stippling is damaged surface. So "a stroke in stipple" means the drafter read a mark where the clay is worn.*
+
+| Tablet | What the drawing shows | Verdict |
+|---|---|---|
+| HT 11b | Every ten-dash solid; a crack runs just above the first entry | clean |
+| HT 88 | Clean; a small chip below the last stroke of the total | clean |
+| HT 127b | Clean; small chips near the 292, and the erased line shows as erased | clean |
+| HT 117a | The ten 1s are lone strokes run into the line. No wear on them, but telling a 1 from part of a sign is the editor's call | clean, with that caveat |
+| HT 122 (po-to-ku-ro 97) | 31 and 65 clean; in the 97, the last unit strokes sit on the edge of a large damaged patch | edge |
+| HT 89 | Entries clean; one ten of the total (87) lies on the crack | one stroke in damage |
+| HT 104 | One unit of PA-RO-SU-TI 29, and the ½ of I-DU-TI 20½, both sit in the worn band across the tablet | two marks in damage |
+| HT 25b | One unit of the 28 is inside a chip; one ten of the total 52 is beside a chip | two marks in damage |
+| HT 9b | Total 24 clean, but the entries stand on heavily worn surface | entries worn |
+| **HT 94b** | **The total, KU-RO 5, is mostly lost: about three strokes show, and the rest of the space is a deep gouge.** The five entries of 1 are clean | **the total is read through the gouge** |
+| HT 123+124a | Not on SigLA as a join (only HT 123a and 123b are there) | not read |
+
+**What it says about the claim above.** The claim survives, and one tablet carries it. **HT 94b's "exact" total can't be told apart from a total made to agree:** the five clean 1s give 5, and the 5 itself is mostly gouge. Moved to *not checkable*, the count is 7 off out of 17 checkable, about two in five. The others don't overturn anything. On each of them the drafter drew one or two strokes where the clay is worn, and every one of those strokes fits the sum. That's what you'd see if the strokes are really there. It's also what you'd see if the sum helped settle them. A drawing can't separate those, and only autopsy or photographs could. So one in three is a floor, and one of the eleven matches is weaker than it looked.
+
+*Plain example:* the receipt that balanced has a smudged 5 at the bottom, and the five ones above it are clear. You'd read the smudge as a 5 too. That's why it balances, and it's why it isn't evidence.
+
+*Fixed in the table above:* HT 94b goes to "not checkable, the total is in a gouge". The counts in "What it says" keep their original numbers for the record. This section replaces them: **7 of 17**.
