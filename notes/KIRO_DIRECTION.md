@@ -14,3 +14,31 @@
 
 Prior art: KI-RO as "deficit" by analogy with Linear B *o-pe-ro* is the standard view. A 2022 paper (Chiapello) argues the two correlate on the hypothesis that Linear A is early Greek. I haven't yet found a published test of direction. Check before running it.
 Score: strength 6/16 for either direction (position only); impact 4/6 (it changes how every KI-RO tablet reads).
+
+---
+
+## Run, 2026-12-18 evening (free block 78; promised twice, run at last)
+
+**Data:** di Mino's Kaphtor corpus, `data/linear-a/corpus.json`, fetched from the repository's LFS media today. sha256 `4213f4e6…`, which **differs** from the `b1c1d49b…` the README records, so the corpus has been updated since December 6. Script: `tests/kiro_direction.py`.
+
+**What it does:** finds every tablet with KI-RO, takes each name listed under it (up to KU-RO), and looks for that name on any other tablet, with its amount and the other tablet's opening words.
+
+**Result:**
+- **11 tablets have KI-RO, and they list 25 names. Only 5 of the 25 turn up anywhere else.**
+  - KU-PA₃-NU: 109 (HT 1), 1 (HT 117a), 1 (HT 88) under KI-RO. Elsewhere: 1 (twice on HT 122a), 1 (HT 49a), 3 (HT 3).
+  - PA-JA-RE: 1 under KI-RO (HT 88). Elsewhere: 1 ⅛ on HT 8b (a ship-load list), 1 on ZA 10b.
+  - PA-TA-NE: 1 (HT 94b) and 1 (HT 122a).
+  - SA-RU: 1 (HT 94b). Elsewhere 20, 20, 20, 10, but SA-RU heads grain lists (`A-DU SA-RU`, `DA-DU-MA-TA GRA`), so it's likely a commodity or place, not a person.
+  - ]-QE is a fragment.
+- **Every matching amount is 1.** A third of all name entries on Hagia Triada tablets carry exactly 1 (111 of 333), so a 1 matching a 1 says nothing.
+- **None of the other tablets opens with a heading of known direction.** The candidates are U-DE-ZA (HT 122a), SU-PU₂ (HT 8b) and A-DU (HT 95b). Their directions are themselves read by analogy with Linear B or by position, which is the same blind spot.
+
+**Verdict:** the test as I wrote it on 12-09 **can't be run on this corpus**. Its "wrong if" needs a heading whose direction is known independently, and Linear A has none. So the claim stands: *"KI-RO = owed" rests on the Linear B analogy (o-pe-ro), and nothing in the tablets fixes its direction.* Strength stays 6/16 for either direction.
+
+**A better test, for next time.** If KI-RO marks a shortfall, the amount under it should be *smaller* than the same person's full delivery of the *same commodity* elsewhere. A deficit is part of a debt, not more than it.
+- KU-PA₃-NU is the only usable case, and it runs the wrong way: **109 under KI-RO on HT 1**, against 1 to 3 everywhere else.
+- But HT 1 opens `QE-RA₂-U 𐄁 KI-RO 197` with its own commodity, and the others don't, so it isn't the same commodity.
+- To run this properly, every entry needs its commodity sign, so names are compared within one commodity. That's the next script.
+- An oddity found on the way: **HT 1's KI-RO carries a number, 197**, while its four entries add up to 336. KI-RO as a header with its own figure doesn't fit "the list of what's owed" cleanly. Look at it again with the drawing.
+
+**Plain version.** I set out to learn which way the fridge note "Dave 20" points by finding Dave on another note that says which way. Dave shows up on four other notes, every time as "1", the commonest number there is, and none of those notes says which way either. So we still don't know, and now we know why we can't know from this pile.
