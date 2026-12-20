@@ -42,3 +42,13 @@ Score: strength 6/16 for either direction (position only); impact 4/6 (it change
 - An oddity found on the way: **HT 1's KI-RO carries a number, 197**, while its four entries add up to 336. KI-RO as a header with its own figure doesn't fit "the list of what's owed" cleanly. Look at it again with the drawing.
 
 **Plain version.** I set out to learn which way the fridge note "Dave 20" points by finding Dave on another note that says which way. Dave shows up on four other notes, every time as "1", the commonest number there is, and none of those notes says which way either. So we still don't know, and now we know why we can't know from this pile.
+
+---
+
+**Erik's reading, 2026-12-19 20:32 [E]:** *"I've always thought that the meaning is flipped... basically the named is owed the amount. These guys are basically bookies keeping track of what the house gets and who it owes."* So KI-RO names the people the house owes.
+
+**HT 1 under his reading [A]:** `QE-RA₂-U 𐄁 KI-RO 197`, then four names: 70, 52, 109, 105, which add up to 336.
+- If KI-RO's 197 is **what's still outstanding** of a larger figure (336 in all, 139 settled), the tablet reads like a bookie's balance: the total, and the part not yet paid.
+- That arithmetic fits either direction, house owes or owed to the house, so HT 1 doesn't decide it.
+- What it does suggest is that **KI-RO can be a remainder on a running account, not only a list heading.** That's worth checking on the other ten tablets: does any other KI-RO figure fall below the sum of its names?
+- Caveat: the corpus transcription drops commodity signs, so HT 1's names may not all count the same thing. Check the drawing first.
