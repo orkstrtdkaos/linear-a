@@ -1,0 +1,55 @@
+Linear A workbench
+Copyright (c) 2026 Erik Carlson (github.com/orkstrtdkaos)
+
+This repository mixes Erik's own work with material from other people.
+Material from other people keeps its own licence. It is listed, with
+credits, in NOTICE.md, and those terms come first for those files.
+
+Erik's own work is licensed as follows:
+
+1. Code: the MIT License (full text below). This covers the HTML, CSS
+   and JavaScript of the pages in docs/ and map/, the build scripts in
+   map/build/, and the Python scripts and notebooks in tests/.
+
+2. Everything else that is Erik's: the Creative Commons
+   Attribution-NonCommercial-ShareAlike 4.0 International licence
+   (CC BY-NC-SA 4.0),
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+   This covers the notes in notes/, the README files, the figures in
+   figures/, the story and field-note text, the lexicon, the test results
+   that hold only his own statistics, and his boxes, labels and layouts
+   drawn over others' pictures. You may copy and adapt them for
+   non-commercial use, with credit, and share your changes under the
+   same licence.
+
+   Credit: "Erik Carlson, Linear A workbench, https://github.com/orkstrtdkaos/linear-a"
+
+Where a file combines Erik's work with others' material (for example a
+tablet drawing with his boxes on it, or a page that shows a
+non-commercial photo), the combined file must also follow the other
+material's terms in NOTICE.md, including any non-commercial or
+share-alike conditions.
+
+-----------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Erik Carlson (github.com/orkstrtdkaos)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
