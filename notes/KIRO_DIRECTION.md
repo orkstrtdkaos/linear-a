@@ -52,3 +52,29 @@ Score: strength 6/16 for either direction (position only); impact 4/6 (it change
 - That arithmetic fits either direction, house owes or owed to the house, so HT 1 doesn't decide it.
 - What it does suggest is that **KI-RO can be a remainder on a running account, not only a list heading.** That's worth checking on the other ten tablets: does any other KI-RO figure fall below the sum of its names?
 - Caveat: the corpus transcription drops commodity signs, so HT 1's names may not all count the same thing. Check the drawing first.
+
+---
+
+## Check, 2026-12-19 evening (free block 79): is KI-RO's figure always the smaller one?
+
+The same corpus file, all 11 tablets with KI-RO, read by eye against the transcription. Commodity signs are kept in this file, which my 12-18 script dropped.
+
+| Tablet | What KI-RO stands with | KI-RO's figure |
+|---|---|---|
+| **HT 123+124a** | Four people, each with OLIV and *308 and **their own KI-RO** after them (about 1, ½, ¾, ¾); then `KU-RO OLIV 93½`, `*308 25⅙`, and **`KI-RO 6`** | small, per person, and a KI-RO total under the KU-RO totals |
+| **HT 123+124b** | `KU-RO 20` then **`KI-RO 5`** | 5 against a total of 20 |
+| **HT 1** | names adding to 336, under **`KI-RO 197`** | 197 against 336 |
+| **HT 15** | GRA 684 and GRA 570, then **`KI-RO 400`** | 400 against 684 or 570 |
+| **HT 34** | GRA 200, MI+JA+I 245, SA+MU+KU 100, PA₃ 70, then **`KI-RO 30`** | 30 against hundreds |
+| HT 30, HT 37, HT 88, HT 94b, HT 117a | KI-RO as a heading over items or names, with no figure of its own | no figure |
+| HT 93b | `165⅙ KI-RO`, broken | can't say |
+
+**Result:** wherever KI-RO carries its own figure (five tablets), **it's smaller than the figures it stands with, every time.** HT 123+124a is the clearest case: each person's delivery has its own small KI-RO, and the tablet totals both the deliveries (KU-RO) and the KI-RO.
+
+**What it means:** KI-RO is a **part outstanding on an account**, a remainder beside a total. It isn't a separate list of names. That's how a running ledger reads: what came in, and what's still open.
+
+**Direction: still not decided.** "Still owed to the house" and Erik's flip, "the house still owes them", give the same arithmetic. HT 123+124a would decide it if we knew whether OLIV went *to* those four or came *from* them, and the tablet doesn't say. The bookie reading is consistent with all of it.
+
+**Wrong if:** a KI-RO figure turns up larger than the total it stands with. In the corpus as transcribed, none does.
+
+⚠️ **Not checked:** the fraction signs in HT 123+124a's per-person KI-RO are partly garbled in this transcription ("1 .3", ".3"), so I haven't checked that they add up to 6. Do it against the drawing.
