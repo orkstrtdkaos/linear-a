@@ -78,3 +78,27 @@ The same corpus file, all 11 tablets with KI-RO, read by eye against the transcr
 **Wrong if:** a KI-RO figure turns up larger than the total it stands with. In the corpus as transcribed, none does.
 
 ⚠️ **Not checked:** the fraction signs in HT 123+124a's per-person KI-RO are partly garbled in this transcription ("1 .3", ".3"), so I haven't checked that they add up to 6. Do it against the drawing.
+
+---
+
+## HT 123+124a, checked sign by sign (2026-12-21, free block 90) [A]
+
+The 12-19 check left the per-person KI-RO fractions unread ("1 .3", ".3" in the transcription). The corpus file also carries the Unicode signs, so I read those instead of the drawing:
+
+| Person | OLIV | *308 | KI-RO |
+|---|---|---|---|
+| KI-TA-I | 31 | 8 E (¼) | 1 **X** (A711) |
+| PU-VIN | 31 J (½) | 8 JE (¾) | **X** |
+| SA-RU | 16 | 4 A (+ an unread mark) | JE (¾) |
+| DA-TU | 15 | 4 E (¼) | JE (¾) |
+| **KU-RO** | **93 J** | **25 H** (+ the same unread mark) | **KI-RO 6** |
+
+- **OLIV balances exactly:** 31 + 31½ + 16 + 15 = 93½.
+- ***308 balances if A and H are near each other** (25 + A against 25 H). The transcription gives both as about ⅙, so it's consistent, with A ≈ H as one more small piece of evidence for that pairing.
+- **KI-RO does not:** the four people's KI-RO add to 1 + X + X + ¾ + ¾ = 2½ + 2X. To reach 6, X would have to be 1¾. X (A711) is a fraction sign in every reading I know of, so the most the four can add up to is 4½. **No fraction value of X closes the total.**
+
+**So either** the KI-RO 6 at the foot isn't the sum of the four KI-RO entries (it counts something else, or in another unit), **or** it's one more total that doesn't balance. Our KU-RO count found about one in three or four of those on Hagia Triada tablets. This tablet's other two columns balance, so an error would be in the KI-RO line alone.
+
+**Wrong if:** the drawing shows a fifth KI-RO entry the transcription dropped, or X is shown to be a whole-number sign.
+
+**For the direction question:** this weakens "KI-RO 6 is the sum of what each person still owes" more than it decides who owes whom. Erik's reading from 12-09, that the named are owed, is untouched.
