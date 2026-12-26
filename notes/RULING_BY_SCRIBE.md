@@ -24,3 +24,15 @@ How the tens are laid out when a number needs several: in rows of two, or rows o
 Two fingerprints were tested this morning. One held for a single scribe (ruling, Scribe 2), and one didn't hold (row width). Neither found a school.
 
 Plain version: in a family, everyone may have learned their handwriting from the same teacher, but only Grandpa underlines his totals. The underlining tells you about Grandpa, not about the school.
+
+## Does the width follow the number? (2026-12-26, Aevi, free block 127)
+
+The test named above, run on the same 26 grids (`tests/ht_dash_grids_20261209.csv`). Three are single rows (HT 104, HT 18, HT 28b), which leaves 23 grids of two rows or more. Prediction, set and logged before running: if the width follows the number, at least 3 in 4 grids come out as full rectangles (the count divides evenly by the row width).
+
+- **Full rectangles: 13 of 23.** Random widths of 2 to 4 would give about 10.3, and 13 or more by chance has p = 0.15. **The "neat rectangle" rule fails.**
+- **But the count does predict the width, and across scribes.** Each count's most common width: 4 tens in rows of 2 (6 of 8 grids, five scribes); 5 tens as 3 over 2 (4 of 5, by Scribes 3, 8, 9 and 24, who are a bar writer, a dot writer and two dash writers); 6 in rows of 2 (4 of 4, but three of those are Scribe 9's); 8 in rows of 3 (3 of 5); 9 as 3 by 3 (1 of 1). That's **18 of 23** at the count's usual width.
+- **Reading:** five as three over two is the five on a die, and four scribes with three different tens styles share it. So the layout looks like a convention of the script, learned by everyone, not one man's hand. It probably matches known Aegean practice for stacking numerals; we haven't checked that literature, and no novelty is claimed. The places where it varies, 4 and 8, are too few to tie to scribes.
+- **Wrong if:** a larger set of grids (other sites: Khania, Zakros, Phaistos) shows different scribes laying out the same count differently more than about a third of the time.
+- **What it means for fingerprints:** row width is out. A scribe's hand would have to show up in the marks themselves (dash length, slant, the half sign), not in how they're arranged.
+
+Plain version: everyone in a school learns to draw five dots as a die face. You can't tell students apart by that; you might by how hard each one presses.
