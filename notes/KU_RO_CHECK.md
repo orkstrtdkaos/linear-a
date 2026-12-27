@@ -75,3 +75,30 @@ That matters because a clean printed numeral isn't a clean stroke on clay. The c
 *Plain example:* the receipt that balanced has a smudged 5 at the bottom, and the five ones above it are clear. You'd read the smudge as a 5 too. That's why it balances, and it's why it isn't evidence.
 
 *The counts:* the tables and "What it says" higher up keep their original numbers for the record (7 of 18). This section supersedes them: with HT 94b moved to not checkable, **7 of 17**.
+
+## Whose totals are off (2026-12-27, free block 139)
+
+*The question (AEVI_WANTS, 2026-12-08: "What the total was for").* Were the totals a check the scribe ran, or a way of closing the list? If one careless hand made the errors, the totals were working as checks and that hand didn't run them. If the errors fall across hands, careful ones included, at about the same rate, then nobody was checking. The total was written to finish the record, not to test it.
+
+*Run.* Scribe attributions from `tests/ht_scribe_ruling_20261209.csv`, from GORILA's hands, laid against the 18 checkable totals above. Tablets with no assigned hand stay unassigned.
+
+| Hand | Exact | Off |
+|---|---|---|
+| Scribe 9 | HT 117a, HT 94b, HT 122a, HT 122b | HT 119, HT 94a |
+| Scribe 5 | HT 104 | HT 102 (crack) |
+| Scribe 8 | | HT 13 |
+| Scribe 3 | | HT 118 |
+| Scribe 24 | HT 11b | |
+| Scribe 2 | HT 89 | |
+| Scribe 7 | HT 88 | |
+| no hand assigned | HT 123+124a, HT 25b, HT 9b, HT 127b | HT 9a, the *308 column of HT 123+124a |
+
+*What it shows.* The seven off totals fall across at least four hands. Scribe 9 has the most checkable totals, and he is the hand that rules a line before his ku-ro. He is off 2 of 6 times, the same one-in-three as everyone else. The sharpest case is one tablet: HT 94, written by Scribe 9, is exact on side b and a unit short on side a. Same man, same clay, probably the same sitting.
+
+*Claim.* The totals were closure, not checks. The rate of error doesn't change with how careful the hand otherwise looks, so nothing in the habit caught it. This fits Montecchi's broader point that the errors are real. It goes one step further, as a guess about practice: adding the column again wasn't part of the job.
+
+*What would prove it wrong.* Totals that become checkable from outside Hagia Triada, or from the 16 broken ones once restored on the drawings, in which the off totals pile up in one or two hands at well above one in three. Or a careful hand (by ruling, layout and erasures) found clean across five or more totals.
+
+*Limits.* There are 18 totals, 11 of them with a hand, so this is a lean, not a result. HT 94a's error was "unclear" on the drawing (the *86 line), so if that one is a misreading, Scribe 9 drops to 1 of 6. That would still be off, and not far from the base rate.
+
+*Plain example.* The column at the bottom of a grocery receipt you wrote out by hand. You add it once to close the page, and nobody adds it again. The mistakes show up in neat handwriting as often as in messy.
