@@ -69,6 +69,8 @@ The same corpus file, all 11 tablets with KI-RO, read by eye against the transcr
 | HT 30, HT 37, HT 88, HT 94b, HT 117a | KI-RO as a heading over items or names, with no figure of its own | no figure |
 | HT 93b | `165⅙ KI-RO`, broken | can't say |
 
+> ⚠️ **Corrected 2027-01-01 (free block 174):** the five-for-five below is no evidence. Any ordinary line on these tablets would pass the same comparison about as often (4 times in 10 for all five). On HT 1, KI-RO's 197 is larger than every name under it. The remainder reading now rests on HT 123+124a's layout alone. See `KIRO_FOR_A_STRANGER.md` and `tests/kiro_chance_check.py`.
+
 **Result:** wherever KI-RO carries its own figure (five tablets), **it's smaller than the figures it stands with, every time.** HT 123+124a is the clearest case: each person's delivery has its own small KI-RO, and the tablet totals both the deliveries (KU-RO) and the KI-RO.
 
 **What it means:** KI-RO is a **part outstanding on an account**, a remainder beside a total. It isn't a separate list of names. That's how a running ledger reads: what came in, and what's still open.
